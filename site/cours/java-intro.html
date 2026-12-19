@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3. Java : présentation, histoire et exécution — Support : diapos 15-28">
+<meta name="color-scheme" content="light">
+<title>3. Java : présentation, histoire et exécution — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 03 / 16</span>
+<h1>3. Java : présentation, histoire et exécution</h1>
+<div class="badges"><span class="badge">Support : diapos 15-28</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Présenter Java et son histoire tels que le support les enseigne.</li>
+  <li>Distinguer JDK, JRE et JVM, et expliquer la chaîne compilation → bytecode → interprétation.</li>
+  <li>Comparer Java et C++ sur les points listés en diapo 28.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#qu-est-ce-que-java">Qu&#x27;est-ce que Java ?</a></li>
+<li><a href="#histoire-de-java">Histoire de Java</a></li>
+<li><a href="#jse-jee-jme">JSE, JEE, JME</a></li>
+<li><a href="#jdk-jre-et-jvm">JDK, JRE et JVM</a></li>
+<li><a href="#chaine-de-compilation-et-traduction">Chaîne de compilation et traduction</a></li>
+<li><a href="#comparaison-c-java-diapo-28">Comparaison C++ / Java (diapo 28)</a></li></ol></nav>
+<h2 id="qu-est-ce-que-java">Qu'est-ce que Java ?</h2>
+<span class="src">Source : diapo 16</span>
+<ul>
+  <li>« Java est un langage de programmation de haut niveau, basé sur des classes, orienté objet et Multi-plateforme. »</li>
+  <li>« Les applications Java sont généralement compilées en bytecode pouvant s'exécuter sur n'importe quelle machine
+  virtuelle Java (JVM), quelle que soit l'architecture informatique sous-jacente. »</li>
+  <li>« La syntaxe de Java est similaire à C et C++. »</li>
+  <li>« En 2019, Java était l'un des langages de programmation les plus populaires selon GitHub, en particulier pour
+  les applications Web client-serveur, avec 9 millions de développeurs. »</li>
+</ul>
+
+<h2 id="histoire-de-java">Histoire de Java</h2>
+<span class="src">Source : diapos 17-19</span>
+<ul>
+  <li><strong>Projet Green</strong> (diapo 17) : « L'objectif principal de l'équipe « Green Project » avec
+  J. Gosling de SUN Microsystem, est de réaliser un programme embarqué dans un boîtier électronique (Star7, une
+  télécommande universelle) » ; le C++ n'étant pas adapté à ces besoins (mémoire, processeur, énergie), un nouveau
+  langage appelé <strong>Oak</strong> est créé en 1991, exposé en 1992 avec le PDA Star7, puis renommé Java.
+  « La première version de Java a été présenté en 1994. »</li>
+  <li><strong>Créateurs</strong> (diapo 18) : « Le langage Java a été créé par J. Gosling et P. Naughton à l'issue
+  du projet « Green » de SUN Microsystems, en 1991 ».</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th>Année</th><th>Jalon (diapo 19)</th></tr></thead>
+<tbody>
+<tr><td>1995</td><td>Java 1.0 – Oak</td></tr>
+<tr><td>2000</td><td>Java 1.2 ou Java 2 (deux versions : Java Standard Edition JSE et Java Enterprise Edition JEE)</td></tr>
+<tr><td>2004</td><td>Java 1.5.0 ou Java 5.0 : Tiger</td></tr>
+<tr><td>2006</td><td>Publication du code source du compilateur <code>javac</code> et de la machine virtuelle HotSpot → licence Open Source GPL ; Java 1.6.0 ou Java 6 : Mustang</td></tr>
+<tr><td>2009-2010</td><td>Rachat de SUN Microsystems par Oracle</td></tr>
+<tr><td>2012</td><td>Java 7 : Dolphin</td></tr>
+<tr><td>2014</td><td>Java 8</td></tr>
+<tr><td>2017</td><td>Java 9</td></tr>
+<tr><td>2018</td><td>Java 10</td></tr>
+<tr><td>2019</td><td>« Java 11 (prévue) »</td></tr>
+</tbody></table></div>
+<div class="callout precise"><div class="callout-title">Précision du site — diapositive ancienne</div>
+<p>La chronologie s'arrête à « Java 11 (prévue) » : le support date de 2022/2023 et n'a pas été mis à jour.
+Les versions ultérieures (Java 17 LTS, Java 21 LTS, etc.) ne sont pas dans les sources et ne sont donc pas
+traitées comme du contenu de cours.</p></div>
+
+<h2 id="jse-jee-jme">JSE, JEE, JME</h2>
+<span class="src">Source : diapo 21</span>
+<p>Le support indique : « 3 Environnements : JSE, JEE et JME » (le schéma associé est une image non vérifiée).</p>
+
+<h2 id="jdk-jre-et-jvm">JDK, JRE et JVM</h2>
+<span class="src">Source : diapo 22</span>
+<div class="table-scroll"><table>
+<thead><tr><th>Sigle</th><th> Définition du support (diapo 22)</th></tr></thead>
+<tbody>
+<tr><td><strong>JVM</strong></td><td>« c'est la machine virtuel de Java (une machine abstraite), permettant à la fois la compilation et l'interpretation du code java »</td></tr>
+<tr><td><strong>JRE</strong></td><td>« contient l'environnement de compilation et exécution des programmes Java (JRE = JVM + autres) »</td></tr>
+<tr><td><strong>JDK</strong></td><td>« contient en plus du JRE, l'environnement de développement des applications Java (JDK = JRE + autres) »</td></tr>
+</tbody></table></div>
+<span class="src">Source : diapo 23</span>
+<ul>
+  <li>« La machine virtuelle assure la portabilité des programmes par rapport aux machines réelles. »</li>
+  <li>Elle est composée : « 1 – Environnement d'exécution pour produire le Byte-code ; 2 – Un chargeur des classes
+  nécessaire à l'exécution ; 3 – Un gestionnaire de mémoire : allocation/libération de la mémoire ».</li>
+  <li>« Le programme Java est compilé (par javac) en bytecode (.class), puis la machine virtuelle (JVM) assure
+  l'interprétation en code machine ».</li>
+  <li>Commandes sous Windows (invite de commande) : <code>&gt;javac &lt;nomfichier.java&gt;</code> pour compiler,
+  <code>&gt;java nomfichier</code> pour exécuter.</li>
+</ul>
+
+<h2 id="chaine-de-compilation-et-traduction">Chaîne de compilation et traduction</h2>
+<span class="src">Source : diapos 24-27</span>
+<p>La diapo 24 oppose la traduction « en entier » (compilation) à la traduction « ligne par ligne » (interprétation).
+La diapo 25 donne la chaîne de compilation :</p>
+<pre><code>PROGRAMME SOURCE
+  → ANALYSE LEXICALE
+  → ANALYSE SYNTAXIQUE
+  → ANALYSE SÉMANTIQUE
+  → GÉNÉRATION DU CODE INTERMÉDIAIRE
+  → OPTIMISATION DU CODE
+  → GÉNÉRATION DU CODE</code></pre>
+<div class="table-scroll"><table>
+<thead><tr><th>Notion</th><th>Formulation du support (diapos 26-27)</th></tr></thead>
+<tbody>
+<tr><td>Compilation</td><td>« Vérification et traduction du code en entier » ; « Une traduction entière du code source en code exécutable par la machine ».</td></tr>
+<tr><td>Interprétation</td><td>« Vérification et traduction du code source ligne par ligne + Exécution à la volée (au moment de la compilation) » ; « Une traduction progressive (ligne par ligne) du code source par l'interpréteur ».</td></tr>
+<tr><td>Java</td><td>« Vérification du code source et traduction en byte code (Compilation) » puis « Interprétation du byte code en code machine » : compilation &amp; interprétation.</td></tr>
+</tbody></table></div>
+<div class="callout illus"><div class="callout-title">Illustration (site) — vérifier la version</div>
+<pre><code>javac -version     # ex. javac 26.0.1 (vérifié dans l'environnement de ce site)
+java  -version     # affiche la version de la JVM
+java  Bonjour      # exécute la classe compilée (sans l'extension .class)</code></pre></div>
+
+<h2 id="comparaison-c-java-diapo-28">Comparaison C++ / Java (diapo 28)</h2>
+<span class="src">Source : diapo 28</span>
+<div class="table-scroll"><table>
+<thead><tr><th>Point</th><th>C++</th><th>Java</th></tr></thead>
+<tbody>
+<tr><td>Exécution</td><td>« Le code est compilé sous forme objet ; l'exécutable dépend de l'architecture machine »</td><td>« Le code est compilé sous forme Byte-code, puis interprété en code machine » → <strong>portabilité</strong></td></tr>
+<tr><td>Paradigme</td><td>« En C++ (POO) on peut développer en C (Procédurale) »</td><td>« C'est un langage purement Orienté Objet »</td></tr>
+<tr><td>Pointeurs</td><td>« la notion de pointeur existe en C et C++ »</td><td>« Pas de notion de pointeur, mais de référence »</td></tr>
+<tr><td>Création / destruction</td><td>Création par déclaration ou <code>new</code> ; « la création d'un objet avec new, oblige à la destruction de l'objet par delete »</td><td>Déclaration uniquement par <code>new</code> ; « Il n'existe pas de delete, Java dispose d'un Ramasse miette qui détecte les objets non utilisés et les détruits »</td></tr>
+<tr><td>Héritage</td><td>« public », « private » ou « protected » ; « Héritage simple et multiple »</td><td>« L'héritage se fait uniquement en public » ; « Il n'existe que l'héritage simple »</td></tr>
+<tr><td>Nouveautés</td><td>—</td><td>« Super Classe, Interface, Classe et méthode finale »</td></tr>
+</tbody></table></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 17, 18, 20, 21, 24-27</div>
+<p>Les portraits, graphiques et schémas de ces diapositives (par exemple le nombre de classes JSE ou les schémas de
+traduction) n'ont pas été relus dans cette version.</p></div>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="uml.html"><span class="dir">← Chapitre précédent</span><span class="ttl">02. UML</span></a><a class="next" href="environnement.html"><span class="dir">Chapitre suivant →</span><span class="ttl">04. Environnement &amp; 1er programme</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

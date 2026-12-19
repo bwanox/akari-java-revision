@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="10. Chaînes de caractères, dates et fichiers — Support : diapos 137-157">
+<meta name="color-scheme" content="light">
+<title>10. Chaînes de caractères, dates et fichiers — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 10 / 16</span>
+<h1>10. Chaînes de caractères, dates et fichiers</h1>
+<div class="badges"><span class="badge">Support : diapos 137-157</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Manipuler une chaîne avec <code>String</code> et connaître les opérations du support.</li>
+  <li>Comprendre l'optimisation de la concaténation avec <code>StringBuilder</code> et les Text Blocks.</li>
+  <li>Formater une chaîne, utiliser la classe <code>Date</code> et les flux de fichiers.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#chaine-de-caracteres-definitions">Chaîne de caractères : définitions</a></li>
+<li><a href="#classe-string-instanciation">Classe String : instanciation</a></li>
+<li><a href="#operations-sur-les-chaines">Opérations sur les chaînes</a></li>
+<li><a href="#text-blocks">Text Blocks</a></li>
+<li><a href="#optimisation-de-la-concatenation">Optimisation de la concaténation</a></li>
+<li><a href="#formatage-de-chaine">Formatage de chaîne</a></li>
+<li><a href="#classe-date">Classe Date</a></li>
+<li><a href="#fichiers-flux-d-entree-sortie">Fichiers : flux d&#x27;entrée/sortie</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="chaine-de-caracteres-definitions">Chaîne de caractères : définitions</h2>
+<span class="src">Source : diapo 137</span>
+<blockquote class="quote">
+<p>« Une chaine de caractère est un tableau de caractère »</p>
+<p>« En Java, le traitement des chaines de caractère peut se faire via des classes spécifiques : String,
+StringBuffer, StringBuilder »</p>
+<footer>Support, diapo 137</footer>
+</blockquote>
+<p>Les opérations citées par le support : « Longueur da la chaine », « Concaténation », « Comparaison »,
+« Extraction d'une sous-chaine », « Conversion », « Recherche ».</p>
+
+<h2 id="classe-string-instanciation">Classe String : instanciation</h2>
+<span class="src">Source : diapo 138</span>
+<blockquote class="quote">
+<p>« En Java, le traitement des chaines de caractère peut se faire via des classes spécifiques : String, dont on
+peut instancier explicitement ou pas, un objet de type chaine de caractère »</p>
+<footer>Support, diapo 138</footer>
+</blockquote>
+<pre><code>String chaine = "Hello world!";
+// ou bien
+String chaine = new String("Hello world!");</code></pre>
+<p class="callout precise"><strong>Précision du site :</strong> la source écrit <code>new String("Hello
+world!«)</code> avec un guillemet français en fin de chaîne (coquille de saisie).</p>
+
+<h2 id="operations-sur-les-chaines">Opérations sur les chaînes</h2>
+<span class="src">Source : diapo 139</span>
+<ul>
+  <li>« Taille de la chaine : méthode « <code>lenght()</code> » » ;</li>
+  <li>« Concaténation : la construction d'une nouvelle chaine de caractère à partir de la concaténation deux
+  chaines, on peut utiliser soit la méthode « <code>concat()</code> » ou l'opérateur « <code>+</code> » » ;</li>
+  <li>« La comparaison entre deux chaines de caractère (le plus petit et le plus grand, ou égalité) : il y a une
+  liste des méthodes exemple : « <code>compareTo()</code> », « <code>equals()</code> » » ;</li>
+  <li>« L'extraction d'une sous chaine, par la méthode : « <code>substring()</code> » » ;</li>
+  <li>« Conversion, minuscule en majuscule : « <code>toLowerCase()</code> ou <code>toUpperCase()</code> ». La
+  conversion vers String : « <code>toString()</code> » » ;</li>
+  <li>« La recherche d'un caractère ou une chaine de caractère, avec : « <code>indexof()</code> »,
+  « <code>lastIndexOf()</code> ».</li>
+</ul>
+<div class="callout precise"><div class="callout-title">Précision du site — coquilles de la source</div>
+<p>La diapo 139 écrit <code>lenght()</code> et <code>indexof()</code> ; les méthodes Java correctes sont
+<code>length()</code> et <code>indexOf()</code>.</p></div>
+<p>La diapo 140 donne des « Exemples » sous forme d'image.</p>
+<div class="callout warn"><div class="callout-title">Image non vérifiée — diapo 140</div>
+<p>L'image d'exemples de la diapo 140 n'a pas été relue dans cette version.</p></div>
+
+<h2 id="text-blocks">Text Blocks</h2>
+<span class="src">Source : diapos 141-142</span>
+<blockquote class="quote">
+<p>« « Text Blocks » se sont des chaînes de caractères multi-lignes. »</p>
+<p>« Une chaîne « Text Block » s'introduit via trois doubles guillemets et se termine par la même séquence de
+caractères. »</p>
+<footer>Support, diapo 141</footer>
+</blockquote>
+<p>La diapo 142 est intitulée « Text Blocks – Exemple d'utilisation pour les bases de donnée » (image).</p>
+<div class="callout warn"><div class="callout-title">Image non vérifiée — diapo 142</div>
+<p>L'exemple SQL en Text Block de la diapo 142 n'a pas été relu dans cette version.</p></div>
+
+<h2 id="optimisation-de-la-concatenation">Optimisation de la concaténation</h2>
+<span class="src">Source : diapos 143-144</span>
+<ul>
+  <li>Diapo 143 : « La concaténation d'une chaine caractère se fait avec l'opérateur « + » » ; « C'est une
+  concaténation non optimisée ».</li>
+  <li>Diapo 144 : « La classe <code>java.lang.StringBuilder</code> permet de concaténer des chaînes de caractères
+  de manière optimisée. On alloue un gros bloc de mémoire dès le début et on ajoute au fur et à mesure des
+  caractères dans ce bloc. Les ajouts se font via les méthodes <code>append</code>. »</li>
+</ul>
+
+<h2 id="formatage-de-chaine">Formatage de chaîne</h2>
+<span class="src">Source : diapo 145</span>
+<blockquote class="quote">
+<p>« Pour produire une chaine formatée, on peut utiliser la methode <code>System.out.printf</code> ou
+<code>String.format</code>. »</p>
+<p>« <code>System.out.printf</code> envoie directement le résultat sur la console. »</p>
+<p>« <code>String.format</code> permet de récupérer un objet de type String. »</p>
+<footer>Support, diapo 145</footer>
+</blockquote>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>String nom = "Ada";
+int age = 36;
+String s1 = nom.concat(" Lovelace");          // concaténation
+String s2 = nom + " (" + age + ")";           // opérateur +
+System.out.println(s1.length());              // 11
+System.out.println(s1.toUpperCase());         // ADA LOVELACE
+System.out.println(s1.substring(0, 3));       // Ada
+System.out.println(s1.indexOf("Love"));       // 4
+
+StringBuilder sb = new StringBuilder();       // concaténation optimisée
+for (int i = 0; i &lt; 3; i++) sb.append(i).append(';');
+System.out.println(sb);                       // 0;1;2;
+
+String formate = String.format("%s a %d ans", nom, age);
+System.out.printf("%s%n", formate);           // Ada a 36 ans</code></pre>
+<p>Exemples ajoutés par le site pour illustrer les diapos 139 et 143-145.</p></div>
+
+<h2 id="classe-date">Classe Date</h2>
+<span class="src">Source : diapos 146-148</span>
+<blockquote class="quote">
+<p>« Pour le traitement sur les dates et heures, java dispose d'une classe spécifique : « Date » »</p>
+<p>Opérations : « Conversation », « Comparaison », « Formatage », « Mise en attente », « …. »</p>
+<footer>Support, diapo 146</footer>
+</blockquote>
+<p>Diapo 147 : « La classe date, permet d'instancier un objet de type « date », avec argument ou sans argument.
+Elle dispose des méthodes pour le traitement des dates ». La diapo 148 est intitulée « Classe Date :
+Méthodes » ; les diapos 149, 150 et 151 donnent des « Exemples ».</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 147-151</div>
+<p>Le tableau des méthodes de <code>Date</code> (diapo 148) et les exemples des diapos 149-151 sont des images
+non relues dans cette version : leur contenu exact n'est pas reproduit ici.</p></div>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>import java.util.Date;
+
+Date maintenant = new Date();                 // date courante
+Date autre = new Date(maintenant.getTime());  // même instant
+System.out.println(maintenant);               // toString()
+System.out.println(maintenant.before(autre)); // false
+System.out.println(maintenant.after(autre));  // false
+System.out.println(maintenant.compareTo(autre)); // 0
+System.out.println(maintenant.getTime());     // millisecondes depuis 1970</code></pre>
+<p>Exemple ajouté par le site (API standard de <code>java.util.Date</code>).</p></div>
+
+<h2 id="fichiers-flux-d-entree-sortie">Fichiers : flux d'entrée/sortie</h2>
+<span class="src">Source : diapos 152-153</span>
+<blockquote class="quote">
+<p>« Les entrées/sorties en java sont gérés sous forme de flux : « stream », entre le programme java et la
+source/destination des données (Ecran, Clavier, Fichier, mémoire, programme…). »</p>
+<p>Deux catégories : « <code>InPutStream</code> » : Utiliser pour la lecture des flux d'entrée ;
+« <code>OutPutStream</code> » : Utiliser pour l'écriture du flux de sortie.</p>
+<footer>Support, diapo 152</footer>
+</blockquote>
+<p>Diapo 153 : « Les fichiers sont des supports de stockage, utiliser en lecture et/ou en écriture. » Le support
+cite :</p>
+<ul>
+  <li>« <code>FileInputStream</code>, pour la création d'un objet « In » sur un fichier. »</li>
+  <li>« <code>FileOutputStream</code>, pour la création d'un objet « out » sur un fichier »</li>
+</ul>
+<p>La diapo 154 illustre les classes <code>FileOutputStream</code> et <code>FileInputStream</code>. Les diapos
+155 et 156 donnent des exemples ; la diapo 157 est intitulée « Exemple d'utilisation des chaines de caractères,
+Date &amp; Fichier pour créer un listing ».</p>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>import java.io.*;
+
+// Écriture d'octets dans un fichier
+try (FileOutputStream out = new FileOutputStream("test.txt")) {
+    out.write("Bonjour".getBytes());
+}
+
+// Lecture des octets du fichier
+try (FileInputStream in = new FileInputStream("test.txt")) {
+    int octet;
+    while ((octet = in.read()) != -1) System.out.print((char) octet);
+}</code></pre>
+<p>Exemple ajouté par le site pour illustrer les diapos 152-153.</p></div>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 154-157</div>
+<p>Le schéma de la diapo 154 et les exemples des diapos 155, 156 et 157 sont des images non relues dans cette
+version.</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li><code>String</code> est immuable ; <code>StringBuilder</code> optimise les concaténations répétées.</li>
+  <li><code>String.format</code> renvoie une chaîne formatée, <code>System.out.printf</code> l'affiche.</li>
+  <li><code>FileInputStream</code> lit des octets, <code>FileOutputStream</code> en écrit ; en Java, les fichiers
+  sont traités comme des flux.</li>
+</ul>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="entrees-sorties.html"><span class="dir">← Chapitre précédent</span><span class="ttl">09. Entrées / Sorties</span></a><a class="next" href="regex.html"><span class="dir">Chapitre suivant →</span><span class="ttl">11. Expressions régulières</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

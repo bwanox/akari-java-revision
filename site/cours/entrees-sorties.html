@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="9. Entrées / Sorties : flux et Scanner — Support : diapos 122-136">
+<meta name="color-scheme" content="light">
+<title>9. Entrées / Sorties : flux et Scanner — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 09 / 16</span>
+<h1>9. Entrées / Sorties : flux et Scanner</h1>
+<div class="badges"><span class="badge">Support : diapos 122-136</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Comprendre la notion de flux (<em>stream</em>) et distinguer flux binaires et flux texte.</li>
+  <li>Identifier les trois flux standard <code>System.in</code>, <code>System.out</code> et <code>System.err</code>.</li>
+  <li>Lire des données au clavier avec <code>Scanner</code> et connaître ses méthodes <code>next…()</code>.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#qu-est-ce-qu-un-flux">Qu&#x27;est-ce qu&#x27;un flux ?</a></li>
+<li><a href="#le-package-java-io-flux-binaires-et-flux-texte">Le package java.io : flux binaires et flux texte</a></li>
+<li><a href="#les-flux-d-entree-sortie-standard">Les flux d&#x27;entrée/sortie standard</a></li>
+<li><a href="#exemples-d-affichage-images">Exemples d&#x27;affichage (images)</a></li>
+<li><a href="#system-inputstream-et-scanner">System, InputStream et Scanner</a></li>
+<li><a href="#utiliser-scanner-les-deux-etapes">Utiliser Scanner : les deux étapes</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="qu-est-ce-qu-un-flux">Qu'est-ce qu'un flux ?</h2>
+<span class="src">Source : diapo 122</span>
+<blockquote class="quote">
+<p>« Les entrées/sorties en java sont gérés sous forme de flux : « stream », entre le programme java et la
+source/destination des données (Ecran, Clavier, Fichier, mémoire, programme…). »</p>
+<footer>Support, diapo 122</footer>
+</blockquote>
+<p>Le support distingue « deux catégories » :</p>
+<ul>
+  <li>« Les Objets « in » : pour le traitement du flux d'entrée »</li>
+  <li>« Les Objets « out » : pour le traitement du flux de sortie »</li>
+</ul>
+
+<h2 id="le-package-java-io-flux-binaires-et-flux-texte">Le package java.io : flux binaires et flux texte</h2>
+<span class="src">Source : diapo 123</span>
+<p>« Le package Java.io regroupe l'ensemble des classes et leurs méthodes pour le traitement des flux
+d'entrée/sortie. » Le support oppose deux familles :</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Famille</th><th>Définition du support (diapo 123)</th></tr></thead>
+<tbody>
+<tr><td><strong>Flux binaire</strong></td><td>« sert à lire/écrire des informations codées sur 8 bits, des variables de type
+byte, short, int, long, float ou double, . Exemple des fichiers images, sons… »</td></tr>
+<tr><td><strong>Flux texte</strong></td><td>« sert à lire/écrire des information textuelle codées sur 16 bits.
+Exemple des fichiers textes… »</td></tr>
+</tbody></table></div>
+
+<h2 id="les-flux-d-entree-sortie-standard">Les flux d'entrée/sortie standard</h2>
+<span class="src">Source : diapos 124-126</span>
+<p>« Il s'agit du flux d'entrée émanant de l'utilisateur via le clavier et du flux de sortie des données à
+destination de l'écran. » Les deux objets associés sont :</p>
+<ul>
+  <li>« <code>System.in</code> pour les entrées clavier (de type <code>InputStream</code>) » ;</li>
+  <li>« <code>System.out</code> pour les sorties écran (de type <code>PrintStream</code>, une sous classe de la
+  classe <code>OutputStream</code>) » ;</li>
+  <li>« <code>System.err</code> pour les messages d'erreurs (afficher à l'écran) ».</li>
+</ul>
+<p>La diapo 125 décompose <code>System.out.println()</code> : « <code>System</code> est une classe
+<code>java.lang</code> », « <code>out</code> est une variable de classe (statique) de la classe
+<code>System</code> », « <code>println()</code> est une méthode de <code>java.io.PrintStream</code> ».
+<code>PrintStream</code> est « une classe permettant de disposer des traitements pour l'affichage à la sortie
+standard » ; ses méthodes les plus utilisées sont :</p>
+<pre><code>void print(int/boolean/String/long/float/Object… arg);
+printf(String format, Object... args);
+void println(int/boolean/String/long/float/Object… arg);</code></pre>
+
+<h2 id="exemples-d-affichage-images">Exemples d'affichage (images)</h2>
+<span class="src">Source : diapos 127-130</span>
+<p>Les diapos 127 et 128 présentent un exemple avec un objet de type <code>PrintStream</code> : le texte
+précise qu'il est « construit à l'image de <code>System.out</code> », « Donc <code>ps</code> ≈
+<code>System.out</code> ». Les diapos 129 et 130 poursuivent l'exemple de flux standard.</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 127-130</div>
+<p>Les blocs de code des diapos 127, 128, 129 et 130 sont des images qui n'ont pas été relues dans cette
+version : seul le texte ci-dessus est repris.</p></div>
+
+<h2 id="system-inputstream-et-scanner">System, InputStream et Scanner</h2>
+<span class="src">Source : diapo 131</span>
+<ul>
+  <li>« <code>InputStream</code> Est Une classe abstraite du package <code>java.io</code>, qui est la classe mère de
+  tout les flux d'entrée de type « byte »… »</li>
+  <li>« <code>System</code> est une classe <code>java.lang</code> » ; « <code>in</code> est une variable de classe
+  (statique) de la classe <code>System</code> ».</li>
+  <li>« <code>Scanner</code> Est une classe du package <code>java.util</code>, qui permet de lire de puis une source :
+  Clavier (<code>System.in</code> de type <code>InputStream</code>) et Fichier… »</li>
+</ul>
+<p>« Cette classe dispose de plusieurs méthode pour lire : »</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Méthode</th><th>Rôle selon le support (diapo 131)</th></tr></thead>
+<tbody>
+<tr><td><code>next()</code></td><td>« pour lire une chaine de caractère »</td></tr>
+<tr><td><code>nextInt()</code></td><td>« pour lire un entier »</td></tr>
+<tr><td><code>nextDouble()</code></td><td>« pour lire un double »</td></tr>
+<tr><td><code>nextFloat()</code></td><td>« pour lire un float »</td></tr>
+<tr><td><code>nextShort()</code></td><td>« pour lire un short »</td></tr>
+<tr><td><code>nextLong()</code></td><td>« pour un long »</td></tr>
+<tr><td><code>nextBoolean()</code></td><td>« pour lire un boolean »</td></tr>
+<tr><td><code>nextByte()</code></td><td>« pour lire un Byte…. »</td></tr>
+</tbody></table></div>
+
+<h2 id="utiliser-scanner-les-deux-etapes">Utiliser Scanner : les deux étapes</h2>
+<span class="src">Source : diapo 132</span>
+<ol>
+  <li>« déclarer un objet de type Scanner, en spécifiant la source de la donnée (si c'est l'entrée de clavier,
+  fichier ou autre…) » ;</li>
+  <li>« faire appel à l'une des méthodes associées ».</li>
+</ol>
+<p>La diapo 133 précise que « La source est l'entrée de clavier ». Les diapos 134 et 135 donnent des
+exemples.</p>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>import java.util.Scanner;
+
+public class LireClavier {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);   // étape 1 : source = clavier
+        System.out.print("Votre nom : ");
+        String nom = sc.next();                // étape 2 : lire une chaîne
+        System.out.print("Votre âge : ");
+        int age = sc.nextInt();                // lire un entier
+        System.out.println(nom + " a " + age + " ans.");
+        sc.close();
+    }
+}</code></pre>
+<p>Exemple ajouté par le site pour illustrer les deux étapes de la diapo 132.</p></div>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 133-135</div>
+<p>Les exemples de code des diapos 133, 134 et 135 sont des images non relues dans cette version.</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li>Un flux relie le programme à une source (<code>in</code>) ou à une destination (<code>out</code>).</li>
+  <li><code>System.in</code> est un <code>InputStream</code>, <code>System.out</code> et <code>System.err</code> sont des
+  <code>PrintStream</code>.</li>
+  <li><code>Scanner</code> (package <code>java.util</code>) se construit sur une source, puis on appelle
+  <code>next()</code>, <code>nextInt()</code>, etc.</li>
+</ul>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="tableaux.html"><span class="dir">← Chapitre précédent</span><span class="ttl">08. Tableaux</span></a><a class="next" href="chaines-fichiers.html"><span class="dir">Chapitre suivant →</span><span class="ttl">10. Chaînes, dates, fichiers</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

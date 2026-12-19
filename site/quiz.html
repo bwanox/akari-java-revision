@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quiz Java avec correction immédiate et score.">
+<meta name="color-scheme" content="light">
+<title>Quiz d&#x27;auto-évaluation — Akari Java</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="quiz.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+
+<div class="page-head"><span class="kicker">Auto-évaluation</span>
+<h1>Quiz — 18 questions</h1>
+<p class="lead">Choisissez une réponse par question : la correction et l'explication s'affichent immédiatement.
+Les questions sont rattachées aux diapositives ou aux TD ; les explications sont celles du site.</p>
+<div class="badges"><span class="badge">18 questions</span><span class="badge illus">Feedback immédiat</span></div></div>
+
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">1</span> Source : diapo 5</div>
+  <div class="q">Que signifie « UNE CLASSE = {MÉTHODES + ATTRIBUTS} » dans le support ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Une classe contient des méthodes et des attributs</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>Une classe ne contient que des méthodes</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Une classe est un fichier .class compilé</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Une classe est un package Java</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 5 : « UNE CLASSE = {MÉTHODES + ATTRIBUTS} »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">2</span> Source : diapo 61, 63</div>
+  <div class="q">Combien de types primitifs Java cite le support ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>8 : char, byte, short, int, long, float, double, boolean</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>6 : int, long, float, double, char, boolean</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>7 : int, long, float, double, char, String, boolean</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>10</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 61 : « 8 type primitif : char, byte, short, int, long, float, double, boolean » (String n&#x27;est pas primitif, diapo 63)."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">3</span> Source : diapo 23</div>
+  <div class="q">Quelle commande compile puis exécute un programme selon le support ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>javac Fichier.java puis java Fichier</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>java Fichier.java puis javac Fichier</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>compile Fichier.java puis run Fichier</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>javac -run Fichier</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 23 : « javac &lt;nomfichier.java&gt; » puis « java nomfichier »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">4</span> Source : diapo 22</div>
+  <div class="q">Que signifie « JDK = JRE + autres » (diapo 22) ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Le JDK contient le JRE + outils de développement</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>Le JRE contient le JDK + outils de développement</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>JDK et JRE sont identiques</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Le JDK remplace la JVM</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 22 : « JRE = JVM + autres », « JDK = JRE + autres »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">5</span> Source : diapo 84</div>
+  <div class="q">Dans le support, quelle est la durée de vie d&#x27;une variable static ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Toute la durée d&#x27;exécution du programme</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>Tant que le traitement local est en cours</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Tant que l&#x27;objet existe</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Elle n&#x27;est jamais détruite</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 84 : « Une variable static : est disponible toute la durée de l&#x27;exécution du programme. »"></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">6</span> Source : diapo 104</div>
+  <div class="q">Quels types sont autorisés dans un switch selon le support ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>int, short, byte, char, String, énumération</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>tous les types primitifs y compris double</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>seulement int et char</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>seulement les énumérations</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 104 : types primitifs et enveloppes int/short/byte/char, String, Enumération."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">7</span> Source : diapo 114</div>
+  <div class="q">Que vaut l&#x27;index du premier élément d&#x27;un tableau en Java ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>0</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>1</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>-1</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>cela dépend du type</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 114 : « L&#x27;index du tableau commence depuis le 0 »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">8</span> Source : diapo 217</div>
+  <div class="q">Selon le support, quelle est la relation « est un » (is-a) ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>L&#x27;héritage (La voiture est un véhicule)</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>La composition (Le véhicule a des pneus)</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Un package</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Une interface sans méthode</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 217 : « est un (is-a) … on parle d&#x27;héritage » ; « a un (has-a) … relation de composition »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">9</span> Source : diapo 212</div>
+  <div class="q">Que fait l&#x27;annotation @Override (diapo 212) ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Elle force le compilateur à vérifier que la signature correspond bien à une méthode parente</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>Elle remplace le mot-clé static</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Elle rend la méthode privée</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Elle supprime la méthode héritée</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 212 : « cela permet de forcer le compilateur de vérifier que la signature … correspond bien à une méthode d&#x27;une classe parente. Dans le cas contraire, la compilation échoue. »"></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">10</span> Source : diapo 214</div>
+  <div class="q">D&#x27;après le support, quelle classe est la super-classe de toutes les classes Java ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Object</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>String</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Throwable</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Class</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 214 : « En Java, toutes les classes dérivent de la super classe Object »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">11</span> Source : diapo 242</div>
+  <div class="q">Sous quelle classe se rangent exceptions et erreurs (diapo 242) ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Throwable</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>Exception seule</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Error seule</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Object</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 242 : « Les exceptions et les erreurs sont les sous-classes d&#x27;une classe Throwable »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">12</span> Source : diapos 255, 266-267</div>
+  <div class="q">Quelle famille de collections n&#x27;accepte pas les doublons selon le support ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Set (et Map pour les clés)</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>List</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Queue</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Vector</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 255/266 : Set « n&#x27;accepte pas les doublons » ; Map : pas de clés en double ; List accepte les doublons."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">13</span> Source : diapo 131</div>
+  <div class="q">Quelle classe du support permet de lire des données depuis le clavier ou un fichier ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Scanner (java.util)</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>PrintStream</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>FileOutputStream</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>StringBuilder</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 131 : « Scanner Est une classe du package java.util, qui permet de lire de puis une source : Clavier (System.in de type InputStream) et Fichier… »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">14</span> Source : diapo 144</div>
+  <div class="q">Quelle classe le support présente-t-il pour concaténer des chaînes de manière optimisée ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>StringBuilder</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>String</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>PrintStream</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Scanner</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 144 : « La classe java.lang.StringBuilder permet de concaténer des chaînes de caractères de manière optimisée […] via les méthodes append. »"></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">15</span> Source : diapo 160</div>
+  <div class="q">Que retourne String.matches(expression) selon la diapo 160 ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>true si la chaîne est conforme à l&#x27;expression régulière</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>le premier motif trouvé dans la chaîne</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>un tableau de chaînes découpées</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>la chaîne remplacée</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 160 : matches « retourne true si la chaîne de caractères est conforme à l&#x27;expression régulière passée en paramètre »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">16</span> Source : diapo 179</div>
+  <div class="q">Que signifie une méthode static (méthode de classe) selon le support ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Elle est partagée entre les objets et s&#x27;appelle sans créer d&#x27;objet</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>Elle ne peut être appelée que depuis un objet</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Elle est forcément privée</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>Elle est automatiquement abstraite</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 179 : « Une méthode statique est une méthode partager entre les différents objets de la classe » et « Il n&#x27;est pas nécessaire de créer un objet pour appeler la méthode statique »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">17</span> Source : diapos 224-225</div>
+  <div class="q">Avec quel mot-clé une classe implémente-t-elle une interface ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>implements</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>extends</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>abstract</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>static</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 224-225 : « Une classe peut implémenter (au lieu d&#x27;hériter) une ou plusieurs interfaces » ; on écrit par exemple « Class A implements I, II…. »."></div>
+</div>
+<div class="quiz-q" data-answer="0">
+  <div class="num"><span class="qnum">18</span> Source : diapo 210</div>
+  <div class="q">Que se passe-t-il si une classe fille et une classe mère définissent une méthode private avec la même signature (diapo 210) ?</div>
+  <div class="choices" role="group" aria-label="Réponses proposées"><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">A</span><span>Le compilateur les traite comme deux méthodes différentes ; private ne supporte pas le polymorphisme</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span>C&#x27;est une redéfinition polymorphe valide</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">C</span><span>Le compilateur refuse la classe fille</span></button><button class="choice" type="button" aria-pressed="false"><span class="letter" aria-hidden="true">D</span><span>La méthode devient automatiquement protected</span></button></div>
+  <div class="feedback" role="status" aria-live="polite" data-explain="diapo 210 : « Les méthodes de portée private ne supportent pas le polymorphisme. […] le compilateur les traitera comme deux méthodes différentes. »"></div>
+</div>
+<div class="quiz-bar" role="status" aria-live="polite">
+  <span class="score" id="score">Score : 0 / 18</span>
+  <div class="score-bar" aria-hidden="true"><span></span></div>
+  <span id="quiz-result"></span>
+  <button class="btn ghost small" id="quiz-reset" type="button">Recommencer</button>
+</div>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

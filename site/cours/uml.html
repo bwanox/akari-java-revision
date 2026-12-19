@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2. Introduction à l&#x27;UML — Support : diapos 10-14">
+<meta name="color-scheme" content="light">
+<title>2. Introduction à l&#x27;UML — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 02 / 16</span>
+<h1>2. Introduction à l'UML</h1>
+<div class="badges"><span class="badge">Support : diapos 10-14</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Définir UML et son vocabulaire (concepts, relations, classes, associations, attributs, méthodes).</li>
+  <li>Connaître les 9 diagrammes cités par le support et leur classement en vues statiques / dynamiques.</li>
+  <li>Relier les diagrammes aux questions de conception des TD.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#definition-d-uml">Définition d&#x27;UML</a></li>
+<li><a href="#langage-uml-alphabet-mots-phrases">Langage UML : alphabet, mots, phrases</a></li>
+<li><a href="#associations-classes-objets-liens-attributs-et-methodes">Associations, classes, objets, liens, attributs et méthodes</a></li>
+<li><a href="#historique-et-outil-rational-rose">Historique et outil Rational Rose</a></li>
+<li><a href="#les-9-diagrammes-uml-du-support">Les 9 diagrammes UML du support</a></li>
+<li><a href="#ce-que-les-td-demandent">Ce que les TD demandent</a></li></ol></nav>
+<h2 id="definition-d-uml">Définition d'UML</h2>
+<span class="src">Source : diapo 10</span>
+<blockquote class="quote">
+<p>« UML, "Unified Modeling Language" est un langage unifié pour la modélisation. Il fournit les fondements pour
+spécifier, construire, visualiser et décrire les artifices d'un système logiciel. »</p>
+<p>« Modéliser, c'est décrire de manière visuelle et graphique les besoins et, les solutions fonctionnelles et
+techniques de votre projet logiciel. »</p>
+<footer>Support, diapo 10</footer>
+</blockquote>
+<ul>
+  <li>« UML se base sur une sémantique précise et sur une notation graphique expressive. »</li>
+  <li>« UML est donc un langage visuel qui permet de modéliser et de communiquer à propos de systèmes, par
+  l'intermédiaire de diagrammes et de texte. »</li>
+  <li>« UML permet de modéliser de manière claire et précise la structure et le comportement d'un système
+  indépendamment de toute méthode ou de tout langage de programmation. »</li>
+  <li>« UML n'est pas un langage propriétaire et est accessible à tous. »</li>
+</ul>
+
+<h2 id="langage-uml-alphabet-mots-phrases">Langage UML : alphabet, mots, phrases</h2>
+<span class="src">Source : diapo 11</span>
+<ul>
+  <li>« L'alphabet d'UML est composé essentiellement de formes géométriques et symboliques (rectangles, lignes,
+  autres éléments graphiques) et de chaînes de caractères. »</li>
+  <li>Les mots appartiennent à deux catégories :
+    <ul>
+      <li><strong>Concepts</strong> : « représentés par des rectangles ou des symboles avec un nom » ;</li>
+      <li><strong>Relations entre concepts</strong> : « illustrés par des lignes connectant les symboles entre eux ».</li>
+    </ul>
+  </li>
+  <li>Une phrase est un groupe de mots ; « la grammaire d'un langage spécifie les règles de combinaison des mots
+  afin de former des phrases ».</li>
+</ul>
+
+<h2 id="associations-classes-objets-liens-attributs-et-methodes">Associations, classes, objets, liens, attributs et méthodes</h2>
+<span class="src">Source : diapo 12</span>
+<div class="table-scroll"><table>
+<thead><tr><th>Terme</th><th>Définition du support (diapo 12)</th></tr></thead>
+<tbody>
+<tr><td>Classe / association</td><td>« Les concepts qui expriment les phrases s'appellent des classes et les relations générales s'appellent des associations. »</td></tr>
+<tr><td>Objet / lien</td><td>« Les concepts sont alors appelés objets, et les relations liens. »</td></tr>
+<tr><td>Rôle d'une classe</td><td>« Une classe définit un type d'objet et ses caractéristiques. »</td></tr>
+<tr><td>Attribut</td><td>« Un attribut est un élément connu par un objet et représente essentiellement une donnée. Une classe définit des attributs et un objet possède les valeurs pour ces attributs. »</td></tr>
+<tr><td>Méthode</td><td>« La manière dont l'objet réalise le traitement correspondant à une opération donnée correspond à la méthode ou implémentation de l'opération. Une classe définit les méthodes qui s'appliquent à ses objets. »</td></tr>
+</tbody></table></div>
+
+<h2 id="historique-et-outil-rational-rose">Historique et outil Rational Rose</h2>
+<span class="src">Source : diapo 13</span>
+<p>Le support cite Rational Rose : « logiciel édité par l'entreprise Rational Machines » permettant de créer et
+d'éditer les diagrammes UML, de les sauvegarder et de les imprimer, ainsi que de « générer le code source Java ou
+C++ qui leur correspondent ». « Rational Software a été vendu pour 2,1 milliards de dollars à IBM le
+20 février 2003. »</p>
+<div class="callout warn"><div class="callout-title">Image non vérifiée — diapo 13</div>
+<p>Les images d'historique (image16.png, image17.gif, image18.png) ne sont pas décrites dans ce site.</p></div>
+
+<h2 id="les-9-diagrammes-uml-du-support">Les 9 diagrammes UML du support</h2>
+<span class="src">Source : diapo 14</span>
+<p>« UML définit 9 types de diagrammes dans deux catégories de vues, les vues statiques et les vues dynamiques. »</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Vue statique</th><th>Rôle selon le support</th></tr></thead>
+<tbody>
+<tr><td>Cas d'utilisation</td><td>« décrivent le comportement et les fonctions d'un système du point de vue de l'utilisateur »</td></tr>
+<tr><td>Classes</td><td>« décrivent la structure statique, les types et les relations des ensembles d'objets »</td></tr>
+<tr><td>Objets</td><td>« décrivent les objets d'un système et leurs relations »</td></tr>
+<tr><td>Composants</td><td>« décrivent les composants physiques et l'architecture interne d'un logiciel »</td></tr>
+<tr><td>Déploiement</td><td>« décrivent la répartition des programmes exécutables sur les différents matériels »</td></tr>
+</tbody></table></div>
+<div class="table-scroll"><table>
+<thead><tr><th>Vue dynamique</th><th>Rôle selon le support</th></tr></thead>
+<tbody>
+<tr><td>Collaboration</td><td>« décrivent les messages entre objets (liens et interactions) »</td></tr>
+<tr><td>États-transitions</td><td>« décrivent les différents états d'un objet »</td></tr>
+<tr><td>Activités</td><td>« décrivent les comportements d'une opération (en termes d'actions) »</td></tr>
+<tr><td>Séquence</td><td>« décrivent de manière temporelle les interactions entre objets et acteur »</td></tr>
+</tbody></table></div>
+
+<h2 id="ce-que-les-td-demandent">Ce que les TD demandent</h2>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<p>Les énoncés de TD emploient trois de ces diagrammes :</p>
+<ul>
+  <li><strong>diagramme de cas d'utilisation</strong> : acteurs et fonctions (TD1 Ex. 2, 7, 8, 9, 10 ; TD2 Ex. 3, 5) ;</li>
+  <li><strong>diagramme de classes</strong> : classes, attributs, méthodes et associations (presque tous les exercices de conception) ;</li>
+  <li><strong>diagramme de séquence</strong> : déroulement temporel d'un scénario, par exemple « créer un compte puis
+  effectuer un virement » (TD1 Ex. 2, 7, 8, 9, 10 ; TD2 Ex. 3, 5).</li>
+</ul>
+<p>Notation utile pour lire le diagramme UML du TD1 Exercice 5 : une flèche en <strong>pointillés</strong> avec un
+triangle creux représente une <strong>réalisation d'interface</strong> (<code>implements</code>) ; une flèche pleine
+avec un triangle creux représente un <strong>héritage</strong> (<code>extends</code>).</p></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 11, 13</div>
+<p>Les petits schémas des diapos 11 et 13 n'ont pas été relus : seul leur texte légendé est repris.</p></div>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="introduction-poo.html"><span class="dir">← Chapitre précédent</span><span class="ttl">01. Introduction à la POO</span></a><a class="next" href="java-intro.html"><span class="dir">Chapitre suivant →</span><span class="ttl">03. Java : présentation</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

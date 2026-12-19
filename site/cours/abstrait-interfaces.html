@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="14. Classes abstraites, interfaces et classes internes — Support : diapos 221-231">
+<meta name="color-scheme" content="light">
+<title>14. Classes abstraites, interfaces et classes internes — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 14 / 16</span>
+<h1>14. Classes abstraites, interfaces et classes internes</h1>
+<div class="badges"><span class="badge">Support : diapos 221-231</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Définir une classe abstraite et une méthode abstraite.</li>
+  <li>Définir une interface, la syntaxe <code>implements</code> et l'implémentation multiple.</li>
+  <li>Distinguer classes internes (membre, locale, statique) et classes anonymes.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#classes-abstraites">Classes abstraites</a></li>
+<li><a href="#interfaces">Interfaces</a></li>
+<li><a href="#classes-internes-imbriquees">Classes internes (imbriquées)</a></li>
+<li><a href="#classes-anonymes">Classes anonymes</a></li>
+<li><a href="#illustration-abstraite-interface-et-classes-internes">Illustration : abstraite, interface et classes internes</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="classes-abstraites">Classes abstraites</h2>
+<span class="src">Source : diapo 222</span>
+<blockquote class="quote">
+<p>« Une classe abstraite est une classe modèle qui ne permet pas d'instancier des objets. »</p>
+<p>« L'intérêt d'une classe abstraite, qu'il est juste utilisé pour l'héritage ➔ Une classe abstraite contient des
+méthodes et champs comme toute classe simple. »</p>
+<p>« Une classe abstraite peut contenir une méthode abstraite (on définit juste le prototype, ce type de méthode
+est public). Toute classe contenant une méthode abstraite est une classe abstraite. »</p>
+<footer>Support, diapo 222</footer>
+</blockquote>
+<pre><code>SYNTAXE
+abstract class A
+{
+   ….
+}
+
+class A
+{
+   …. abstract public type methode(type …);
+   …..
+}</code></pre>
+<p>La diapo 223 donne un exemple (image non vérifiée).</p>
+
+<h2 id="interfaces">Interfaces</h2>
+<span class="src">Source : diapos 224-225</span>
+<blockquote class="quote">
+<p>« Une interface est une classe abstraite n'implémentant aucune méthode, ni champs. Uniquement des constantes et
+méthodes abstraites. »</p>
+<p>« L'intérêt d'une interface, qu'elle oblige la redéfinition des méthodes abstraites par les classes
+dérivées. »</p>
+<p>« Une classe peut implémenter (au lieu d'hériter) une ou plusieurs interfaces »</p>
+<footer>Support, diapo 224</footer>
+</blockquote>
+<pre><code>SYNTAXE
+public/&lt;droitpaquetage&gt; interface I
+{
+   ….
+   int methode (….);
+}</code></pre>
+<p>Diapo 225 — remarque : « une classe peut implémenter plusieurs interfaces : <code>Class A implements I,
+II….</code> » (exemple en image non vérifiée).</p>
+
+<h2 id="classes-internes-imbriquees">Classes internes (imbriquées)</h2>
+<span class="src">Source : diapo 227</span>
+<blockquote class="quote">
+<p>« Les classes internes (inner classes) sont les classes déclarer dans une classe (externe ou englobante) ou au
+niveau d'une méthode locale. »</p>
+<p>« Les classes internes améliore la maintenance et localisation du code au même emplacement. »</p>
+<p>« Une classe internes a accès à tous les membres de la classe englobante même ceux privées. »</p>
+<p>« La déclaration des classes internes peut se faire dans l'ordre que l'on souhaite à l'intérieur du bloc de
+déclaration de la classe englobante. »</p>
+<p>« Les classes internes peuvent être ou non déclarées static. Mais on ne déclare pas de membre statique dans une
+classe interne. »</p>
+<p>« Les classes internes déclarées static sont des classes pour lesquelles l'espace de noms est celui de la
+classe englobante. »</p>
+<footer>Support, diapo 227</footer>
+</blockquote>
+<p>Diapos 228-229 :</p>
+<ul>
+  <li>« Pour appeler un objet de la classe interne, il faut d'abord créer un objet de la classe externe. » (diapo 228,
+  exemple en image non vérifiée)</li>
+  <li>« La classe interne est déclarée au niveau d'une méthode, sa porté est local à la méthode. » « L'objet de la
+  classe interne devrait être instancier au niveau de la méthode » (diapo 229)</li>
+</ul>
+<p>Diapo 230 :</p>
+<blockquote class="quote">
+<p>« Les classes internes (inner classes) sont soit static ou pas, et elles sont déclarées à l'interieur d'une
+classe englobante ou bien dans une méthode locale. »</p>
+<p>« Une classe interne statique est une classe imbriquée qui est un membre statique de la classe externe. Il est
+possible d'y accéder sans instancier la classe externe, en utilisant d'autres membres statiques. Tout comme les
+membres statiques, une classe imbriquée statique n'a pas accès aux variables d'instance et aux méthodes de la
+classe externe. »</p>
+<footer>Support, diapo 230</footer>
+</blockquote>
+
+<h2 id="classes-anonymes">Classes anonymes</h2>
+<span class="src">Source : diapo 231</span>
+<blockquote class="quote">
+<p>« Une classe interne déclarée sans nom de classe est appelée classe interne anonyme. Dans le cas de classes
+internes anonymes, nous les déclarons et les instancions en même temps. Généralement, ils sont utilisés chaque
+fois que vous devez remplacer la méthode d'une classe ou d'une interface. »</p>
+<footer>Support, diapo 231</footer>
+</blockquote>
+
+<h2 id="illustration-abstraite-interface-et-classes-internes">Illustration : abstraite, interface et classes internes</h2>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>abstract class Vehicule {                    // classe abstraite : non instanciable
+    protected String marque;
+    public Vehicule(String marque) { this.marque = marque; }
+    public abstract void demarrer();          // méthode abstraite
+    public void arreter() { System.out.println(marque + " s'arrête"); }
+}
+
+interface Crashable {                         // interface
+    void crash();                             // méthode abstraite (implicitement public)
+}
+
+class Voiture extends Vehicule implements Crashable {
+    public Voiture(String marque) { super(marque); }
+    @Override public void demarrer() { System.out.println(marque + " démarre"); }
+    @Override public void crash() { System.out.println("Crash de la voiture"); }
+}
+
+class Avion implements Crashable, Comparable&lt;Avion&gt; {  // plusieurs interfaces
+    @Override public void crash() { System.out.println("Crash de l'avion"); }
+    @Override public int compareTo(Avion autre) { return 0; }
+}
+
+public class Demo {
+    class Interne {                          // classe interne membre (non statique)
+        int valeur = 1;                      // accède aux membres de Demo
+    }
+    static class Imbriquee {                 // classe interne statique
+        int valeur = 2;
+    }
+    public static void main(String[] args) {
+        Demo demo = new Demo();
+        Demo.Interne i = demo.new Interne();          // nécessite l'instance externe
+        Demo.Imbriquee s = new Demo.Imbriquee();      // pas besoin d'instance externe
+        Crashable c = new Crashable() {               // classe anonyme
+            @Override public void crash() { System.out.println("Anonyme"); }
+        };
+        c.crash();
+    }
+}</code></pre>
+<p>Exemple ajouté par le site pour illustrer les diapos 222-231.</p></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 223, 225, 228, 231</div>
+<p>Les exemples en image des diapos 223, 225, 228 et 231 n'ont pas été relus dans cette version.</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li>Une classe abstraite ne s'instancie pas ; elle peut contenir des méthodes abstraites que les sous-classes
+  doivent redéfinir.</li>
+  <li>Une interface déclare des méthodes abstraites (et des constantes) ; une classe peut en implémenter plusieurs
+  avec <code>implements</code>.</li>
+  <li>Une classe interne non statique dépend d'une instance externe ; une classe interne statique non.</li>
+  <li>Une classe anonyme déclare et instancie en même temps une sous-classe ou une implémentation d'interface.</li>
+</ul>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="heritage.html"><span class="dir">← Chapitre précédent</span><span class="ttl">13. Héritage &amp; polymorphisme</span></a><a class="next" href="exceptions.html"><span class="dir">Chapitre suivant →</span><span class="ttl">15. Exceptions</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

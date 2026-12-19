@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="7. Structures de contrôle — Support : diapos 100-113">
+<meta name="color-scheme" content="light">
+<title>7. Structures de contrôle — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 07 / 16</span>
+<h1>7. Structures de contrôle</h1>
+<div class="badges"><span class="badge">Support : diapos 100-113</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Écrire des conditions avec <code>if / else</code> et <code>switch / case</code>.</li>
+  <li>Choisir entre <code>for</code>, <code>for-each</code>, <code>while</code> et <code>do-while</code>.</li>
+  <li>Comprendre <code>break</code>, <code>continue</code> et les boucles infinies.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#definition-et-liste-des-structures">Définition et liste des structures</a></li>
+<li><a href="#if-else">if / else</a></li>
+<li><a href="#switch-case">switch / case</a></li>
+<li><a href="#les-boucles">Les boucles</a></li>
+<li><a href="#boucle-infinie-break-et-continue">Boucle infinie, break et continue</a></li></ol></nav>
+<h2 id="definition-et-liste-des-structures">Définition et liste des structures</h2>
+<span class="src">Source : diapo 100</span>
+<blockquote class="quote"><p>« Les structures de contrôle permettent de conditionner l'exécution d'un bloc
+d'instruction en fonction d'un ou plusieurs critères ou règles (conditions). »</p><footer>Support, diapo 100</footer></blockquote>
+<p>Le support liste : <strong>IF-ELSE</strong> (SI-SINON), <strong>SWITCH-CASE</strong>, <strong>FOR</strong>
+(Pour-Faire), <strong>FOR-EACH</strong> (Pour-Chaque-Faire), <strong>WHILE</strong> (Tant que),
+<strong>DO-WHILE</strong> (Faire-Tant que).</p>
+
+<h2 id="if-else">if / else</h2>
+<span class="src">Source : diapo 101</span>
+<pre><code>if (expression)
+{  // statements
+}
+else { // some other code
+}</code></pre>
+<p>« Pour le test si et sinon, le bloc d'instruction est exécuté une seul fois, si la condition (expression) est vrais. » (diapo 101)</p>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 102) — sorties seules</div>
+<p>Les images de la diapo 102 montrent notamment les sorties :</p>
+<pre><code>Number is positive.
+This statement is always executed.</code></pre>
+<pre><code>Largest number is 4.5</code></pre>
+<p>Le code source correspondant (images 176-178) n'a pas été relu : il n'est pas reproduit ici.</p></div>
+
+<h2 id="switch-case">switch / case</h2>
+<span class="src">Source : diapos 103-104</span>
+<blockquote class="quote"><p>« Amélioration des tests imbriqués, le Switch effectue une évaluation de la condition
+(variable/expression) et fait un aiguillage vers l'exécution du bloc correspondant à son cas (CASE) »</p><footer>Support, diapo 103</footer></blockquote>
+<pre><code>switch (variable/expression)
+{
+case VALUE1:
+    // statements
+    break;
+case VALUE2:
+    // statements
+    break;
+default:
+    // statements
+}</code></pre>
+<p>Types acceptés (diapo 104) :</p>
+<ul>
+  <li>« Les types primitives et leurs enveloppes: int (Integer), short (Short), byte (Byte), et char (Char). »</li>
+  <li>« Les chaines de caractère (String) »</li>
+  <li>« Enumération »</li>
+</ul>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 105)</div>
+<pre><code>class Calculator {
+    public static void main(String[] args) {
+        char operator;
+        Double number1, number2, result;
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter operator (either +, -, * or /): ");
+        operator = scanner.next().charAt(0);
+        System.out.print("Enter number1 and number2 respectively: ");
+        number1 = scanner.nextDouble();
+        number2 = scanner.nextDouble();
+
+        switch (operator) {
+            case '+':
+                result = number1 + number2;
+                System.out.print(number1 + "+" + number2 + " = " + result);
+                break;
+            case '-':
+                result = number1 - number2;
+                System.out.print(number1 + "-" + number2 + " = " + result);
+                break;
+            case '*':
+                result = number1 * number2;
+                System.out.print(number1 + "*" + number2 + " = " + result);
+                break;
+            case '/':
+                result = number1 / number2;
+                System.out.print(number1 + "/" + number2 + " = " + result);
+                break;
+            default:
+                System.out.println("Invalid operator!");
+                break;
+        }
+    }
+}</code></pre>
+<p>Code affiché tel quel sur l'image de la diapo 105 (le <code>import java.util.Scanner;</code> n'est pas visible dans
+le cadrage).</p></div>
+
+<h2 id="les-boucles">Les boucles</h2>
+<span class="src">Source : diapos 106-108</span>
+<blockquote class="quote"><p>« La boucle permet de répéter (itération) un bloc d'instruction, tant que la condition est
+vérifiée (vrais) »</p><footer>Support, diapo 106</footer></blockquote>
+<p>« En Java, il y a trois catégorie de boucle : Boucle tant que (While) ; Boucle pour (for &amp; for each) ;
+Boucle faire…tant que (do…While). » « Pour continuer ou arrêter le traitement de la boucle, on peut faire appel à
+« break » ou « continue » » (diapo 106).</p>
+<pre><code>// FOR (diapo 107)
+for (Init.; test; Maj.)
+{
+    // code
+}
+
+// FOR EACH (diapo 107)
+for (type variable : collection)
+{
+    // code
+}
+
+// WHILE (diapo 108)
+while (testExpression)
+{
+    // codes
+}
+
+// DO...WHILE (diapo 108)
+do
+{
+    // codes
+}
+while (testExpression);</code></pre>
+
+<h2 id="boucle-infinie-break-et-continue">Boucle infinie, break et continue</h2>
+<span class="src">Source : diapos 109-113</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 109)</div>
+<pre><code>class Infinite {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 1; i &lt;= 10; --i) {
+            System.out.println("Hello");
+        }
+    }
+}</code></pre>
+<p>La condition <code>i &lt;= 10</code> reste vraie car <code>i</code> décroît : la boucle ne se termine jamais
+(boucle infinie).</p></div>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 110, image 192)</div>
+<pre><code>class Test {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 10; ++i) {
+            if (i == 5) {
+                break;
+            }
+            System.out.println(i);
+        }
+    }
+}</code></pre>
+<p><em>Sortie attendue (calcul du site) :</em> <code>1 2 3 4</code> (l'instruction <code>break</code> quitte la
+boucle dès que <code>i</code> vaut 5).</p></div>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 112, image 196)</div>
+<p>Schémas de flux du <code>continue</code> affichés :</p>
+<pre><code>while (testExpression) {      do {
+    // codes                      // codes
+    if (testExpression) {         if (testExpression) {
+        continue;                     continue;
+    }                             }
+    // codes                      // codes
+}                             } while (testExpression);
+
+for (init; testExpression; update) {
+    // codes
+    if (testExpression) {
+        continue;
+    }
+    // codes
+}</code></pre>
+<p><code>continue</code> saute le reste du corps de l'itération et passe à l'itération suivante.</p></div>
+
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>// switch sur String (type autorisé selon diapo 104)
+String jour = "MARDI";
+switch (jour) {
+    case "LUNDI":  System.out.println("Début"); break;
+    case "MARDI":  System.out.println("Suite"); break;
+    default:       System.out.println("Autre");
+}
+// continue : n'affiche que les pairs de 0 à 6
+for (int i = 0; i &lt; 7; i++) {
+    if (i % 2 != 0) continue;
+    System.out.print(i + " ");
+}
+// sortie : 0 2 4 6</code></pre></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 102 (code), 111, 113</div>
+<p>Les captures de code des exemples <code>if/else</code> (diapo 102), l'exemple de <code>break</code> (diapo 111)
+et les exemples de <code>continue</code> (diapo 113) n'ont pas été relus : leur contenu exact n'est pas décrit ici.</p></div>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="operateurs.html"><span class="dir">← Chapitre précédent</span><span class="ttl">06. Opérateurs</span></a><a class="next" href="tableaux.html"><span class="dir">Chapitre suivant →</span><span class="ttl">08. Tableaux</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

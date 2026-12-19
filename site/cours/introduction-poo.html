@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="1. Introduction à la programmation orientée objet — Support : diapos 4-9">
+<meta name="color-scheme" content="light">
+<title>1. Introduction à la programmation orientée objet — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 01 / 16</span>
+<h1>1. Introduction à la programmation orientée objet</h1>
+<div class="badges"><span class="badge">Support : diapos 4-9</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Distinguer <strong>classe</strong>, <strong>objet</strong> et <strong>instanciation</strong>.</li>
+  <li>Retenir les quatre concepts introduits par le support : classe, encapsulation, héritage, polymorphisme.</li>
+  <li>Relier la POO à la programmation structurée et comprendre l'apport de B. Stroustrup.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#de-la-programmation-structuree-a-la-poo">De la programmation structurée à la POO</a></li>
+<li><a href="#classe-objet-et-instanciation">Classe, objet et instanciation</a></li>
+<li><a href="#les-quatre-concepts-introduits-par-le-support">Les quatre concepts introduits par le support</a></li>
+<li><a href="#fonctions-membres-publiques-d-une-classe">Fonctions membres publiques d&#x27;une classe</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="de-la-programmation-structuree-a-la-poo">De la programmation structurée à la POO</h2>
+<span class="src">Source : diapo 5</span>
+<blockquote class="quote">
+<p>« Programmation orientée objet c'est une programmation des classes (catégories d'objet) »</p>
+<p>« La programmation orientée objet est une amélioration de la programmation structurée, pour une meilleur «réutilisation et extension » »</p>
+<footer>Support, diapo 5</footer>
+</blockquote>
+<p>L'encadré de la même diapositive résume l'idée : <strong>« UNE CLASSE = {MÉTHODES + ATTRIBUTS} »</strong>.
+Une classe regroupe donc à la fois des <em>données</em> et des <em>traitements</em>.</p>
+<span class="src">Source : diapo 6</span>
+<p>« L'objectif principal de B. STROUSTRUP était d'ajouter des classes au langage C et donc, de « greffer » sur un
+langage de programmation procédurale des possibilités de « programmation orientée objet » » (diapo 6).
+Le support illustre la comparaison entre un « Programmeur en C » et un « Programmeur en C++ » par des images
+(voir l'encadré « Non vérifié » en fin de chapitre).</p>
+
+<h2 id="classe-objet-et-instanciation">Classe, objet et instanciation</h2>
+<span class="src">Source : diapos 7, 9, 167-168</span>
+<ul>
+  <li>« La classe est une amélioration de la notion de structure en programmation structurée, en ajoutant en plus de la
+  description des données, la description des méthodes (fonctions), appelées membres de la classe. » (diapo 7)</li>
+  <li>« Le but de la création d'une classe est l'ajout d'un nouveau type au programme outre que les types primitives
+  (exemple personne, voiture, arbre…), toute en fixant les modalités d'accès (la visibilité) aux membres de la classe. » (diapo 7)</li>
+  <li>« L'objet est une instance de la classe : un exemplaire typique de la classe. » (diapo 7)</li>
+  <li>« L'instanciation d'un Objet : c'est l'opération qui consiste à créer l'objet de type Classe. » (diapo 9)</li>
+  <li>Syntaxe donnée en partie POO : <code>&lt;nomclasse&gt; obj = new nomclasse();</code> (diapo 168).</li>
+</ul>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>class Voiture {                 // classe = attributs + méthodes
+    String marque;
+    int vitesse;
+    void accelerer(int delta) { vitesse += delta; }
+}
+Voiture v = new Voiture();      // instanciation : v est un objet (une instance)
+v.marque = "Renault";
+v.accelerer(50);</code></pre>
+<p>Exemple ajouté par le site pour matérialiser le schéma « méthodes + attributs » de la diapo 5.</p></div>
+
+<h2 id="les-quatre-concepts-introduits-par-le-support">Les quatre concepts introduits par le support</h2>
+<span class="src">Source : diapo 8</span>
+<div class="table-scroll"><table>
+<thead><tr><th>Concept</th><th>Définition du support (diapo 8)</th></tr></thead>
+<tbody>
+<tr><td><strong>Classe</strong></td><td>« Classification des objets ayant les mêmes méthodes et données. »</td></tr>
+<tr><td><strong>Encapsulation des données</strong></td><td>« C'est le passage obligé par les méthodes pour la manipulation des données. »</td></tr>
+<tr><td><strong>Héritage</strong></td><td>« La création d'une nouvelle classe à partir d'une classe existante, toute en rajoutant de nouvelles méthodes et données. »</td></tr>
+<tr><td><strong>Polymorphisme</strong></td><td>« Quand une classe dérivée (héritière) redéfinit (ou modifie) les méthodes héritées de la classe mère. »</td></tr>
+</tbody></table></div>
+<p>Ces définitions sont volontairement courtes : elles sont développées dans les chapitres 12 à 14
+(classes/objets, héritage, abstrait/interfaces).</p>
+
+<h2 id="fonctions-membres-publiques-d-une-classe">Fonctions membres publiques d'une classe</h2>
+<span class="src">Source : diapo 9</span>
+<ul>
+  <li><strong>Constructeur</strong> : « pour construire l'objet ».</li>
+  <li><strong>Destructeur</strong> : « pour détruire l'objet ».</li>
+  <li><strong>Accesseurs</strong> : « pour lire les données ».</li>
+  <li><strong>Modificateurs</strong> : « pour modifier les données ».</li>
+</ul>
+<div class="callout precise"><div class="callout-title">Précision du site — destructeur en Java</div>
+<p>La diapo 9 présente le destructeur comme une fonction membre. En Java, il n'y a pas de méthode de destruction
+explicite : la libération est automatique grâce au <strong>ramasse-miettes</strong> (<em>garbage collector</em>),
+comme le précise la diapo 177 (« Le destructeur est automatique en java, grâce au mécanisme du ramasse-miettes
+(GARBAGE COLLECTOR) »).</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li>Une classe est un <strong>type</strong> qui regroupe données (attributs) et comportements (méthodes).</li>
+  <li>Un objet est une <strong>instance</strong> concrète de cette classe, créée avec <code>new</code>.</li>
+  <li>La POO vise la réutilisation et l'extension du code par rapport à la programmation structurée.</li>
+</ul>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 6, 8, 9</div>
+<p>Les illustrations (portraits, schémas, images C/C++) des diapos 6, 8 et 9 n'ont pas été relues une par une
+dans cette version : leur contenu graphique exact n'est pas décrit ici. Seul le texte ci-dessus est repris.</p></div>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><span class="spacer" aria-hidden="true"></span><a class="next" href="uml.html"><span class="dir">Chapitre suivant →</span><span class="ttl">02. UML</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

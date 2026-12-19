@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="16. Génériques et collections — Support : diapos 248-271">
+<meta name="color-scheme" content="light">
+<title>16. Génériques et collections — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 16 / 16</span>
+<h1>16. Génériques et collections</h1>
+<div class="badges"><span class="badge">Support : diapos 248-271</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Comprendre méthodes et classes génériques, et les conventions de nommage des types paramétrés.</li>
+  <li>Connaître le framework Collection : <code>List</code>, <code>Set</code>, <code>Map</code>, <code>Queue</code> et
+  leurs classes principales.</li>
+  <li>Choisir la collection adaptée (ordre, doublons, clé/valeur).</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#methodes-et-classes-generiques">Méthodes et classes génériques</a></li>
+<li><a href="#methode-generique-regles">Méthode générique : règles</a></li>
+<li><a href="#le-framework-collection">Le framework Collection</a></li>
+<li><a href="#les-quatre-familles-de-collections">Les quatre familles de collections</a></li>
+<li><a href="#methodes-de-l-interface-collection-diapo-256">Méthodes de l&#x27;interface Collection (diapo 256)</a></li>
+<li><a href="#list-arraylist-linkedlist-vector">List, ArrayList, LinkedList, Vector</a></li>
+<li><a href="#stack">Stack</a></li>
+<li><a href="#queue-et-priorityqueue">Queue et PriorityQueue</a></li>
+<li><a href="#set">Set</a></li>
+<li><a href="#map">Map</a></li>
+<li><a href="#quand-utiliser-list-set-ou-map">Quand utiliser List, Set ou Map ?</a></li>
+<li><a href="#comparaison-list-set-map-diapo-270">Comparaison List / Set / Map (diapo 270)</a></li>
+<li><a href="#illustration-generiques-et-collections-en-pratique">Illustration : génériques et collections en pratique</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="methodes-et-classes-generiques">Méthodes et classes génériques</h2>
+<span class="src">Source : diapo 249</span>
+<blockquote class="quote">
+<p>« Les méthodes génériques Java et les classes génériques permettent aux programmeurs de spécifier, avec une
+seule déclaration de méthode, un ensemble de méthodes associées, ou avec une seule déclaration de classe, un
+ensemble de types associés, respectivement. »</p>
+<p>« En utilisant le concept des génériques, nous pourrions écrire une méthode générique pour trier un tableau
+d'objets, puis invoquer la méthode générique avec des tableaux Integer, Double arrays, String arrays et ainsi
+de suite, pour trier les éléments du tableau »</p>
+<footer>Support, diapo 249</footer>
+</blockquote>
+<p>La diapo 250 indique : « Par convention on attribue un nom pour chaque type paramétré : » (tableau en image).
+La diapo 251 donne des exemples (images).</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 250-251</div>
+<p>Le tableau des conventions de nommage (diapo 250) et les exemples de classes/méthodes génériques (diapo 251)
+sont des images non relues dans cette version.</p></div>
+
+<h2 id="methode-generique-regles">Méthode générique : règles</h2>
+<span class="src">Source : diapo 252</span>
+<blockquote class="quote">
+<p>« Méthode générique : c'est une méthode permettant de généraliser un traitement pour un ensemble de cas de
+figure, vous pouvez écrire une seule déclaration de méthode générique qui peut être appelée avec des arguments
+de différents types. Voici les règles pour définir les méthodes génériques : »</p>
+<ul>
+  <li>« Toutes les déclarations de méthode génériques ont une section du type paramétré délimitée par des crochets
+  angulaires (&lt; et &gt;) qui précède le type de retour de la méthode. »</li>
+  <li>« Chaque section du type paramétré contient un ou plusieurs type paramétrés de type séparés par des virgules.
+  Un type paramétré est un identificateur qui spécifie un nom de type générique. »</li>
+  <li>« Les types paramétrés de type ne peuvent représenter que des types de référence, pas des types primitifs
+  (comme int, double et char). »</li>
+</ul>
+<footer>Support, diapo 252</footer>
+</blockquote>
+<p>La diapo 253 donne un exemple (image non vérifiée).</p>
+
+<h2 id="le-framework-collection">Le framework Collection</h2>
+<span class="src">Source : diapo 254</span>
+<blockquote class="quote">
+<p>« Collection en Java est un framework qui fournit une architecture pour stocker et manipuler un groupe d'objets.
+Les collections en Java peuvent réaliser toutes les opérations que vous effectuez sur des données telles que
+la recherche, le tri, l'insertion, la manipulation et la suppression. Le framework Collection fournit de
+nombreuses interfaces (Set, List, Queue, Deque) et classes (ArrayList, Vector, LinkedList, PriorityQueue,
+HashSet, LinkedHashSet, TreeSet). »</p>
+<footer>Support, diapo 254</footer>
+</blockquote>
+<figure class="figure">
+  <img src="../assets/img/collections-hierarchie-diapo254.png" alt="Hiérarchie des collections Java : Iterable, Collection, List, Queue, Set et leurs classes">
+  <figcaption>Diapo 254, <code>image397.png</code> — hiérarchie <code>Iterable → Collection → List / Queue /
+  Set</code> (interfaces en rouge, classes en orange) : <code>ArrayList</code>, <code>LinkedList</code>,
+  <code>Vector</code>, <code>Stack</code>, <code>PriorityQueue</code>, <code>Deque</code>,
+  <code>ArrayDeque</code>, <code>HashSet</code>, <code>LinkedHashSet</code>, <code>SortedSet</code>,
+  <code>TreeSet</code>. Image source relue.</figcaption>
+</figure>
+
+<h2 id="les-quatre-familles-de-collections">Les quatre familles de collections</h2>
+<span class="src">Source : diapo 255</span>
+<blockquote class="quote">
+<p>« Une collection est un regroupement d'objets qui sont désignés sous le nom d'éléments. »</p>
+<p>« L'API Collections propose un ensemble d'interfaces et de classes dont le but est de stocker de multiples
+objets. Elle propose quatre grandes familles de collections, chacune définie par une interface de base : »</p>
+<ul>
+  <li>« <strong>List</strong> : collection d'éléments ordonnés qui accepte les doublons »</li>
+  <li>« <strong>Set</strong> : collection d'éléments non ordonnés par défaut qui n'accepte pas les doublons »</li>
+  <li>« <strong>Map</strong> : collection sous la forme d'une association de paires clé/valeur »</li>
+  <li>« <strong>Queue et Deque</strong> : collections qui stockent des éléments dans un certain ordre avant qu'ils ne soient
+  extraits pour traitement »</li>
+</ul>
+<footer>Support, diapo 255</footer>
+</blockquote>
+
+<h2 id="methodes-de-l-interface-collection-diapo-256">Méthodes de l'interface Collection (diapo 256)</h2>
+<span class="src">Source : diapo 256 — image vérifiée</span>
+<figure class="figure">
+  <img src="../assets/img/collections-methodes-diapo256.png" alt="Tableau des méthodes de l'interface Collection">
+  <figcaption>Diapo 256, <code>image398.png</code> — tableau des méthodes de l'interface <code>Collection</code>
+  (image source relue).</figcaption>
+</figure>
+<div class="table-scroll"><table>
+<thead><tr><th>Méthode</th><th>Méthode</th></tr></thead>
+<tbody>
+<tr><td><code>add(E)</code></td><td><code>remove(Object)</code></td></tr>
+<tr><td><code>addAll(Collection&lt;? extends E&gt;)</code></td><td><code>removeAll(Collection&lt;?&gt;)</code></td></tr>
+<tr><td><code>removeIf(Predicate&lt;? super E&gt;)</code></td><td><code>retainAll(Collection&lt;?&gt;)</code></td></tr>
+<tr><td><code>size()</code></td><td><code>clear()</code></td></tr>
+<tr><td><code>contains(Object)</code></td><td><code>iterator()</code></td></tr>
+<tr><td><code>toArray()</code></td><td><code>isEmpty()</code></td></tr>
+<tr><td><code>spliterator()</code></td><td><code>equals(Object)</code></td></tr>
+</tbody></table></div>
+
+<h2 id="list-arraylist-linkedlist-vector">List, ArrayList, LinkedList, Vector</h2>
+<span class="src">Source : diapos 257-262</span>
+<p><strong>Interface List (diapo 257)</strong> :</p>
+<blockquote class="quote">
+<p>« List est une interface fille de Collection. Il s'agit d'une collection ordonnée dans laquelle des valeurs en
+double peuvent être stockées. Comme List préserve l'ordre d'insertion, il permet l'accès positionnel et
+l'insertion d'éléments. L'interface List est implémentée par les classes ArrayList, LinkedList, Vector et
+Stack. »</p>
+<footer>Support, diapo 257</footer>
+</blockquote>
+<p><strong>ArrayList (diapo 257)</strong> :</p>
+<blockquote class="quote">
+<p>« La classe ArrayList implémente l'interface List. Il utilise un tableau dynamique pour stocker l'élément en
+double de différents types. La classe ArrayList maintient l'ordre d'insertion et n'est pas synchronisée. Les
+éléments stockés dans la classe ArrayList sont accessibles de manière aléatoire. »</p>
+<footer>Support, diapo 257</footer>
+</blockquote>
+<p><strong>LinkedList (diapo 259)</strong> :</p>
+<blockquote class="quote">
+<p>« LinkedList implémente l'interface Collection. Il utilise une liste doublement liée en interne pour stocker
+les éléments. Il peut stocker les éléments en double. Il maintient l'ordre d'insertion et n'est pas
+synchronisé. Dans LinkedList, la manipulation est rapide car aucun décalage n'est requis. »</p>
+<footer>Support, diapo 259</footer>
+</blockquote>
+<p><strong>Vector (diapo 261)</strong> :</p>
+<blockquote class="quote">
+<p>« Vector utilise un tableau dynamique pour stocker les éléments. Il est similaire à ArrayList. Cependant, il
+est synchronisé et contient de nombreuses méthodes qui ne font pas partie du framework Collection. »</p>
+<footer>Support, diapo 261</footer>
+</blockquote>
+<p>Les diapos 258, 260 et 262 donnent des exemples d'utilisation (images).</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 258, 260, 262</div>
+<p>Les exemples de code <code>ArrayList</code>, <code>LinkedList</code> et <code>Vector</code> n'ont pas été relus
+dans cette version.</p></div>
+
+<h2 id="stack">Stack</h2>
+<span class="src">Source : diapos 263-264</span>
+<blockquote class="quote">
+<p>« Stack est une sous-classe de Vector. Il implémente la structure de données LIFO(last-in-first-out) c'est-à-dire
+une pile. Stack contient toutes les méthodes de la classe Vector et fournit également ses méthodes comme
+push(), peek(), push(), qui définit ses propriétés. »</p>
+<footer>Support, diapo 263</footer>
+</blockquote>
+<div class="callout precise"><div class="callout-title">Précision du site — coquille de la source</div>
+<p>La diapo 263 liste <code>push()</code> deux fois ; les trois méthodes d'une pile sont
+<code>push()</code> (empiler), <code>pop()</code> (dépiler) et <code>peek()</code> (consulter le sommet).</p></div>
+<p>La diapo 264 donne un exemple (image non vérifiée).</p>
+
+<h2 id="queue-et-priorityqueue">Queue et PriorityQueue</h2>
+<span class="src">Source : diapo 265</span>
+<blockquote class="quote">
+<p>« L'interface Queue maintient l'ordre du FIFO(first-in-first-out) premier entré, premier sorti. Il peut être
+défini comme une liste ordonnée qui est utilisée pour contenir les éléments qui sont sur le point d'être
+traités. Il existe différentes classes comme PriorityQueue, Deque et ArrayDeque qui implémentent l'interface
+Queue. »</p>
+<footer>Support, diapo 265</footer>
+</blockquote>
+<p><strong>PriorityQueue</strong> : « La classe PriorityQueue implémente l'interface Queue. Il contient les éléments ou
+objets à traiter selon leurs priorités. PriorityQueue ne permet pas de stocker des valeurs nulles dans la
+queue. »</p>
+
+<h2 id="set">Set</h2>
+<span class="src">Source : diapo 266</span>
+<blockquote class="quote">
+<p>« Interface Set en Java se trouve dans le package java.util. Il hérite l'interface Collection. Il représente
+l'ensemble d'éléments non ordonnés qui ne nous permet pas de stocker les éléments en double. Nous pouvons
+stocker au plus une valeur nulle dans Set. Set est implémenté par HashSet, LinkedHashSet et TreeSet. »</p>
+<footer>Support, diapo 266</footer>
+</blockquote>
+<p>La diapo 266 contient aussi des exemples et une capture de sortie (images).</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapo 266</div>
+<p>Les exemples <code>Set</code>/<code>HashSet</code>/<code>TreeSet</code> et la capture de sortie de la diapo
+266 n'ont pas été relus dans cette version (seul le texte ci-dessus est repris).</p></div>
+
+<h2 id="map">Map</h2>
+<span class="src">Source : diapos 267-268</span>
+<blockquote class="quote">
+<p>« Map est un objet qui mappe les clés aux valeurs. Une Map ne peut pas contenir des clés en double. chaque clé
+correspond à une valeur. »</p>
+<footer>Support, diapo 267</footer>
+</blockquote>
+<p>La diapo 267 donne un exemple de code et la diapo 268 un exemple (images).</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 267-268</div>
+<p>Les exemples <code>Map</code> des diapos 267 et 268 n'ont pas été relus dans cette version.</p></div>
+<div class="callout precise"><div class="callout-title">Précision du site — clés uniques</div>
+<p>Une <code>Map</code> n'utilise pas <code>add()</code> : on insère une paire avec <code>put(clé, valeur)</code>
+(qui remplace la valeur si la clé existe déjà) et on lit avec <code>get(clé)</code>.</p></div>
+
+<h2 id="quand-utiliser-list-set-ou-map">Quand utiliser List, Set ou Map ?</h2>
+<span class="src">Source : diapo 269</span>
+<blockquote class="quote">
+<p><strong>« Quand utiliser List, Set et Map en Java »</strong></p>
+<ul>
+  <li>« Si vous ne souhaitez pas que les valeurs soient dupliquées dans la base de données, Set doit être votre
+  premier choix, car toutes ses classes n'autorisent pas les doublons. »</li>
+  <li>« Si des opérations de recherche fréquentes basées sur les valeurs d'index sont nécessaires, alors List
+  (ArrayList) constitue un meilleur choix. »</li>
+  <li>« S'il est nécessaire de maintenir l'ordre d'insertion, List est également préférée. »</li>
+  <li>« Si l'exigence est d'avoir un mappage clés/valeurs dans la base de données, alors Map est votre meilleur
+  choix. »</li>
+</ul>
+<footer>Support, diapo 269</footer>
+</blockquote>
+
+<h2 id="comparaison-list-set-map-diapo-270">Comparaison List / Set / Map (diapo 270)</h2>
+<span class="src">Source : diapo 270 — image vérifiée</span>
+<figure class="figure">
+  <img src="../assets/img/collections-comparaison-diapo270.png" alt="Tableau comparatif des collections List, Set et Map">
+  <figcaption>Diapo 270, <code>image421.png</code> — comparaison <code>List</code> / <code>Set</code> /
+  <code>Map</code> (image source relue).</figcaption>
+</figure>
+
+<h2 id="illustration-generiques-et-collections-en-pratique">Illustration : génériques et collections en pratique</h2>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>import java.util.*;
+
+class Boite&lt;T&gt; {                         // classe générique
+    private T contenu;
+    public void mettre(T contenu) { this.contenu = contenu; }
+    public T get() { return contenu; }
+}
+
+public class DemoCollections {
+    static &lt;T&gt; void afficher(T valeur) {          // méthode générique
+        System.out.println("Valeur : " + valeur);
+    }
+    public static void main(String[] args) {
+        Boite&lt;Integer&gt; b = new Boite&lt;&gt;();         // T = Integer (type de référence)
+        b.mettre(42);
+        afficher(b.get());
+        // Boite&lt;int&gt; impossible : pas de type primitif
+
+        List&lt;String&gt; liste = new ArrayList&lt;&gt;();   // ordre + doublons
+        liste.add("Java"); liste.add("Java"); liste.add("UML");
+        System.out.println(liste + " taille=" + liste.size()); // [Java, Java, UML] taille=3
+
+        Set&lt;String&gt; ensemble = new HashSet&lt;&gt;();   // pas de doublons
+        ensemble.add("Java"); ensemble.add("Java"); ensemble.add("UML");
+        System.out.println(ensemble);               // [Java, UML] (ordre non garanti)
+
+        Map&lt;String, Integer&gt; notes = new HashMap&lt;&gt;();
+        notes.put("Ada", 18); notes.put("Ada", 19);
+        System.out.println(notes.get("Ada"));       // 19 (clé unique)
+
+        Queue&lt;String&gt; file = new ArrayDeque&lt;&gt;();    // FIFO
+        file.add("premier"); file.add("second");
+        System.out.println(file.poll());            // premier
+
+        Deque&lt;Integer&gt; pile = new ArrayDeque&lt;&gt;();   // LIFO
+        pile.push(1); pile.push(2);
+        System.out.println(pile.pop());             // 2
+    }
+}</code></pre>
+<p>Exemple ajouté par le site pour illustrer les diapos 249-270. La diapo 271 (« Travaux dirigés ») renvoie
+vers le TD2 (classes internes, génériques, collections).</p></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 250, 251, 253, 258, 260, 262, 264, 266, 267, 268</div>
+<p>Les tableaux et exemples de code de ces diapositives n'ont pas été relus dans cette version. Les
+diagrammes vérifiés (diapos 254, 256, 270) et le diagramme d'héritage (diapo 195) sont affichés ci-dessus ou au
+<a href="heritage.html">chapitre 13</a>.</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li>Générique : <code>&lt;T&gt;</code> précède le type de retour d'une méthode ou le nom d'une classe ; seuls les
+  types de référence sont autorisés.</li>
+  <li><code>List</code> : ordonnée, doublons ; <code>Set</code> : pas de doublons ; <code>Map</code> : clés uniques
+  associées à des valeurs ; <code>Queue</code> : FIFO.</li>
+  <li><code>ArrayList</code> utilise un tableau dynamique ; <code>LinkedList</code> une liste doublement liée ;
+  <code>Stack</code> est LIFO ; <code>Vector</code> est synchronisé.</li>
+</ul>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="exceptions.html"><span class="dir">← Chapitre précédent</span><span class="ttl">15. Exceptions</span></a><span class="spacer" aria-hidden="true"></span></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

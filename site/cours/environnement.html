@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="4. Environnement de développement et premier programme — Support : diapos 29-57">
+<meta name="color-scheme" content="light">
+<title>4. Environnement de développement et premier programme — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 04 / 16</span>
+<h1>4. Environnement de développement et premier programme</h1>
+<div class="badges"><span class="badge">Support : diapos 29-57</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Comprendre le rôle d'un IDE et les étapes d'installation décrites par le support.</li>
+  <li>Connaître l'arborescence d'un projet Java (Eclipse) et le rôle de chaque fichier.</li>
+  <li>Écrire, compiler et exécuter le premier programme <code>Bonjour</code>.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#qu-est-ce-qu-un-ide">Qu&#x27;est-ce qu&#x27;un IDE ?</a></li>
+<li><a href="#eclipse">Eclipse</a></li>
+<li><a href="#installation-etapes-du-support">Installation (étapes du support)</a></li>
+<li><a href="#arborescence-du-projet-bonjour">Arborescence du projet « Bonjour »</a></li>
+<li><a href="#creer-le-premier-programme">Créer le premier programme</a></li>
+<li><a href="#plan-du-cours-et-evaluation-rappel-du-support">Plan du cours et évaluation (rappel du support)</a></li></ol></nav>
+<h2 id="qu-est-ce-qu-un-ide">Qu'est-ce qu'un IDE ?</h2>
+<span class="src">Source : diapo 29</span>
+<ul>
+  <li>« Un Environnement de Développement Intégrée (IDE) est un logiciel qui regroupe principalement : un éditeur
+  de texte, un compilateur, un éditeur des liens (exécutable) et d'un débuggeur, la documentation, le versionning,
+  de l'auto-complétion syntaxique,... »</li>
+  <li>« Un IDE permet a un développeur d'avoir une meilleur productivité ».</li>
+  <li>« Premier IDE est Maestro I (1977) ».</li>
+  <li>« En 2015, pour java les IDE les plus populaires : Eclipse, Visual Studio, Vim, NetBean… »</li>
+</ul>
+
+<h2 id="eclipse">Eclipse</h2>
+<span class="src">Source : diapos 33, 40-42</span>
+<ul>
+  <li>« ECLIPSE est un Environnement de Développement Intégrée (IDE) initié par IBM et annoncée au grand public en
+  Novembre 2001. »</li>
+  <li>Langages supportés : « Java, C/C++, PHP, JavaScript, COBOL, Python, C#… » ; multiplateforme : « Windows, Mac, Linux » ;
+  déclinaisons : « Java SE, JEE, Androïde, Cloud… ».</li>
+  <li>« La dernière version est Photon (supporte Java 10) » ; téléchargement : <code>https://www.eclipse.org/downloads/</code>.</li>
+</ul>
+<p>La diapo 40 (légendes textuelles de l'interface) cite : « Explorateur des projets », « Editeur de code JAVA »,
+« Console d'exécution, débogage, aide… », « Structure du fichier en cours », « Menu ».</p>
+<p>La diapo 41 explique :</p>
+<ul>
+  <li>« Exécution en mode débogage : C'est un menu permettant de lancer une perspective avec des fenêtres
+  supplémentaires pour permettre le débogage du source : points d'arrêt, variables, Expressions, affichage.. »</li>
+  <li>« Ajout d'un point d'arrêt : il suffit de double cliquer sur la ligne ».</li>
+  <li>« L'analyse de la Couverture du code : Est une mesure du % de couverture du code de l'ensemble des tests
+  unitaires possibles (techniques et fonctionnels) ».</li>
+</ul>
+<p>Menus de création (diapo 42) : « Java Project » ou « Project », « Package », « Class », « Interface », « Enum »,
+« Annotation », « JUnit Test Case ». Extrait fidèle :</p>
+<blockquote class="quote"><p>« « Interface » : Création d'une interface (un type particulier des classes, qui ne
+contiennent que les déclaration des variables et méthodes) »</p><footer>Support, diapo 42</footer></blockquote>
+
+<h2 id="installation-etapes-du-support">Installation (étapes du support)</h2>
+<span class="src">Source : diapos 34-39</span>
+<ol>
+  <li>Télécharger le JDK depuis <code>http://www.oracle.com/technetwork/java/javase/downloads/index.html</code> (diapo 35).</li>
+  <li>« Créer un nouvelle variable appelée : JAVA_HOME et ajouter le lien sur votre machine pour atteindre soit le
+  JRE ou le JDK déjà installer » (diapo 36).</li>
+  <li>Installer Eclipse depuis <code>https://www.eclipse.org/downloads/packages/installer</code> (diapo 37).</li>
+  <li>Lancer l'installation et découvrir l'espace de travail (diapos 38-40).</li>
+</ol>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 34-40</div>
+<p>Ces diapositives sont principalement des captures d'écran d'installation. Seules les étapes textuelles
+ci-dessus sont reprises ; les captures ne sont pas décrites.</p></div>
+
+<h2 id="arborescence-du-projet-bonjour">Arborescence du projet « Bonjour »</h2>
+<span class="src">Source : diapos 45, 46, 50, 51</span>
+<div class="table-scroll"><table>
+<thead><tr><th>Élément</th><th>Rôle selon le support</th></tr></thead>
+<tbody>
+<tr><td><code>\src</code></td><td>« contient tous les programmes sources en java (.java) » ; un dossier au nom du package y est créé (diapo 50).</td></tr>
+<tr><td><code>\bin</code></td><td>« contient tous les fichiers byte-code (.class) nécessaire à l'exécution » ; le fichier <code>Bonjour.class</code> y apparaît (diapo 51).</td></tr>
+<tr><td><code>.classpath</code></td><td>« le fichier qui contient les chemins des sources et exécutable du projet ».</td></tr>
+<tr><td><code>.project</code></td><td>« le fichier de description du projet ».</td></tr>
+<tr><td><code>JRE System Library</code></td><td>« Regroupe l'ensemble des fichiers ARchives de Java (.jar), contenant les librairies (.class) nécessaires lors de l'exécution des sources (.java) » (diapo 46).</td></tr>
+</tbody></table></div>
+<p>Pour exécuter un fichier JAR : <code>&gt;java nom-du-fichier.jar</code> (diapo 46).</p>
+
+<h2 id="creer-le-premier-programme">Créer le premier programme</h2>
+<span class="src">Source : diapos 47-49, 52, 54</span>
+<p>Étapes de création d'une classe (diapo 47) : « Nouveau &gt; Class » ; saisir un nom (par convention la première
+lettre en majuscule) ; laisser cocher « public » ; laisser Superclass « java.lang.Object » ; cocher
+« public static void main » pour générer la méthode principale ; laisser « Inherited abstract methods ».</p>
+<p>La classe <code>Bonjour.java</code> se trouve dans le package <code>bonjour</code> (diapo 48). Le programme
+minimal pour afficher « Bonjour » (diapo 49) est :</p>
+<pre><code>public static void main(String[] args) {
+    System.out.println("Bonjour");
+}</code></pre>
+<p>Dans une classe complète (diapo 54) :</p>
+<pre><code>public class &lt;nomclasse&gt;
+{
+    // Zone de déclaration des données
+    // Zone de déclaration des méthodes
+    // Zone de déclaration d'autres classes
+    public static void main(String[] args)
+    {
+        System.out.println("Bonjour");
+    }
+}</code></pre>
+<h3>Que fait <code>System.out.println("Bonjour")</code> ?</h3>
+<span class="src">Source : diapos 52, 54</span>
+<ul>
+  <li>« « println() » est une méthode de l'objet « System.out » de la classe « PrintStream », cette méthode permet
+  d'écrire/afficher au niveau de la sortie standard ».</li>
+  <li>« out est un objet de la classe « PrintStream », cet objet est créé au niveau de la classe System ».</li>
+  <li>« La méthode « main », est la première méthode exécutée lors de l'appel du programme Java » ; « Cette méthode
+  ne retourne rien » ; « Elle accepte des arguments sous forme d'une chaine de caractère, passer au programme lors
+  de son appel » ; « Elle est public, toute classe peut l'appeler » ; « Elle est statique à la classe, c'est-à-dire
+  qu'on l'appel sans instanciation d'un objet de la classe ».</li>
+  <li>« Une classe peut ne pas avoir de méthode main () » ; « Une classe ne peut avoir qu'une seule méthode main () » ;
+  « Dans un projet Java, on peut avoir une ou plusieurs classes, chacune disposant ou pas d'une seule et unique méthode main() » (diapo 54).</li>
+</ul>
+<div class="callout illus"><div class="callout-title">Illustration (site) — compiler et exécuter hors IDE</div>
+<pre><code>public class Bonjour {
+    public static void main(String[] args) {
+        System.out.println("Bonjour");
+    }
+}
+// terminal :
+// javac Bonjour.java   → produit Bonjour.class
+// java Bonjour        → affiche : Bonjour</code></pre>
+<p>Fichier de test fourni : <code>solutions/Bonjour.java</code> (voir le dossier <code>solutions/</code> recopié dans ce site).</p></div>
+
+<h2 id="plan-du-cours-et-evaluation-rappel-du-support">Plan du cours et évaluation (rappel du support)</h2>
+<span class="src">Source : diapos 55-56</span>
+<p><strong>Plan :</strong> Introduction · Bases du langage · Classes – Héritage – Exception · Classe abstraite –
+Classe interne · Classe générique – Collection · GUI – JDBC – MVC · JUnit · Machine Learning with Java.</p>
+<p><strong>Volume :</strong> 14 semaines (cours, TD et TP). <strong>Évaluation :</strong> contrôle, examen final,
+mini-projet + exposé « Important » (3 classes selon le score total : Acceptable 12, Moyen 14, Bien 16) ;
+<code>Note CC = max(Miniprojet, Contrôle)</code> ; assiduité (absence, retard &amp; participation, quiz/devoir)
+« +2, +1 ou +0 (pour les notes &lt; 12) » ; bonus jusqu'à +5 sur la note de l'examen final pour la participation à la
+compétition.</p>
+<p><strong>Mini-projet (en groupe) :</strong> réalisation d'une Machine Learning avec Java ; exposé de 10 slides
+maximum + démo. <strong>Le jour J :</strong> documentation/Internet non autorisée ; portable éteint sauf lors de
+l'envoi des livrables via Classroom (sinon 0) ; 2<sup>e</sup> avertissement → 0 ; un taux de similarité important
+des codes peut conduire à un rattrapage.</p>
+<p><strong>Compétition (en groupe large) :</strong> selon le thème, bonus jusqu'à +5 sur la note de l'examen final
+pour la participation.</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 29-32, 43-44, 48, 50-51, 53, 57</div>
+<p>Les captures d'écran Eclipse, les visuels de ressources (diapo 57 : couvertures de livres) et les captures de
+code de la diapo 53 n'ont pas été relus dans cette version ; leur contenu graphique n'est pas décrit.</p></div>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="java-intro.html"><span class="dir">← Chapitre précédent</span><span class="ttl">03. Java : présentation</span></a><a class="next" href="variables.html"><span class="dir">Chapitre suivant →</span><span class="ttl">05. Variables, types, énumérations</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

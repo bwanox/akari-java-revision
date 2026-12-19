@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="12. Classes, objets et packages — Support : diapos 166-192">
+<meta name="color-scheme" content="light">
+<title>12. Classes, objets et packages — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 12 / 16</span>
+<h1>12. Classes, objets et packages</h1>
+<div class="badges"><span class="badge">Support : diapos 166-192</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Maîtriser classe, objet, encapsulation, visibilité, getters/setters et constructeurs.</li>
+  <li>Distinguer méthodes d'instance et méthodes statiques, arguments muets et effectifs, passage par valeur/référence.</li>
+  <li>Comprendre surcharge, <code>this</code>, récursivité, packages, imports et modules.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#definitions-classe-et-objet">Définitions : classe et objet</a></li>
+<li><a href="#instanciation">Instanciation</a></li>
+<li><a href="#encapsulation">Encapsulation</a></li>
+<li><a href="#visibilite-et-mise-en-uvre-de-l-encapsulation">Visibilité et mise en œuvre de l&#x27;encapsulation</a></li>
+<li><a href="#methodes-getters-et-setters">Méthodes, getters et setters</a></li>
+<li><a href="#constructeurs-et-destructeur">Constructeurs et destructeur</a></li>
+<li><a href="#methode-classique-et-methode-statique">Méthode classique et méthode statique</a></li>
+<li><a href="#arguments-muets-effectifs-passage-par-valeur-et-par-reference">Arguments : muets, effectifs, passage par valeur et par référence</a></li>
+<li><a href="#surcharge-des-methodes">Surcharge des méthodes</a></li>
+<li><a href="#this-et-recursivite">this et récursivité</a></li>
+<li><a href="#packages-import-et-modules">Packages, import et modules</a></li>
+<li><a href="#illustration-une-classe-encapsulee-complete">Illustration : une classe encapsulée complète</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="definitions-classe-et-objet">Définitions : classe et objet</h2>
+<span class="src">Source : diapo 167</span>
+<blockquote class="quote">
+<p>« Une classe permet de regrouper dans une même entité, les données et les fonctions membres dites : méthodes,
+permettant de manipuler ces données. »</p>
+<p>« La classe est une évolution de la notion de structure »</p>
+<p>« Un objet est un exemplaire d'une classe : on parle de l'instance d'une classe. »</p>
+<footer>Support, diapo 167</footer>
+</blockquote>
+
+<h2 id="instanciation">Instanciation</h2>
+<span class="src">Source : diapo 168</span>
+<blockquote class="quote">
+<p>« Instantiation d'un objet ➔ Création d'un exemplaire de la classe »</p>
+<footer>Support, diapo 168</footer>
+</blockquote>
+<pre><code>SYNTAXE
+&lt;nomclasse&gt; obj = new nomclasse();</code></pre>
+<p>Le schéma de la diapo 168 distingue « Les champs de la classe » et « Objet de la classe employé ».</p>
+
+<h2 id="encapsulation">Encapsulation</h2>
+<span class="src">Source : diapo 169</span>
+<blockquote class="quote">
+<p>« L'encapsulation est un mécanisme du POO qui interdit l'accéder à certaines données depuis l'extérieur de
+la classe ➔ à partir d'une autre classe/méthode du même package ou d'un autre package. »</p>
+<p>« Un utilisateur de la classe sera obligé d'utiliser certaines fonctions membres de la classe (celles qui
+sont publiques). »</p>
+<p>« Vue de l'extérieur, la classe apparaît comme une boîte noire, qui a un certain comportement à laquelle on
+ne peut y accéder que par les méthodes publiques. »</p>
+<footer>Support, diapo 169</footer>
+</blockquote>
+
+<h2 id="visibilite-et-mise-en-uvre-de-l-encapsulation">Visibilité et mise en œuvre de l'encapsulation</h2>
+<span class="src">Source : diapo 170</span>
+<div class="table-scroll"><table>
+<thead><tr><th>Mot-clé</th><th>Portée selon le support (diapo 170)</th></tr></thead>
+<tbody>
+<tr><td><code>public</code></td><td>« il sera accessible depuis n'importe quelle classe. »</td></tr>
+<tr><td><code>private</code></td><td>« il sera uniquement accessible, depuis les fonctions qui sont membres de la classe. »</td></tr>
+<tr><td><code>protected</code></td><td>« il aura les mêmes restrictions que s'il était déclaré private, mais il sera en revanche accessible par les classes filles. »</td></tr>
+<tr><td>par défaut</td><td>« si la porté n'est pas définit, le membre est accessible depuis la même classe et par toutes autres classes du même package. »</td></tr>
+</tbody></table></div>
+<blockquote class="quote">
+<p>« En Java, l'encapsulation est implémenté en déclarant les variables en « private » et on développer des méthodes
+public dites « accesseurs » (getter) et « modificateurs » (setter). »</p>
+<p>« Dans le cas d'un champ déclaré statique « static » (static type nomchamps;), il n'est pas obligatoire
+d'instancier un objet pour y accéder, on accède juste avec le nom de la classe : »</p>
+<p><code>&lt;nomclasse&gt;.&lt;nomchamps&gt; = valeur;</code></p>
+<footer>Support, diapo 170</footer>
+</blockquote>
+<p>La diapo 171 compare « Une classe avec des champs déclarés en « static » » et « Une classe avec des champs
+déclarés en non-static » (image).</p>
+<div class="callout warn"><div class="callout-title">Image non vérifiée — diapo 171</div>
+<p>L'exemple de la diapo 171 n'a pas été relu dans cette version.</p></div>
+
+<h2 id="methodes-getters-et-setters">Méthodes, getters et setters</h2>
+<span class="src">Source : diapos 172-173</span>
+<ul>
+  <li>« une méthode est une fonction regroupant un ensemble d'instruction et appartenant à une classe. »</li>
+  <li>« Elle possède un nom, des paramètres, une valeur de retour et une visibilité. »</li>
+  <li>« Java possède un nombre important de classe et méthode prédéfinit (plus de 6000 classe en 2017). »</li>
+  <li>« Après la définition de la méthode, on procède à son utilisation (appel). »</li>
+</ul>
+<pre><code>SYNTAXE
+modifier returnType nameOfMethod (Parameter List)
+{
+   // method body
+}</code></pre>
+<p>Diapo 173 : « Accesseurs (getter): ce sont des fonctions membres qui ne modifient pas l'état de l'objet, et
+permettent de récupérer les valeurs de ses propriétés. » « Modificateurs (setter): ce sont des fonctions
+membres qui peuvent modifier l'état de l'objet (ses propriétés). »</p>
+
+<h2 id="constructeurs-et-destructeur">Constructeurs et destructeur</h2>
+<span class="src">Source : diapos 174-177</span>
+<blockquote class="quote">
+<p>« Un constructeur est une fonction membre qui sera appelée au moment de la création, qui porte le même nom que
+la classe et il ne retourne pas de valeur, et elle permet surtout de créer une nouvelle instance d'une classe
+(création d'un objet) »</p>
+<footer>Support, diapo 174</footer>
+</blockquote>
+<ul>
+  <li><strong>« Le constructeur par défaut: c'est le constructeur sans argument. Si aucun constructeur n'est présent
+  explicitement dans la classe, il est généré par le compilateur. »</strong></li>
+  <li><strong>« Le constructeur avec argument : c'est un constructeur dont on initialise les champs de l'objet par les
+  arguments passés au constructeur. »</strong></li>
+  <li><strong>« Le constructeur de copie (clonage): c'est un constructeur dont le type de l'argument est celui de la
+  classe. Ce type de constructeur sert à créer un objet à l'image d'un autre objet. »</strong></li>
+</ul>
+<p>La diapo 175 donne la syntaxe pour une classe <code>rectangle</code> :</p>
+<pre><code>rectangle obj1 = new rectangle();          // constructeur par défaut (sans argument)
+rectangle obj2 = new rectangle(arg…);      // constructeur avec argument
+rectangle obj3 = new rectangle(obj1);      // constructeur par copie</code></pre>
+<p>La diapo 176 en donne le code :</p>
+<pre><code>public rectangle ()                                // par défaut
+{
+    Hauteur = 0;
+    Largeur = 0;
+}
+
+public rectangle (int h, int l)                    // avec argument
+{
+    Hauteur = h;
+    Largeur = l;
+}
+
+public rectangle (rectangle A)                     // par copie
+{
+    Hauteur = A.Hauteur;
+    Largeur = A.Largeur;
+}</code></pre>
+<p>Diapo 177 (destructeur) : « Le destructeur est automatique en java, grâce au mécanisme du ramasse-miettes
+(GARBAGE COLLECTOR) ». « En Java, on n'implémente pas de méthode pour la destruction comme en C++. »
+« Lorsqu'il n'existe plus aucune référence sur un objet (l'objet n'est plus utilisé) ➔ l'emplacement
+correspondant est candidat au ramasse-miettes. »</p>
+
+<h2 id="methode-classique-et-methode-statique">Méthode classique et méthode statique</h2>
+<span class="src">Source : diapos 178-180</span>
+<blockquote class="quote">
+<p>« Une méthode est un bloc de traitement (une fonction) membre d'une classe, identifié (la signature) avec un
+nom, des arguments, une valeur de retour et visibilité (public|privé|protected). comme il peut aussi être
+statique ou pas. Une méthode quand il n'est pas statique ou de classe, elle est appelé une méthode classique
+(d'instance) »</p>
+<footer>Support, diapo 178</footer>
+</blockquote>
+<pre><code>SYNTAXE GENERALE
+&lt;VISIBILITÉ&gt; &lt;TYPE DE RETOUR&gt; NOM (TYPE ARG….)
+{
+   ……
+}</code></pre>
+<p>Diapo 179 : « Une méthode statique est une méthode partager entre les différents objets de la classe. »</p>
+<pre><code>SYNTAXE
+&lt;VISIBILITÉ&gt; &lt;STATIC&gt; &lt;TYPE DE RETOUR&gt; NOM (TYPE ARG….)
+{
+   ……
+}</code></pre>
+<ul>
+  <li>« Il n'est pas nécessaire de créer un objet pour appeler la méthode statique » : on peut l'appeler « Avec son
+  NOM » ou « avec <code>NOMCLASS.METHODE(….)</code> ».</li>
+  <li>« Une méthode statique peut afficher, comparer, tester… les données d'une classe. Par contre elle ne peut agir
+  (ou manipuler) que les membres données déclarés statique. »</li>
+  <li>« la méthode main, il est statique vu que c'est traitement partagé par les différents objets. »</li>
+</ul>
+<p>Diapo 180 — exemple comparatif :</p>
+<pre><code>// Méthode classique
+public class Test {
+    public Test() { MaMethode(50); }
+    public void MaMethode(int variable) {
+        System.out.println("Le nombre que vous avez passé en paramètre vaut : " + variable);
+    }
+}
+
+// Méthode statique
+public class Test {
+    public static String chaine = "bonjour";
+    public Test() { MaMethodeStatique(); }
+    public static void MaMethodeStatique() {
+        System.out.println("Appel de la méthode statique : " + chaine);
+    }
+}</code></pre>
+
+<h2 id="arguments-muets-effectifs-passage-par-valeur-et-par-reference">Arguments : muets, effectifs, passage par valeur et par référence</h2>
+<span class="src">Source : diapos 181-183</span>
+<blockquote class="quote">
+<p>« Les arguments de la méthode, sont : »</p>
+<p>« Des arguments muets : ceux utilisés lors de la définition de la méthode (dans sa signature) »</p>
+<p>« Des arguments effectifs : ceux utilisés lors de l'appel de la méthode (à l'intérieur de main par exemple). »</p>
+<footer>Support, diapo 181</footer>
+</blockquote>
+<pre><code>DEFINITION DE LA METHODE
+&lt;VISIBILITÉ&gt; &lt;TYPE DE RETOUR&gt; NOM (TYPE ARGMUETS….)
+{
+   ……
+}
+
+APPEL DE LA METHODE :
+Obj1.Methode classique(ARGEFFECTIF…) ou NomClass.Methodestatique(ARGEFFECTIF…)</code></pre>
+<p>Diapo 182 :</p>
+<ul>
+  <li>« Passage par valeur : la méthode reçoit sur son argument muet, une copie de la valeur de l'argument
+  effectif. » « Une méthode ne peut pas modifier la valeur d'un argument effectif de type primitif. »</li>
+  <li>« Passage par référence : la méthode reçoit sur son argument muet, une référence à l'objet passé en argument
+  effectif. » « Une méthode peut modifier l'objet référencé par un argument effectif de type classe. »</li>
+</ul>
+<p>Diapo 183 ajoute : « NB : lorsqu'une méthode d'une classe A reçoit en argument un objet de classe B,
+différente de A, elle n'a pas accès aux champs ou méthodes privées de cet objet. »</p>
+
+<h2 id="surcharge-des-methodes">Surcharge des méthodes</h2>
+<span class="src">Source : diapos 184-185</span>
+<blockquote class="quote">
+<p>« La surcharge ou surdéfinition d'une méthode, lorsque la même méthode ou symbole, possède plusieurs
+significations différentes. »</p>
+<p>« En Java, la surdéfinition s'applique aux méthodes d'une classe, y compris aux méthodes statiques. »</p>
+<p>« Plusieurs méthodes peuvent porter le même nom, le compilateur reconnait celle à prendre en compte, avec le
+nombre et le type des arguments. »</p>
+<p>« En Java, on ne peut pas surcharger une méthode en changeant juste le type de sa valeur de retour. »</p>
+<footer>Support, diapo 184</footer>
+</blockquote>
+<p>La diapo 185 donne un exemple (image non vérifiée).</p>
+
+<h2 id="this-et-recursivite">this et récursivité</h2>
+<span class="src">Source : diapos 186-188</span>
+<blockquote class="quote">
+<p>« Le mot-clé « this » désigne, dans une classe, l'instance courante de la classe elle-même. »</p>
+<footer>Support, diapo 186</footer>
+</blockquote>
+<p>La diapo 187 illustre <code>this</code> par un exemple (image non vérifiée).</p>
+<blockquote class="quote">
+<p>« La récursivité est un processus par lequel une fonction ou une méthode s'appelle encore et encore. Cette
+fonction qui est appelée à maintes reprises, directement ou indirectement, est appelée «fonction récursive». »</p>
+<p>« Une méthode récursive est une méthode qui s'appuie sur sa propre exécution (elle s'appelle elle-même) pour
+calculer un résultat. »</p>
+<footer>Support, diapo 188</footer>
+</blockquote>
+
+<h2 id="packages-import-et-modules">Packages, import et modules</h2>
+<span class="src">Source : diapos 189-192</span>
+<ul>
+  <li>« Les packages servent à délimiter des espaces de noms, pour éviter les collisions, pour une meilleur
+  organisation et pour travailler en mode modulaire. Physiquement cela se traduit par la création d'un sous
+  répertoire du répertoire « src » »</li>
+  <li>« Pour qu'une classe appartienne à un package, il faut que son fichier source commence par l'instruction :
+  <code>package [nom du package];</code> »</li>
+  <li>« Une classe ne peut appartenir qu'à un seul package »</li>
+  <li>« Si une classe ne déclare pas d'instruction package au début du fichier, on dit qu'elle appartient au package
+  par défaut (qui n'a pas de nom). »</li>
+  <li>« Un package contenu dans un autre package est appelé un sous package :
+  <code>package monapplication.monsouspackage;</code> »</li>
+  <li>« Pour éviter de préfixer systématiquement une classe par son nom de package, il est possible d'importer son
+  nom dans l'espace de noms courant grâce au mot-clé import. » « Une instruction import doit se situer juste
+  après la déclaration de package (si cette dernière est présente). »</li>
+  <li>« Il est possible de créer un fichier spécial dans un package, nommé <code>package-info.java</code>. Au minimum,
+  ce fichier doit contenir une instruction package. Ce fichier particulier permet d'ajouter un commentaire
+  Javadoc pour documenter le package lui-même. »</li>
+</ul>
+<p>Modules (diapos 191-192) :</p>
+<ul>
+  <li>« Depuis sa version 9, le langage Java supporte la notion de module. »</li>
+  <li>« Un module est un ensemble de classes et de packages. Il peut se présenter sous la forme d'un répertoire ou
+  d'un fichier JAR. » « Un projet utilise généralement plusieurs modules. »</li>
+  <li>« Des modules pour améliorer la sécurité » : le développeur précise « la liste des modules requis par son
+  module » et « éventuellement la liste des packages que le module exporte ».</li>
+  <li>« Le descripteur de module (module-info.java) » : « Le fichier s'appelle obligatoirement module-info.java. Il
+  est placé à la racine des sources du module. » Il précise « Les modules dont dépend le module », « Les
+  packages exposés par le module », « Les services provenant d'autres modules et utilisés par le module », « Les
+  services fournis par le module. »</li>
+</ul>
+
+<h2 id="illustration-une-classe-encapsulee-complete">Illustration : une classe encapsulée complète</h2>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<pre><code>public class Compteur {
+    private static int nbInstances = 0;   // champ statique : partagé
+    private int valeur;                   // champ d'instance
+
+    public Compteur() { this(0); }        // constructeur par défaut -> délègue
+    public Compteur(int valeur) {         // constructeur avec argument
+        this.valeur = valeur;             // "this" = instance courante
+        nbInstances++;
+    }
+    public Compteur(Compteur autre) {     // constructeur par copie
+        this(autre.valeur);
+    }
+
+    public int getValeur() { return valeur; }       // getter
+    public void setValeur(int v) { this.valeur = v; } // setter
+
+    public void incrementer() { valeur++; }          // méthode d'instance
+    public static int getNbInstances() { return nbInstances; } // méthode statique
+
+    public void incrementer(int fois) {              // surcharge
+        this.valeur += fois;
+    }
+
+    @Override
+    public String toString() {
+        return "Compteur(" + valeur + ")";
+    }
+
+    public static void main(String[] args) {
+        Compteur c = new Compteur(5);
+        c.incrementer();
+        c.incrementer(3);
+        System.out.println(c);                 // Compteur(9)
+        System.out.println(Compteur.getNbInstances()); // 1
+    }
+}</code></pre>
+<p>Exemple ajouté par le site, qui reprend les notions des diapos 167-188.</p></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 171, 173, 185, 187</div>
+<p>Les exemples illustratifs des diapos 171, 173, 185 et 187 n'ont pas été relus dans cette version.</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li>Encapsuler = champs <code>private</code> + accès par méthodes <code>public</code> (getters/setters).</li>
+  <li>Constructeurs : par défaut, avec arguments, par copie ; en Java, pas de destructeur explicite (ramasse-miettes).</li>
+  <li><code>static</code> appartient à la classe ; sans <code>static</code>, la méthode ou le champ appartient à l'instance.</li>
+  <li>Les objets Java sont manipulés par référence ; les types primitifs sont copiés par valeur.</li>
+</ul>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="regex.html"><span class="dir">← Chapitre précédent</span><span class="ttl">11. Expressions régulières</span></a><a class="next" href="heritage.html"><span class="dir">Chapitre suivant →</span><span class="ttl">13. Héritage &amp; polymorphisme</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="11. Expressions régulières — Support : diapos 160-165">
+<meta name="color-scheme" content="light">
+<title>11. Expressions régulières — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 11 / 16</span>
+<h1>11. Expressions régulières</h1>
+<div class="badges"><span class="badge">Support : diapos 160-165</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Définir une expression régulière et connaître les méthodes de <code>String</code> qui l'utilisent.</li>
+  <li>Comprendre le rôle de <code>Pattern</code> et <code>Matcher</code>.</li>
+  <li>Réinvestir les motifs dans les exercices (TD1 Exercice 3, contrôles de saisie).</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#definition-et-methodes-de-string">Définition et méthodes de String</a></li>
+<li><a href="#remplacer-et-decouper">Remplacer et découper</a></li>
+<li><a href="#pattern-et-matcher">Pattern et Matcher</a></li>
+<li><a href="#illustration-quelques-motifs-usuels">Illustration : quelques motifs usuels</a></li>
+<li><a href="#a-retenir">À retenir</a></li></ol></nav>
+<h2 id="definition-et-methodes-de-string">Définition et méthodes de String</h2>
+<span class="src">Source : diapo 160</span>
+<blockquote class="quote">
+<p>« Une expression régulière (regular expression ou regexp) permet d'exprimer avec des motifs un ensemble de
+chaînes de caractères possibles. »</p>
+<p>« La classe String acceptent comme paramètre une expression régulière, Par exemple la méthode
+<code>String.matches</code> prend un paramètre de type String qui est interprété comme une expression
+régulière. Cette méthode retourne true si la chaîne de caractères est conforme à l'expression régulière passée
+en paramètre. »</p>
+<footer>Support, diapo 160</footer>
+</blockquote>
+<ul>
+  <li>« L'intérêt des expressions régulières est qu'elles peuvent contenir des classes de caractères, c'est-à-dire
+  des caractères qui sont interprétés comme représentant un ensemble de caractères »</li>
+  <li>« La méthode <code>String.split</code> permet de découper une chaîne de caractères en tableau de chaînes de
+  caractère en utilisant une expression régulière pour identifier le séparateur »</li>
+</ul>
+
+<h2 id="remplacer-et-decouper">Remplacer et découper</h2>
+<span class="src">Source : diapo 162</span>
+<blockquote class="quote">
+<p>« Il est possible d'utiliser la méthode <code>String.replaceFirst</code> ou <code>String.replaceAll</code>
+pour remplacer respectivement la première ou toutes les occurrences d'une séquence de caractères définie par
+une expression régulière. »</p>
+<p>« La méthode <code>String.split</code> permet de découper une chaîne de caractères en tableau de chaînes de
+caractère en utilisant une expression régulière pour identifier le séparateur. »</p>
+<footer>Support, diapo 162</footer>
+</blockquote>
+
+<h2 id="pattern-et-matcher">Pattern et Matcher</h2>
+<span class="src">Source : diapo 163</span>
+<blockquote class="quote">
+<p>« La classe « Pattern » est une représentation compilé d'une expression régulière »</p>
+<p>« Toutes les expressions régulières sont spécifiées en tant que chaînes. La plupart des expressions
+régulières sont d'abord compilées dans un objet Pattern »</p>
+<p>« après avoir compilé une expression régulière en objet Pattern, on utilise l'objet Pattern une seule fois
+pour créer un objet Matcher. Toutes les actions ultérieures sont ensuite exécutées en utilisant l'objet
+Matcher »</p>
+<footer>Support, diapo 163</footer>
+</blockquote>
+<p>La diapo 161 (tableau des motifs) et les diapos 164 et 165 (options et exemple <code>Matcher</code>) sont
+des images.</p>
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 161, 164, 165</div>
+<p>Le tableau des quantificateurs de la diapo 161, le tableau des options de <code>Pattern</code> de la diapo
+164 et l'exemple de la diapo 165 sont des images qui n'ont pas été relues dans cette version : leur contenu
+n'est pas reproduit ici.</p></div>
+
+<h2 id="illustration-quelques-motifs-usuels">Illustration : quelques motifs usuels</h2>
+<div class="callout illus"><div class="callout-title">Illustration (site)</div>
+<p>Motifs courants ajoutés par le site (ils ne remplacent pas le tableau image de la diapo 161) :</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Motif</th><th>Signification</th></tr></thead>
+<tbody>
+<tr><td><code>.</code></td><td>un caractère quelconque</td></tr>
+<tr><td><code>*</code></td><td>zéro ou plusieurs fois l'élément précédent</td></tr>
+<tr><td><code>+</code></td><td>une ou plusieurs fois l'élément précédent</td></tr>
+<tr><td><code>?</code></td><td>zéro ou une fois l'élément précédent</td></tr>
+<tr><td><code>{n}</code>, <code>{n,}</code>, <code>{n,m}</code></td><td>exactement n, au moins n, entre n et m fois</td></tr>
+<tr><td><code>[abc]</code>, <code>[^abc]</code></td><td>un caractère de l'ensemble, un caractère hors de l'ensemble</td></tr>
+<tr><td><code>\\d</code>, <code>\\w</code>, <code>\\s</code></td><td>chiffre, caractère de mot, espace</td></tr>
+<tr><td><code>^</code>, <code>$</code></td><td>début, fin de la chaîne</td></tr>
+</tbody></table></div>
+<pre><code>System.out.println("12345".matches("\\d+"));          // true
+System.out.println("abc".matches("[a-z]+"));          // true
+String[] parts = "un,deux,trois".split(",");
+System.out.println(java.util.Arrays.toString(parts));
+System.out.println("a1b2".replaceAll("\\d", "#"));    // a#b#
+
+import java.util.regex.*;
+Pattern p = Pattern.compile("(\\d+)-(\\d+)");
+Matcher m = p.matcher("12-34");
+if (m.matches()) {
+    System.out.println(m.group(1) + " / " + m.group(2)); // 12 / 34
+}</code></pre>
+<p>Exemple ajouté par le site. Voir aussi les 12 motifs demandés au <a href="../td/td1.html#exercice-3-expressions-regulieres">TD1 Exercice 3</a>.</p></div>
+
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+  <li><code>matches</code> teste toute la chaîne, <code>split</code> découpe, <code>replaceFirst</code> /
+  <code>replaceAll</code> remplacent.</li>
+  <li><code>Pattern.compile(...)</code> compile le motif ; <code>pattern.matcher(texte)</code> crée un
+  <code>Matcher</code> pour les recherches et extractions.</li>
+  <li>En Java, un antislash de regex s'écrit <code>\\</code> dans une chaîne littérale.</li>
+</ul>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="chaines-fichiers.html"><span class="dir">← Chapitre précédent</span><span class="ttl">10. Chaînes, dates, fichiers</span></a><a class="next" href="classes-objets.html"><span class="dir">Chapitre suivant →</span><span class="ttl">12. Classes &amp; objets</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

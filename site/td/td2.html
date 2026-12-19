@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TD2 — énoncés complets &amp; corrections proposées — énoncés fidèles et corrections proposées.">
+<meta name="color-scheme" content="light">
+<title>TD2 — énoncés complets &amp; corrections proposées — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+
+<h1>TD2 — énoncés complets &amp; corrections proposées</h1>
+<p class="lead">Source : <code>Java - TD2.docx</code> (7 exercices ; extraction dans
+<code>extraction/Java__TD2_dump.txt</code>). Les énoncés reprennent le texte du TD ; les encadrés violets
+sont des <strong>corrections proposées par le site</strong>, absentes des sources.</p>
+
+<nav class="toc" aria-label="Sommaire des exercices du TD2">
+<div class="toc-title">Exercices du TD2</div>
+<ol>
+  <li><a href="#exercice-1-classe-externe-interne">Classe externe / interne</a></li>
+  <li><a href="#exercice-2-gestion-des-etudiants-dans-un-cours">Étudiants dans un cours</a></li>
+  <li><a href="#exercice-3-collection-la-classe-eleve">Collection — la classe Eleve</a></li>
+  <li><a href="#exercice-4-gestion-bibliotheque">Gestion bibliothèque</a></li>
+  <li><a href="#exercice-5-gui-jdbc-scrapping">GUI / JDBC / Scrapping — fiches étudiant</a></li>
+  <li><a href="#exercice-6-gui-jdbc-scrapping-google">Scraping google.com</a></li>
+  <li><a href="#exercice-7-donnees-climatiques">Données climatiques</a></li>
+</ol>
+</nav>
+
+<h2 id="exercice-1-classe-externe-interne">Exercice 1 — Classe externe / interne</h2>
+<span class="src td">TD2 Ex. 1</span>
+<ul>
+  <li>Nous souhaitons créer une voiture avec une pile.</li>
+  <li>La voiture dispose d'une pile. Si la pile est vide, la voiture s'arrête.</li>
+  <li>La voiture dispose de la méthode <code>roule(int n)</code> qui consomme des unités de pile ; sur le tableau de
+  bord on consulte un compteur des unités consommées.</li>
+  <li>La seule classe UML visible est <code>Voiture</code>.</li>
+  <li>Proposer une modélisation UML (diagramme de classe) et le code Java associé, en utilisant la notion de classe
+  interne / classe externe.</li>
+</ul>
+<details class="correction"><summary>Correction proposée</summary>
+<pre><code>public class Ex1VoiturePile {
+    public static void main(String[] args) {
+        Voiture v = new Voiture();
+        v.roule(2);
+        v.roule(5);
+    }
+}
+class Voiture {
+    private class Pile {                      // classe interne
+        private int unite = 3;
+        boolean vide() { return unite &lt;= 0; }
+        void consommer() { if (!vide()) unite--; }
+    }
+    private final Pile pile = new Pile();
+    private int compteurConso = 0;
+    void roule(int n) {
+        for (int i = 0; i &lt; n; i++) {
+            if (pile.vide()) { System.out.println("Pile vide : arrêt"); return; }
+            pile.consommer(); compteurConso++;
+        }
+        System.out.println("Roulé, unités consommées : " + compteurConso);
+    }
+}</code></pre>
+<p>Correction proposée par le site. Fichier : <code>solutions/td2/Ex1VoiturePile.java</code>.</p>
+</details>
+
+<h2 id="exercice-2-gestion-des-etudiants-dans-un-cours">Exercice 2 — Gestion des étudiants dans un cours</h2>
+<span class="src td">TD2 Ex. 2 — Classe interne / Classe générique / Collection</span>
+<p>Vous êtes chargé de créer une application Java pour gérer les étudiants inscrits à différents cours
+universitaires. Chaque cours peut avoir plusieurs étudiants, identifiés par leur nom et un identifiant unique.
+Vous allez utiliser des classes internes pour représenter les étudiants et des classes génériques pour
+représenter les cours. Les collections permettront de gérer dynamiquement les inscriptions des étudiants.</p>
+<p>Créez un programme Java qui permet de : ajouter des étudiants à un cours spécifique ; afficher les étudiants
+inscrits à un cours ; supprimer un étudiant d'un cours.</p>
+<ol>
+  <li><strong>Créer une classe générique <code>Cours&lt;T&gt;</code></strong> : représente un cours universitaire.
+  Utilisez un type générique <code>&lt;T&gt;</code> pour indiquer le type d'identifiant des étudiants (par exemple
+  <code>String</code> pour un code étudiant, ou <code>Integer</code> pour un numéro d'identification).</li>
+  <li><strong>Ajouter une classe interne <code>Étudiant</code> dans <code>Cours&lt;T&gt;</code></strong> : représente
+  un étudiant avec les attributs <code>id</code> (de type générique <code>T</code>) et <code>nom</code>
+  (<code>String</code>).</li>
+  <li><strong>Ajouter les méthodes suivantes à la classe <code>Cours&lt;T&gt;</code></strong> :
+    <code>ajouterÉtudiant(T id, String nom)</code> (ajoute un étudiant au cours) ;
+    <code>afficherÉtudiants()</code> (affiche tous les étudiants inscrits au cours) ;
+    <code>supprimerÉtudiant(T id)</code> (supprime un étudiant du cours en fonction de son identifiant).</li>
+  <li><strong>Créer une classe principale <code>Main</code></strong> : instanciez un cours (par exemple
+  « Mathématiques ») avec des identifiants d'étudiants de type <code>Integer</code> ; ajoutez des étudiants avec
+  leurs identifiants et noms ; affichez la liste des étudiants ; supprimez un étudiant par son identifiant, puis
+  affichez à nouveau la liste.</li>
+</ol>
+<details class="correction"><summary>Correction proposée</summary>
+<pre><code>import java.util.*;
+
+class Cours&lt;T&gt; {
+    private final String nom;
+    private final List&lt;Etudiant&gt; etudiants = new ArrayList&lt;&gt;();
+
+    Cours(String nom) { this.nom = nom; }
+
+    class Etudiant {                         // classe interne (énoncé)
+        final T id; final String nom;
+        Etudiant(T id, String nom) { this.id = id; this.nom = nom; }
+        @Override public String toString() { return id + " - " + nom; }
+    }
+
+    void ajouterEtudiant(T id, String nom) { etudiants.add(new Etudiant(id, nom)); }
+    void afficherEtudiants() {
+        System.out.println("Étudiants de " + nom + " :");
+        for (Etudiant e : etudiants) System.out.println("  " + e);
+    }
+    void supprimerEtudiant(T id) { etudiants.removeIf(e -&gt; e.id.equals(id)); }
+}
+
+public class Ex2Cours {
+    public static void main(String[] args) {
+        Cours&lt;Integer&gt; math = new Cours&lt;&gt;("Mathématiques");
+        math.ajouterEtudiant(1, "Ada");
+        math.ajouterEtudiant(2, "Linus");
+        math.afficherEtudiants();
+        math.supprimerEtudiant(1);
+        math.afficherEtudiants();
+    }
+}</code></pre>
+<p>Correction proposée par le site. Fichier : <code>solutions/td2/Ex2Cours.java</code>.</p>
+</details>
+
+<h2 id="exercice-3-collection-la-classe-eleve">Exercice 3 — Collection — la classe Eleve</h2>
+<span class="src td">TD2 Ex. 3</span>
+<p>La classe <code>Eleve</code> possède trois attributs privés :</p>
+<ul>
+  <li>son nom, nommé <code>nom</code>, de type <code>String</code> ;</li>
+  <li>un ensemble de notes, nommé <code>listeNotes</code>, qui sont des entiers rangés dans un
+  <code>ArrayList&lt;Integer&gt;</code> ;</li>
+  <li>une moyenne de type <code>double</code>, nommée <code>moyenne</code>, qui doit toujours être égale à la moyenne
+  des notes contenues dans l'attribut <code>listeNotes</code>. Un élève sans aucune note sera considéré comme
+  ayant une moyenne nulle.</li>
+</ul>
+<p>La classe <code>Eleve</code> possède un constructeur permettant uniquement d'initialiser le nom de l'élève,
+et cinq méthodes publiques :</p>
+<ul>
+  <li><code>public double getMoyenne()</code> : renvoie la valeur de l'attribut <code>moyenne</code> ;</li>
+  <li><code>public String getNom()</code> : renvoie le nom de l'élève ;</li>
+  <li><code>public ArrayList&lt;Integer&gt; getListeNotes()</code> : renvoie la liste des notes de l'élève ;</li>
+  <li><code>public void ajouterNote(int note)</code> : ajoute la note reçue à <code>listeNotes</code> ; si la note
+  reçue est négative, la note introduite est 0 ; si elle est supérieure à 20, la note introduite est 20 ; la
+  méthode actualise en conséquence <code>moyenne</code> ; l'actualisation est faite <strong>à temps constant</strong>,
+  et non en un temps proportionnel au nombre de notes déjà enregistrées ;</li>
+  <li><code>public String toString()</code> : retourne une description de l'élève (par exemple
+  « Sophie (12.25) »).</li>
+</ul>
+<p><strong>Questions :</strong></p>
+<ol>
+  <li>Donner le diagramme de classe, le diagramme des cas d'utilisation et le diagramme de séquence.</li>
+  <li>Implémenter les classes.</li>
+  <li>Écrire la classe de test avec le <code>main</code> pour tester l'application selon le diagramme de séquence.</li>
+  <li>Implémenter une classe <code>personne</code>, pour que l'élève hérite de cette classe.</li>
+  <li>Réécrire le code en implémentant les exceptions sur les méthodes susceptibles de générer une erreur.</li>
+</ol>
+<details class="correction"><summary>Correction proposée</summary>
+<pre><code>import java.util.ArrayList;
+
+public class Ex3Eleve {
+    public static void main(String[] args) {
+        Eleve e = new Eleve("Sophie");
+        e.ajouterNote(12);
+        e.ajouterNote(25);      // bornée à 20
+        e.ajouterNote(-3);      // bornée à 0
+        System.out.println(e);          // Sophie (10.666666666666666)
+        System.out.println(e.getMoyenne() + " " + e.getListeNotes());
+    }
+}
+class Eleve {
+    private String nom;
+    private ArrayList&lt;Integer&gt; listeNotes = new ArrayList&lt;&gt;();
+    private double moyenne = 0;
+
+    public Eleve(String nom) { this.nom = nom; }
+
+    public double getMoyenne() { return moyenne; }
+    public String getNom() { return nom; }
+    public ArrayList&lt;Integer&gt; getListeNotes() { return listeNotes; }
+
+    public void ajouterNote(int note) {
+        int n = Math.max(0, Math.min(20, note));      // bornes [0 ; 20]
+        listeNotes.add(n);
+        // moyenne actualisée à temps constant :
+        moyenne = (moyenne * (listeNotes.size() - 1) + n) / listeNotes.size();
+    }
+
+    @Override public String toString() {
+        return nom + " (" + moyenne + ")";
+    }
+}</code></pre>
+<p>Correction proposée par le site (questions 1 à 3 ; la classe <code>Personne</code> et les exceptions sont
+laissées à faire). Fichier : <code>solutions/td2/Ex3Eleve.java</code>.</p>
+</details>
+
+<h2 id="exercice-4-gestion-bibliotheque">Exercice 4 — Gestion bibliothèque</h2>
+<span class="src td">TD2 Ex. 4 — Classe interne et Collection</span>
+<p>La bibliothèque municipale souhaite informatiser la gestion de son catalogue. Vous êtes chargé de développer
+une application Java pour gérer les livres. La bibliothèque est divisée en plusieurs catégories (littérature,
+science, histoire, etc.). Chaque catégorie contient des livres avec un titre, un auteur et une année de
+publication.</p>
+<p>Le programme doit permettre de : ajouter des livres à une catégorie ; afficher tous les livres de la
+bibliothèque classés par catégorie ; supprimer un livre d'une catégorie donnée ; trier les livres d'une
+catégorie par année de publication.</p>
+<ul>
+  <li><strong>Classe <code>Bibliothèque</code></strong> : utiliser une <code>HashMap</code> pour stocker les livres.
+  La clé est la catégorie (<code>String</code>) et la valeur une liste de livres (<code>ArrayList&lt;Livre&gt;</code>).</li>
+  <li><strong>Classe interne <code>Livre</code></strong> : <code>titre</code> (<code>String</code>), <code>auteur</code>
+  (<code>String</code>), <code>annee</code> (<code>int</code>).</li>
+  <li><strong>Méthodes de <code>Bibliothèque</code></strong> :
+    <ul>
+      <li><code>ajouterLivre(String categorie, String titre, String auteur, int annee)</code> : ajoute un livre à la
+      catégorie spécifiée ; si la catégorie n'existe pas, elle doit être créée automatiquement ;</li>
+      <li><code>afficherLivres()</code> : affiche tous les livres classés par catégorie ;</li>
+      <li><code>supprimerLivre(String categorie, String titre)</code> : supprime un livre spécifique d'une catégorie ;</li>
+      <li><code>trierLivresParAnnee(String categorie)</code> : trie les livres d'une catégorie par année de
+      publication.</li>
+    </ul>
+  </li>
+  <li><strong>Classe principale <code>Main</code></strong> : instancier une bibliothèque ; ajouter des livres dans
+  différentes catégories ; afficher tous les livres ; supprimer un livre d'une catégorie puis afficher à nouveau ;
+  trier les livres d'une catégorie par année et afficher les résultats.</li>
+</ul>
+<details class="correction"><summary>Correction proposée</summary>
+<pre><code>import java.util.*;
+
+class Bibliotheque {
+    private final Map&lt;String, ArrayList&lt;Livre&gt;&gt; categories = new HashMap&lt;&gt;();
+
+    class Livre {
+        final String titre, auteur; final int annee;
+        Livre(String titre, String auteur, int annee) {
+            this.titre = titre; this.auteur = auteur; this.annee = annee;
+        }
+        @Override public String toString() { return titre + " — " + auteur + " (" + annee + ")"; }
+    }
+
+    void ajouterLivre(String categorie, String titre, String auteur, int annee) {
+        categories.computeIfAbsent(categorie, k -&gt; new ArrayList&lt;&gt;())
+                  .add(new Livre(titre, auteur, annee));
+    }
+    void afficherLivres() {
+        categories.forEach((cat, livres) -&gt; {
+            System.out.println(cat + " :");
+            livres.forEach(l -&gt; System.out.println("  " + l));
+        });
+    }
+    void supprimerLivre(String categorie, String titre) {
+        ArrayList&lt;Livre&gt; livres = categories.get(categorie);
+        if (livres != null) livres.removeIf(l -&gt; l.titre.equals(titre));
+    }
+    void trierLivresParAnnee(String categorie) {
+        ArrayList&lt;Livre&gt; livres = categories.get(categorie);
+        if (livres != null) livres.sort(Comparator.comparingInt(l -&gt; l.annee));
+    }
+}
+
+public class Ex4Bibliotheque {
+    public static void main(String[] args) {
+        Bibliotheque b = new Bibliotheque();
+        b.ajouterLivre("Science", "Cosmos", "Sagan", 1980);
+        b.ajouterLivre("Science", "Une brève histoire du temps", "Hawking", 1988);
+        b.ajouterLivre("Littérature", "Les Misérables", "Hugo", 1862);
+        b.afficherLivres();
+        b.supprimerLivre("Littérature", "Les Misérables");
+        b.trierLivresParAnnee("Science");
+        b.afficherLivres();
+    }
+}</code></pre>
+<p>Correction proposée par le site. Fichier : <code>solutions/td2/Ex4Bibliotheque.java</code>.</p>
+</details>
+
+<h2 id="exercice-5-gui-jdbc-scrapping">Exercice 5 — GUI / JDBC / Scrapping — fiches étudiant</h2>
+<span class="src td">TD2 Ex. 5</span>
+<p>On souhaite développer une application pour la gestion des fiches étudiant. Un étudiant est une personne,
+définie par son CNE, son année d'étude et sa filière. Une personne a un nom, un prénom et une date de naissance
+(de type date). L'administration de l'application effectue la saisie et la consultation des informations
+d'étudiant, et peut aussi générer un fichier contenant la liste des étudiants.</p>
+<p><strong>Partie Conception :</strong> élaborer le diagramme des cas d'utilisation, le diagramme de classe et le
+diagramme de séquence.</p>
+<p><strong>Partie Implémentation — Partie 1 :</strong> implémenter les classes et méthodes prévues dans la
+conception : constructeur avec et sans argument ; getter/setter ; <code>toString</code> ; <code>afficher</code> ;
+les autres méthodes ; implémenter la notion de collection pour générer un fichier contenant la liste de
+plusieurs étudiants ; tester l'application (test OK).</p>
+<p><strong>Partie 2 :</strong> l'administration a un compte utilisateur avec login et mot de passe ; elle peut
+créer un compte et se connecter. Le login doit être composé de 4 caractères (sans chiffre) au minimum. Le mot
+de passe doit être composé de 8 symboles au minimum ; le premier symbole est une majuscule ; le reste des
+caractères peuvent être alphanumériques ; le dernier caractère est <code>#</code>. Revoir la conception ;
+implémenter les expressions régulières pour tester login et mot de passe ; implémenter les exceptions pour les
+cas de non-conformité. Implémenter une expression régulière avec gestion de l'exception sur la date de naissance
+des étudiants (format <code>JJ/MM/AAAA</code>), le nom et le prénom (caractères uniquement), le CNE (entier) et
+l'année d'étude (entier entre 1 et 5). Implémenter la consultation du contenu du fichier ; tester
+l'application (tests OK et KO).</p>
+<p><strong>Partie 3 :</strong> développer des interfaces graphiques pour la saisie et la consultation des
+informations des étudiants (avec les contrôles et exceptions déjà implémentés) ; développer l'interface de
+connexion (login/password) ; ajouter un menu pour saisir, consulter et générer la liste des étudiants sous
+forme d'un fichier texte.</p>
+<p><strong>Partie 4 :</strong> stocker les informations dans une base de données, table « Etudiant » :
+connexion avec gestion des exceptions ; intégration des données saisies ; consultation ; génération du fichier
+des étudiants depuis la table.</p>
+<p><strong>Partie 5 :</strong> implémenter le scraping de la page web contenant les informations sur les
+étudiants ; intégrer ces données dans la base ; implémenter une interface graphique pour consulter des
+graphiques par année et par filière.</p>
+
+<h2 id="exercice-6-gui-jdbc-scrapping-google">Exercice 6 — GUI / JDBC / Scrapping — google.com</h2>
+<span class="src td">TD2 Ex. 6</span>
+<p>On souhaite développer une application Java pour scraper et insérer les données d'une page web (genre
+<code>google.com</code>).</p>
+<ul>
+  <li><strong>Partie 1 — Scrapping de la page web google.com :</strong> créer une classe pour le scraping de la page
+  en récupérant le titre et les attributs <code>href</code> de chaque balise <code>&lt;a&gt;</code> de la page ;
+  tester le scraping en affichant le résultat sur la console.</li>
+  <li><strong>Partie 2 — Interface graphique :</strong> créer une interface pour permettre à l'utilisateur de saisir
+  l'URL de la page à scraper et lancer le scraping en cliquant sur le bouton « Scrapping » ; tester en
+  affichant le résultat dans une interface graphique.</li>
+  <li><strong>Partie 3 — Chargement des données dans la base de données :</strong> ajouter la connexion à la base
+  de données et l'insertion des données dans une table « Scrapping » ; récupérer les données depuis la base pour
+  afficher le contenu sous forme de tableau dans l'interface graphique ; tester.</li>
+</ul>
+<div class="callout warn"><div class="callout-title">Portée honnête</div>
+<p>Cet exercice (interface graphique, JDBC, réseau) n'est pas exécuté ni corrigé dans ce site : il exige des
+bibliothèques externes et un accès réseau.</p></div>
+
+<h2 id="exercice-7-donnees-climatiques">Exercice 7 — Données climatiques (weather.com)</h2>
+<span class="src td">TD2 Ex. 7</span>
+<p>On souhaite développer une application Java pour scraper, insérer et visualiser les données climatiques de
+votre ville favorite depuis <code>https://weather.com/</code>.</p>
+<p><strong>Partie 1 — Scrapping et stockage :</strong></p>
+<ul>
+  <li>Créer une classe <code>Climat</code> avec les attributs climatiques : T. ressentie (int), Vent (int),
+  Humidité (int), Indice UV (int), Couverture nuageuse (int), Quantité de pluie (int), État du climat
+  (String), Date et heure (Date).</li>
+  <li>Créer une classe <code>Extract</code> qui récupère ces données depuis le site web pour la ville de votre choix.</li>
+  <li>Créer une classe <code>Transform</code> qui transforme les données récupérées sous le format attendu dans la
+  base de données et, à travers les setters, initialise les attributs du climat du jour en créant une instance
+  pour chaque jour et heure.</li>
+  <li>Créer une classe <code>Loading</code> pour stocker chaque instance dans la base de données (table
+  <code>Climat</code>).</li>
+  <li>Tester l'application à travers une classe de test.</li>
+</ul>
+<p><strong>Partie 2 — Interface graphique :</strong> permettre à l'utilisateur de saisir la ville de son choix et
+la date du jour ; lancer le scraping (bouton « Lancer la récupération des données climatiques ») ; afficher un
+compte rendu du scraping indiquant si le scraping est bien effectué et le nombre de lignes scrapées ; un bouton
+pour afficher le résultat du scraping sous forme de tableau ; un bouton pour lancer le chargement des données
+dans la table <code>Climat</code> (appel de la classe <code>Loading</code>) ; un bouton pour afficher les
+données récupérées de la table <code>Climat</code> dans une interface graphique (<code>JTable</code>). Tester.</p>
+<p><strong>Partie 3 — Visualisation avec JFreeChart :</strong> ajouter une classe <code>Visu</code> pour créer une
+interface graphique qui affiche une courbe chronologique en fonction du paramètre choisi par l'utilisateur ;
+ajouter un bouton « Visualisation des graphiques » pour lancer cette interface ; tester.</p>
+<div class="callout warn"><div class="callout-title">Portée honnête</div>
+<p>Cet exercice (scraping, JDBC, JFreeChart) n'est pas exécuté ni corrigé dans ce site : il exige des
+bibliothèques externes et un accès réseau.</p></div>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

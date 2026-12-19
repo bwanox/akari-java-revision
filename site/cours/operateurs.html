@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="6. Les opérateurs — Support : diapos 89-98">
+<meta name="color-scheme" content="light">
+<title>6. Les opérateurs — Akari Java</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Cours, TD et pratique</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+  <div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Sources : PPTX 271 diapos + TD1/TD2. Les ajouts sont marqués.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner">
+<div class="page-head"><span class="kicker">Chapitre 06 / 16</span>
+<h1>6. Les opérateurs</h1>
+<div class="badges"><span class="badge">Support : diapos 89-98</span><span class="badge illus">Cours fidèle + ajouts marqués</span></div></div>
+
+<div class="callout illus"><div class="callout-title">Objectifs du chapitre</div>
+<ul>
+  <li>Identifier les grandes familles d'opérateurs Java et leur effet.</li>
+  <li>Lire les tableaux du support (opérateurs de calcul, d'assignation, logiques, de comparaison, bit à bit, rotation).</li>
+  <li>Appliquer la priorité et l'opérateur conditionnel ternaire.</li>
+</ul></div>
+
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#definition">Définition</a></li>
+<li><a href="#operateurs-de-calcul-diapo-90">Opérateurs de calcul (diapo 90)</a></li>
+<li><a href="#operateurs-d-assignation-composes-diapo-90">Opérateurs d&#x27;assignation composés (diapo 90)</a></li>
+<li><a href="#incrementation-et-decrementation-diapo-91">Incrémentation et décrémentation (diapo 91)</a></li>
+<li><a href="#operateurs-logiques-diapo-91">Opérateurs logiques (diapo 91)</a></li>
+<li><a href="#operateurs-de-comparaison-diapo-92">Opérateurs de comparaison (diapo 92)</a></li>
+<li><a href="#operateurs-bit-a-bit-et-rotation-diapo-93">Opérateurs bit à bit et rotation (diapo 93)</a></li>
+<li><a href="#operateur-conditionnel-ternaire-diapo-94">Opérateur conditionnel ternaire (diapo 94)</a></li>
+<li><a href="#priorite-des-operations-diapo-95">Priorité des opérations (diapo 95)</a></li>
+<li><a href="#exemples-supplementaires-diapos-96-98">Exemples supplémentaires (diapos 96-98)</a></li></ol></nav>
+<h2 id="definition">Définition</h2>
+<span class="src">Source : diapo 89</span>
+<blockquote class="quote"><p>« Une opération est l'application d'un opérateur à des opérandes. »</p><footer>Support, diapo 89</footer></blockquote>
+<p>Exemple du support : <code>9 + 12</code> — 9 et 12 sont les <strong>opérandes</strong>, <code>+</code> est
+l'<strong>opérateur</strong> ; l'opération est l'application de cet opérateur aux deux opérandes. Catégories
+citées : opération arithmétique, opération d'assignation, opération logique et de comparaison, opération
+d'incrémentation, opération bit à bit.</p>
+
+<h2 id="operateurs-de-calcul-diapo-90">Opérateurs de calcul (diapo 90)</h2>
+<span class="src">Source : diapo 90</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 90)</div>
+<p>« Les opérateurs de calcul permettent de modifier mathématiquement la valeur d'une variable. » Tableau affiché
+(avec <code>int x = 7</code>) :</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Dénomination</th><th>Effet</th><th>Exemple</th><th>Résultat (int x=7)</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>opérateur d'addition</td><td>Ajoute deux valeurs</td><td><code>x+3</code></td><td>10</td></tr>
+<tr><td><code>-</code></td><td>opérateur de soustraction</td><td>Soustrait deux valeurs</td><td><code>x-3</code></td><td>4</td></tr>
+<tr><td><code>*</code></td><td>opérateur de multiplication</td><td>Multiplie deux valeurs</td><td><code>x*3</code></td><td>21</td></tr>
+<tr><td><code>/</code></td><td>opérateur de division</td><td>Calcul le quotient de la division de deux valeurs</td><td><code>x/3</code></td><td>2</td></tr>
+<tr><td><code>%</code></td><td>opérateur de congrunce</td><td>Calcul le reste de la division de deux valeurs</td><td><code>x%3</code></td><td>1</td></tr>
+<tr><td><code>=</code></td><td>opérateur d'affectation</td><td>Affecte une valeur à une variable</td><td><code>x=3</code></td><td>Met la valeur 3 dans la variable x</td></tr>
+</tbody></table></div>
+<p>Le tableau source contient la coquille « congrunce » (pour congruence / modulo).</p></div>
+
+<h2 id="operateurs-d-assignation-composes-diapo-90">Opérateurs d'assignation composés (diapo 90)</h2>
+<span class="src">Source : diapo 90</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 90)</div>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Effet (formulation du support)</th></tr></thead>
+<tbody>
+<tr><td><code>+=</code></td><td>« addition deux valeurs et stocke le résultat dans la variable (à gauche) »</td></tr>
+<tr><td><code>-=</code></td><td>« soustrait deux valeurs et stocke le résultat dans la variable »</td></tr>
+<tr><td><code>*=</code></td><td>« multiplie deux valeurs et stocke le résultat dans la variable »</td></tr>
+<tr><td><code>/=</code></td><td>« divise deux valeurs et stocke le quotient dans la variable »</td></tr>
+<tr><td><code>%=</code></td><td>« divise deux valeurs et stocke le reste dans la variable »</td></tr>
+</tbody></table></div></div>
+
+<h2 id="incrementation-et-decrementation-diapo-91">Incrémentation et décrémentation (diapo 91)</h2>
+<span class="src">Source : diapo 91</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 91)</div>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Dénomination</th><th>Effet</th><th>Syntaxe</th><th>Résultat (int x=7)</th></tr></thead>
+<tbody>
+<tr><td><code>++</code></td><td>Incrémentation</td><td>Augmente d'une unité la variable</td><td><code>x++</code> ou <code>++x</code></td><td>8</td></tr>
+<tr><td><code>--</code></td><td>Décrémentation</td><td>Diminue d'une unité la variable</td><td><code>x--</code> ou <code>--x</code></td><td>6</td></tr>
+</tbody></table></div>
+<p><strong>Exemple de la diapo 96 (image 168, transcrite) :</strong></p>
+<pre><code>class Test {
+    public static void main(String[] args) {
+        int x = 2, y;
+        y = x++;
+        System.out.println(x + " " + y);
+        y = ++x;
+        System.out.println(x + " " + y);
+    }
+}</code></pre>
+<p><em>Résultat attendu (calcul du site, non lu sur une image) :</em> <code>y = x++</code> affecte 2 à <code>y</code>
+puis incrémente <code>x</code> à 3 → <code>3 2</code> ; <code>y = ++x</code> incrémente <code>x</code> à 4 puis
+affecte 4 à <code>y</code> → <code>4 4</code>.</p></div>
+
+<h2 id="operateurs-logiques-diapo-91">Opérateurs logiques (diapo 91)</h2>
+<span class="src">Source : diapo 91</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 91)</div>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Dénomination</th><th>Effet (support)</th><th>Syntaxe</th></tr></thead>
+<tbody>
+<tr><td><code>||</code></td><td>OU logique</td><td>« Retourne true si au moins une des deux conditions vaut true (ou false sinon) »</td><td><code>condition1 || condition2</code></td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>ET logique</td><td>« Retourne true si les deux conditions valent true (ou false sinon) »</td><td><code>condition1 &amp;&amp; condition2</code></td></tr>
+<tr><td><code>!</code></td><td>NON logique</td><td>« Retourne true si la variable vaut false, et false si elle vaut true »</td><td><code>!condition</code></td></tr>
+</tbody></table></div></div>
+
+<h2 id="operateurs-de-comparaison-diapo-92">Opérateurs de comparaison (diapo 92)</h2>
+<span class="src">Source : diapo 92</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 92)</div>
+<p>Tableau avec <code>x = 3</code> :</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Dénomination</th><th>Effet</th><th>Exemple</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td><code>==</code> <em>(« À ne pas confondre avec le signe d'affectation = »)</em></td><td>opérateur d'égalité</td><td>Compare deux valeurs et vérifie leur égalité</td><td><code>x == 3</code></td><td>Retourne true si x est égal à 3, sinon false</td></tr>
+<tr><td><code>&lt;</code></td><td>opérateur d'infériorité stricte</td><td>Vérifie qu'une variable est strictement inférieure à une valeur</td><td><code>x &lt; 3</code></td><td>Retourne true si x est inférieur à 3, sinon false</td></tr>
+<tr><td><code>&lt;=</code></td><td>opérateur d'infériorité</td><td>Vérifie qu'une variable est inférieure ou égale à une valeur</td><td><code>x &lt;= 3</code></td><td>Retourne true si x est inférieur ou égal à 3, sinon false</td></tr>
+<tr><td><code>&gt;</code></td><td>opérateur de supériorité stricte</td><td>Vérifie qu'une variable est strictement supérieure à une valeur</td><td><code>x &gt; 3</code></td><td>Retourne true si x est supérieur à 3, sinon false</td></tr>
+<tr><td><code>&gt;=</code></td><td>opérateur de supériorité</td><td>Vérifie qu'une variable est supérieure ou égale à une valeur</td><td><code>x &gt;= 3</code></td><td>Retourne true si x est supérieur ou égal à 3, sinon false</td></tr>
+<tr><td><code>!=</code></td><td>opérateur de différence</td><td>Vérifie qu'une variable est différente d'une valeur</td><td><code>x != 3</code></td><td>Retourne true si x est différent de 3, sinon false</td></tr>
+</tbody></table></div></div>
+
+<h2 id="operateurs-bit-a-bit-et-rotation-diapo-93">Opérateurs bit à bit et rotation (diapo 93)</h2>
+<span class="src">Source : diapo 93</span>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 93)</div>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Dénomination</th><th>Effet</th><th>Exemple</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;</code></td><td>ET bit-à-bit</td><td>Retourne 1 si les deux bits de même poids sont à 1</td><td><code>9 &amp; 12</code> (1001 &amp; 1100)</td><td>8 (1000)</td></tr>
+<tr><td><code>|</code></td><td>OU inclusif</td><td>Retourne 1 si l'un ou l'autre des deux bits de même poids est à 1 (ou les deux)</td><td><code>9 | 12</code> (1001 | 1100)</td><td>13 (1101)</td></tr>
+<tr><td><code>^</code></td><td>OU exclusif</td><td>Retourne 1 si l'un des deux bits de même poids est à 1 (mais pas les deux)</td><td><code>9 ^ 12</code> (1001 ^ 1100)</td><td>5 (0101)</td></tr>
+</tbody></table></div>
+<div class="table-scroll"><table>
+<thead><tr><th>Opérateur</th><th>Dénomination</th><th>Effet (support)</th><th>Exemple</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;&lt;</code></td><td>Rotation à gauche</td><td>« Décale les bits vers la gauche (multiplie par 2 à chaque décalage). Les bits qui sortent à gauche sont perdus, tandis que des zéros sont insérés à droite »</td><td><code>6 &lt;&lt; 1</code></td><td>12</td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>Rotation à droite avec conservation du signe</td><td>« Décale les bits vers la droite (divise par 2 à chaque décalage). Les bits qui sortent à droite sont perdus, tandis que le bit non-nul de poids plus fort est recopié à gauche »</td><td><code>6 &gt;&gt; 1</code></td><td>3</td></tr>
+<tr><td><code>&gt;&gt;&gt;</code></td><td>Rotation à droite avec remplissage de zéros</td><td>« Décale les bits vers la droite (divise par 2 à chaque décalage). Les zéros qui sortent à droite sont perdus, tandis que des zéros sont insérés à gauche »</td><td><code>3 &gt;&gt;&gt; 1</code> (0011 &gt;&gt;&gt; 1)</td><td>1 (0001)</td></tr>
+</tbody></table></div>
+<p>Le support regroupe ces opérateurs sous le terme « Rotation » ; en Java, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> et
+<code>&gt;&gt;&gt;</code> sont les opérateurs de <strong>décalage</strong> (shift), à ne pas confondre avec les rotations
+circulaires.</p></div>
+
+<h2 id="operateur-conditionnel-ternaire-diapo-94">Opérateur conditionnel ternaire (diapo 94)</h2>
+<span class="src">Source : diapo 94</span>
+<blockquote class="quote"><p>« Cet opérateur se compose de trois opérandes et est utilisé pour évaluer les expressions booléennes. »</p>
+<p><code>variable x = (expression) ? value if true : value if false</code></p><footer>Support, diapo 94</footer></blockquote>
+<p>En Java, la syntaxe valide s'écrit <code>condition ? valeurSiVraie : valeurSiFausse</code>, par exemple
+<code>String mention = (note &gt;= 10) ? "Admis" : "Ajourné";</code>.</p>
+
+<h2 id="priorite-des-operations-diapo-95">Priorité des opérations (diapo 95)</h2>
+<span class="src">Source : diapo 95</span>
+<blockquote class="quote"><p><code>x = 7 + 3 * 2</code> → <strong>13</strong></p><footer>Support, diapo 95</footer></blockquote>
+<p>La multiplication est évaluée avant l'addition : <code>7 + (3 * 2) = 13</code>. Le support ne fournit pas de table
+complète de priorité en texte ; le seul exemple textuel est celui-ci.</p>
+
+<h2 id="exemples-supplementaires-diapos-96-98">Exemples supplémentaires (diapos 96-98)</h2>
+<div class="callout verify"><div class="callout-title">Transcription vérifiée (image source, diapo 97, image 167)</div>
+<pre><code>class UnaryOperator {
+    public static void main(String[] args) {
+        double number = 5.2, resultNumber;
+        boolean flag = false;
+
+        System.out.println("+number = " + +number);
+        // number is equal to 5.2 here.
+
+        System.out.println("-number = " + -number);
+        // number is equal to 5.2 here.
+
+        // ++number is equivalent to number = number + 1
+        System.out.println("number = " + ++number);
+        // number is equal to 6.2 here.
+
+        // -- number is equivalent to number = number - 1
+        System.out.println("number = " + --number);
+        // number is equal to 5.2 here.
+
+        System.out.println("!flag = " + !flag);
+        // flag is still false.
+    }
+}</code></pre>
+<p><em>Sortie attendue (calcul du site) :</em> <code>+number = 5.2</code>, <code>-number = -5.2</code>,
+<code>number = 6.2</code>, <code>number = 5.2</code>, <code>!flag = true</code>.</p></div>
+
+<div class="callout illus"><div class="callout-title">Illustration (site) — vérifier par l'exécution</div>
+<pre><code>class ExempleTernaire {
+    public static void main(String[] args) {
+        int a = 7 + 3 * 2;        // 13 (priorité * avant +)
+        int b = a++;              // b = 13, a = 14
+        int c = ++a;              // a = 15, c = 15
+        String mention = (a &gt;= 10) ? "Admis" : "Ajourné";  // "Admis"
+        System.out.println(a + " " + b + " " + c + " " + mention);  // 15 13 15 Admis
+    }
+}</code></pre>
+<p>Exemple ajouté par le site (non présent dans le support).</p></div>
+
+<div class="callout warn"><div class="callout-title">Images non vérifiées — diapos 96, 98 (parties)</div>
+<p>Certaines images des diapos 96 et 98 (exemples supplémentaires) n'ont pas été relues : leur contenu exact n'est
+pas décrit ici.</p></div>
+
+<nav class="chapter-nav" aria-label="Navigation entre chapitres"><a class="prev" href="variables.html"><span class="dir">← Chapitre précédent</span><span class="ttl">05. Variables, types, énumérations</span></a><a class="next" href="structures-controle.html"><span class="dir">Chapitre suivant →</span><span class="ttl">07. Structures de contrôle</span></a></nav>
+<footer class="site-footer">
+  <p><strong>Akari Java v2</strong> — session <code>akari-java-v2-20261219</code>. Site statique généré à partir de
+  <code>POO Java - Introduction &amp; Partie 1.pptx</code>, <code>Java - TD1.docx</code> et
+  <code>Java - TD2.docx</code> (sources préservées, non modifiées).</p>
+  <p>Marqueurs : <span class="src">Source : diapo n</span> = repris fidèlement du support ;
+  <span class="badge verify">Transcription vérifiée</span> = image source lue et transcrite ;
+  <span class="badge illus">Illustration / correction proposée</span> = ajout de ce site, absent des sources.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
