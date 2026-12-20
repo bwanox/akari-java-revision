@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 20 : fiche, flashcards, rapport et PDF (diapositives 248–271).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 20 · Génériques et collections — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 20</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 20 · diapositives 248–271</span>
+  <h1>Chapitre 20 · Génériques et collections</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 20
+  (248–271) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 248–271</span>
+    <span class="badge verify">9 cartes interactives</span>
+    <span class="badge neutral">7 corrections signalées</span>
+    <span class="badge warn">12 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/20-generiques-collections.pdf">PDF mobile · 8 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/20-generiques-collections.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 248–271</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/20-generiques-collections.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li>Génériques : <code>class Boite&lt;T&gt; { T contenu; }</code> ;
+<code>List&lt;String&gt; noms = new ArrayList&lt;&gt;();</code>.</li>
+<li>Les génériques sont contrôlés à la compilation puis
+<strong>effacés</strong> (<em>type erasure</em>) : pas de
+<code>new T()</code>, pas de <code>instanceof T</code>, pas de tableau
+générique.</li>
+<li><code>List</code> : ordre et doublons ; <code>Set</code> : unicité ;
+<code>Map</code> : clé → valeur ; <code>Queue</code> : file ;
+<code>Deque</code> : file double.</li>
+<li>Choisir selon le besoin : <code>ArrayList</code> (accès par index),
+<code>LinkedList</code> (insertions/suppressions fréquentes aux
+extrémités), <code>HashSet</code> (unicité rapide), <code>TreeSet</code>
+(tri), <code>HashMap</code> (association rapide),
+<code>LinkedHashMap</code> (ordre d'insertion).</li>
+<li><code>equals</code>/<code>hashCode</code> sont essentiels pour
+<code>HashSet</code> et <code>HashMap</code>.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 263) : méthodes de
+<code>Stack</code>.</strong> Le support écrit « push(), peek(), push()
+». Les méthodes principales sont <code>push(E)</code>,
+<code>pop()</code> (retire et renvoie le sommet), <code>peek()</code>
+(renvoie sans retirer), <code>empty()</code>,
+<code>search(Object)</code>. <code>Stack</code> est une classe
+historique ; <code>Deque</code>/<code>ArrayDeque</code> est généralement
+préférée.</li>
+<li><strong>Correction (diapo 255/266) : <code>Set</code> « non ordonné
+» et valeurs nulles.</strong> - <code>HashSet</code> n'a pas d'ordre
+garanti et accepte au plus un <code>null</code> ; -
+<code>LinkedHashSet</code> maintient l'ordre d'insertion ; -
+<code>TreeSet</code> est trié et <strong>refuse</strong>
+<code>null</code> (avec l'ordre naturel). Le support généralise « non
+ordonné » et « au plus une valeur nulle » à tout <code>Set</code>, ce
+qui est inexact.</li>
+<li><strong>Correction (diapo 265) : <code>Queue</code> n'est pas
+toujours FIFO.</strong> L'interface <code>Queue</code> définit des
+opérations d'insertion/extraction, mais <code>PriorityQueue</code>
+extrait selon la priorité (tas binaire), pas selon l'ordre d'arrivée.
+<code>ArrayDeque</code>/<code>LinkedList</code> se comportent en FIFO si
+on utilise <code>offer</code>/<code>poll</code>.</li>
+<li><strong>Nuance (diapo 259) : <code>LinkedList</code> implémente
+<code>List</code> et <code>Deque</code>.</strong> Le support dit «
+implémente l'interface Collection » ; c'est vrai mais imprécis :
+<code>LinkedList</code> implémente <code>List</code>,
+<code>Deque</code>, <code>Cloneable</code>,
+<code>Serializable</code>.</li>
+<li><strong>Nuance (diapo 267) : <code>Map</code> n'est pas une
+<code>Collection</code>.</strong> <code>Map</code> ne hérite pas de
+l'interface <code>Collection</code> ; c'est une famille distincte du
+framework (paires clé/valeur). <code>HashMap</code> accepte une clé
+<code>null</code> et des valeurs <code>null</code> ;
+<code>TreeMap</code> refuse les clés <code>null</code>.</li>
+<li><strong>Nuance (diapo 269) : complexité.</strong> -
+<code>ArrayList</code> : accès O(1), insertion/suppression au milieu
+O(n) ; - <code>LinkedList</code> : accès O(n), insertion/suppression aux
+extrémités O(1) ; - <code>HashSet</code>/<code>HashMap</code> :
+opérations en moyenne O(1) ; <code>TreeSet</code>/<code>TreeMap</code> :
+O(log n).</li>
+<li><strong>Précision : génériques et primitifs.</strong>
+<code>List&lt;int&gt;</code> est interdit ; utiliser
+<code>List&lt;Integer&gt;</code> (autoboxing). Attention aux
+performances et aux comparaisons <code>==</code> sur les
+<code>Integer</code> (mise en cache de -128 à 127).</li>
+<li>3 autre(s) point(s) de correction sont détaillés dans la fiche
+source.</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>import java.util.*;
+
+public class CollectionsDemo {
+    public static void main(String[] args) {
+        List&lt;String&gt; l = new ArrayList&lt;&gt;(List.of(&quot;b&quot;, &quot;a&quot;, &quot;b&quot;));
+        Collections.sort(l);
+        System.out.println(l); // [a, b, b]
+        Set&lt;String&gt; s = new LinkedHashSet&lt;&gt;(l);
+        System.out.println(s); // [a, b]
+        Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+        for (String x : s) m.put(x, m.getOrDefault(x, 0) + 1);
+        System.out.println(m); // {a=1, b=2}
+        Deque&lt;Integer&gt; pile = new ArrayDeque&lt;&gt;();
+        pile.push(1); pile.push(2);
+        System.out.println(pile.pop()); // 2
+    }
+}</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 248–271 du PPTX.</li>
+<li><strong>Non examiné</strong> : 248, 250, 251, 253, 256, 258, 260,
+262, 264, 268, 270, 271 (diapositives essentiellement visuelles, contenu
+non transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/20-generiques-collections.md</code> ;
+matrice complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">9 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="20-generiques-collections" aria-label="Flashcards du chapitre 20">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 9</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 9 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que signifie l&#x27;effacement de type (<em>type erasure</em>) ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Les génériques sont contrôlés à la compilation puis effacés à l&#x27;exécution : pas de <code>new T()</code>, pas d&#x27;<code>instanceof T</code>, pas de tableau générique.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Peut-on écrire <code>List&lt;int&gt;</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : les génériques n&#x27;acceptent que des types objets ; utiliser <code>List&lt;Integer&gt;</code> (avec autoboxing) et se méfier du <code>==</code> sur <code>Integer</code> (cache de -128 à 127).</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Map</code> : quelle différence ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>List</code> : ordre et doublons ; <code>Set</code> : unicité ; <code>Queue</code> : file (FIFO en général) ; <code>Deque</code> : double extrémité ; <code>Map</code> : clé → valeur (n&#x27;hérite pas de <code>Collection</code>).</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>ArrayList</code> ou <code>LinkedList</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>ArrayList</code> : accès indexé O(1), insertion/suppression au milieu O(n) ; <code>LinkedList</code> : accès O(n), insertion/suppression aux extrémités O(1). Choisir selon l&#x27;usage.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>HashSet</code> ou <code>TreeSet</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>HashSet</code> : unicité rapide, ordre non garanti, accepte au plus un <code>null</code> ; <code>TreeSet</code> : trié, O(log n), refuse <code>null</code> avec l&#x27;ordre naturel.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi <code>equals</code>/<code>hashCode</code> sont-ils essentiels dans <code>HashMap</code>/<code>HashSet</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Ils déterminent le seau et l&#x27;égalité des clés ; s&#x27;ils ne sont pas cohérents, on insère des doublons ou on ne retrouve pas les valeurs.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>Queue</code> est-elle toujours FIFO ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : <code>PriorityQueue</code> extrait selon la priorité, pas l&#x27;ordre d&#x27;arrivée ; <code>ArrayDeque</code>/<code>LinkedList</code> se comportent en FIFO avec <code>offer</code>/<code>poll</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="7">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles méthodes principales pour <code>Stack</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>push</code>, <code>pop</code> (retire et renvoie le sommet), <code>peek</code> (regarde sans retirer), <code>empty</code>, <code>search</code>. <code>Stack</code> est historique ; préférer <code>Deque</code>/<code>ArrayDeque</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="8">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>Map</code> est-elle une <code>Collection</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : c&#x27;est une famille distincte (paires clé/valeur). <code>HashMap</code> accepte une clé <code>null</code> et des valeurs <code>null</code> ; <code>TreeMap</code> refuse les clés <code>null</code>.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+<li><button type="button" data-fc-dot="7" aria-label="Aller à la carte 8" aria-current="false">8</button></li>
+<li><button type="button" data-fc-dot="8" aria-label="Aller à la carte 9" aria-current="false">9</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Que signifie l&#x27;effacement de type (<em>type erasure</em>) ?</summary><p>Les génériques sont contrôlés à la compilation puis effacés à l&#x27;exécution : pas de <code>new T()</code>, pas d&#x27;<code>instanceof T</code>, pas de tableau générique.</p></details>
+<details><summary>Peut-on écrire <code>List&lt;int&gt;</code> ?</summary><p>Non : les génériques n&#x27;acceptent que des types objets ; utiliser <code>List&lt;Integer&gt;</code> (avec autoboxing) et se méfier du <code>==</code> sur <code>Integer</code> (cache de -128 à 127).</p></details>
+<details><summary><code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Map</code> : quelle différence ?</summary><p><code>List</code> : ordre et doublons ; <code>Set</code> : unicité ; <code>Queue</code> : file (FIFO en général) ; <code>Deque</code> : double extrémité ; <code>Map</code> : clé → valeur (n&#x27;hérite pas de <code>Collection</code>).</p></details>
+<details><summary><code>ArrayList</code> ou <code>LinkedList</code> ?</summary><p><code>ArrayList</code> : accès indexé O(1), insertion/suppression au milieu O(n) ; <code>LinkedList</code> : accès O(n), insertion/suppression aux extrémités O(1). Choisir selon l&#x27;usage.</p></details>
+<details><summary><code>HashSet</code> ou <code>TreeSet</code> ?</summary><p><code>HashSet</code> : unicité rapide, ordre non garanti, accepte au plus un <code>null</code> ; <code>TreeSet</code> : trié, O(log n), refuse <code>null</code> avec l&#x27;ordre naturel.</p></details>
+<details><summary>Pourquoi <code>equals</code>/<code>hashCode</code> sont-ils essentiels dans <code>HashMap</code>/<code>HashSet</code> ?</summary><p>Ils déterminent le seau et l&#x27;égalité des clés ; s&#x27;ils ne sont pas cohérents, on insère des doublons ou on ne retrouve pas les valeurs.</p></details>
+<details><summary><code>Queue</code> est-elle toujours FIFO ?</summary><p>Non : <code>PriorityQueue</code> extrait selon la priorité, pas l&#x27;ordre d&#x27;arrivée ; <code>ArrayDeque</code>/<code>LinkedList</code> se comportent en FIFO avec <code>offer</code>/<code>poll</code>.</p></details>
+<details><summary>Quelles méthodes principales pour <code>Stack</code> ?</summary><p><code>push</code>, <code>pop</code> (retire et renvoie le sommet), <code>peek</code> (regarde sans retirer), <code>empty</code>, <code>search</code>. <code>Stack</code> est historique ; préférer <code>Deque</code>/<code>ArrayDeque</code>.</p></details>
+<details><summary><code>Map</code> est-elle une <code>Collection</code> ?</summary><p>Non : c&#x27;est une famille distincte (paires clé/valeur). <code>HashMap</code> accepte une clé <code>null</code> et des valeurs <code>null</code> ; <code>TreeMap</code> refuse les clés <code>null</code>.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/20-generiques-collections.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 248 à 271 (la 271 est une page
+de transition « Travaux dirigés »). <strong>Statut</strong> : texte
+extrait ; exemples et tableaux des diapositives 250–253, 256, 258, 260,
+262, 264, 268 et 270 <strong>non examinés</strong>.</p>
+</blockquote>
+<h2 id="rapport-201-ce-que-dit-la-source">20.1 Ce que dit la source</h2>
+<h3 id="rapport-génériques">Génériques</h3>
+<ul>
+<li><strong>Diapo 249</strong> : méthodes et classes génériques
+permettent d'écrire une déclaration pour un ensemble de types ; exemple
+: une méthode générique de tri utilisable avec <code>Integer[]</code>,
+<code>Double[]</code>, <code>String[]</code>.</li>
+<li><strong>Diapo 250</strong> : conventions de nommage des paramètres
+de type (image/tableau).</li>
+<li><strong>Diapo 252</strong> :
+<ul>
+<li>une méthode générique déclare ses paramètres de type entre chevrons
+avant le type de retour ;</li>
+<li>les paramètres de type ne peuvent représenter que des <strong>types
+de référence</strong>, pas les primitifs (<code>int</code>,
+<code>double</code>, <code>char</code>).</li>
+</ul></li>
+<li><strong>Diapo 253</strong> : exemple (image).</li>
+</ul>
+<h3 id="rapport-collections">Collections</h3>
+<ul>
+<li><strong>Diapo 254</strong> : le framework Collection fournit une
+architecture pour stocker et manipuler un groupe d'objets : recherche,
+tri, insertion, suppression. Interfaces : <code>Set</code>,
+<code>List</code>, <code>Queue</code>, <code>Deque</code> ; classes :
+<code>ArrayList</code>, <code>Vector</code>, <code>LinkedList</code>,
+<code>PriorityQueue</code>, <code>HashSet</code>,
+<code>LinkedHashSet</code>, <code>TreeSet</code>.</li>
+<li><strong>Diapo 255</strong> : quatre familles :
+<ul>
+<li><code>List</code> : ordonnée, accepte les doublons ;</li>
+<li><code>Set</code> : non ordonnée par défaut, pas de doublons ;</li>
+<li><code>Map</code> : paires clé/valeur ;</li>
+<li><code>Queue</code> et <code>Deque</code> : éléments stockés dans un
+ordre avant extraction.</li>
+</ul></li>
+<li><strong>Diapo 256</strong> : « Collection » + une image.
+<strong>Inspection visuelle</strong> : <code>image398.png</code>
+associée à cette diapositive est un <strong>tableau des méthodes de
+Collection</strong>, et non une hiérarchie de classes.</li>
+<li><strong>Diapo 257</strong> : <code>List</code> (ordonnée, doublons,
+accès positionnel), implémentée par <code>ArrayList</code>,
+<code>LinkedList</code>, <code>Vector</code>, <code>Stack</code> ;
+<code>ArrayList</code> utilise un tableau dynamique, préserve l'ordre
+d'insertion, non synchronisée, accès aléatoire.</li>
+<li><strong>Diapo 258</strong> : exemple <code>ArrayList</code>
+(image).</li>
+<li><strong>Diapo 259</strong> : <code>LinkedList</code> : liste
+doublement liée, doublons, ordre d'insertion, non synchronisée,
+manipulation rapide.</li>
+<li><strong>Diapo 260</strong> : exemple <code>LinkedList</code>
+(image).</li>
+<li><strong>Diapo 261</strong> : <code>Vector</code> : tableau
+dynamique, similaire à <code>ArrayList</code>, synchronisé, nombreuses
+méthodes hors du framework.</li>
+<li><strong>Diapo 262</strong> : exemple <code>Vector</code>
+(image).</li>
+<li><strong>Diapo 263</strong> : <code>Stack</code> : sous-classe de
+<code>Vector</code>, structure LIFO (pile), méthodes
+<code>push()</code>, <code>peek()</code>, <code>pop()</code>.</li>
+<li><strong>Diapo 264</strong> : exemple <code>Stack</code>
+(image).</li>
+<li><strong>Diapo 265</strong> : <code>Queue</code> : ordre FIFO
+(premier entré, premier sorti) ; classes <code>PriorityQueue</code>,
+<code>Deque</code>, <code>ArrayDeque</code> ; <code>PriorityQueue</code>
+traite selon la priorité et n'accepte pas de valeurs nulles.</li>
+<li><strong>Diapo 266</strong> : <code>Set</code> : éléments non
+ordonnés, pas de doublons, au plus une valeur nulle ; implémenté par
+<code>HashSet</code>, <code>LinkedHashSet</code>,
+<code>TreeSet</code>.</li>
+<li><strong>Diapo 267</strong> : <code>Map</code> : mappe des clés à des
+valeurs, pas de clés en double, une valeur par clé.</li>
+<li><strong>Diapo 268</strong> : exemple <code>Map</code> (image).</li>
+<li><strong>Diapo 269</strong> : quand utiliser <code>List</code>,
+<code>Set</code>, <code>Map</code> : <code>Set</code> pour éviter les
+doublons ; <code>List</code>/<code>ArrayList</code> pour les recherches
+par index et l'ordre d'insertion ; <code>Map</code> pour les paires
+clé/valeur.</li>
+<li><strong>Diapo 270</strong> : exemple (image).</li>
+<li><strong>Diapo 271</strong> : transition TD.</li>
+</ul>
+<h2 id="rapport-202-points-clés-à-retenir">20.2 Points clés à
+retenir</h2>
+<ul>
+<li>Génériques : <code>class Boite&lt;T&gt; { T contenu; }</code> ;
+<code>List&lt;String&gt; noms = new ArrayList&lt;&gt;();</code>.</li>
+<li>Les génériques sont contrôlés à la compilation puis
+<strong>effacés</strong> (<em>type erasure</em>) : pas de
+<code>new T()</code>, pas de <code>instanceof T</code>, pas de tableau
+générique.</li>
+<li><code>List</code> : ordre et doublons ; <code>Set</code> : unicité ;
+<code>Map</code> : clé → valeur ; <code>Queue</code> : file ;
+<code>Deque</code> : file double.</li>
+<li>Choisir selon le besoin : <code>ArrayList</code> (accès par index),
+<code>LinkedList</code> (insertions/suppressions fréquentes aux
+extrémités), <code>HashSet</code> (unicité rapide), <code>TreeSet</code>
+(tri), <code>HashMap</code> (association rapide),
+<code>LinkedHashMap</code> (ordre d'insertion).</li>
+<li><code>equals</code>/<code>hashCode</code> sont essentiels pour
+<code>HashSet</code> et <code>HashMap</code>.</li>
+</ul>
+<h2 id="rapport-203-corrections-et-nuances">20.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 263) : méthodes de
+<code>Stack</code>.</strong> Le support écrit « push(), peek(), push()
+». Les méthodes principales sont <code>push(E)</code>,
+<code>pop()</code> (retire et renvoie le sommet), <code>peek()</code>
+(renvoie sans retirer), <code>empty()</code>,
+<code>search(Object)</code>. <code>Stack</code> est une classe
+historique ; <code>Deque</code>/<code>ArrayDeque</code> est généralement
+préférée.</p>
+<p><strong>Correction (diapo 255/266) : <code>Set</code> « non ordonné »
+et valeurs nulles.</strong></p>
+<ul>
+<li><code>HashSet</code> n'a pas d'ordre garanti et accepte au plus un
+<code>null</code> ;</li>
+<li><code>LinkedHashSet</code> maintient l'ordre d'insertion ;</li>
+<li><code>TreeSet</code> est trié et <strong>refuse</strong>
+<code>null</code> (avec l'ordre naturel). Le support généralise « non
+ordonné » et « au plus une valeur nulle » à tout <code>Set</code>, ce
+qui est inexact.</li>
+</ul>
+<p><strong>Correction (diapo 265) : <code>Queue</code> n'est pas
+toujours FIFO.</strong> L'interface <code>Queue</code> définit des
+opérations d'insertion/extraction, mais <code>PriorityQueue</code>
+extrait selon la priorité (tas binaire), pas selon l'ordre d'arrivée.
+<code>ArrayDeque</code>/<code>LinkedList</code> se comportent en FIFO si
+on utilise <code>offer</code>/<code>poll</code>.</p>
+<p><strong>Nuance (diapo 259) : <code>LinkedList</code> implémente
+<code>List</code> et <code>Deque</code>.</strong> Le support dit «
+implémente l'interface Collection » ; c'est vrai mais imprécis :
+<code>LinkedList</code> implémente <code>List</code>,
+<code>Deque</code>, <code>Cloneable</code>,
+<code>Serializable</code>.</p>
+<p><strong>Nuance (diapo 267) : <code>Map</code> n'est pas une
+<code>Collection</code>.</strong> <code>Map</code> ne hérite pas de
+l'interface <code>Collection</code> ; c'est une famille distincte du
+framework (paires clé/valeur). <code>HashMap</code> accepte une clé
+<code>null</code> et des valeurs <code>null</code> ;
+<code>TreeMap</code> refuse les clés <code>null</code>.</p>
+<p><strong>Nuance (diapo 269) : complexité.</strong></p>
+<ul>
+<li><code>ArrayList</code> : accès O(1), insertion/suppression au milieu
+O(n) ;</li>
+<li><code>LinkedList</code> : accès O(n), insertion/suppression aux
+extrémités O(1) ;</li>
+<li><code>HashSet</code>/<code>HashMap</code> : opérations en moyenne
+O(1) ; <code>TreeSet</code>/<code>TreeMap</code> : O(log n).</li>
+</ul>
+<p><strong>Précision : génériques et primitifs.</strong>
+<code>List&lt;int&gt;</code> est interdit ; utiliser
+<code>List&lt;Integer&gt;</code> (autoboxing). Attention aux
+performances et aux comparaisons <code>==</code> sur les
+<code>Integer</code> (mise en cache de -128 à 127).</p>
+<p><strong>Précision : <code>Collections</code> vs
+<code>Collection</code>.</strong> <code>Collection</code> est
+l'interface racine ; <code>Collections</code> (avec un s) est une classe
+utilitaire (<code>sort</code>, <code>reverse</code>,
+<code>unmodifiableList</code>…).</p>
+<p><strong>Précision : <code>Arrays.asList</code> et les
+tableaux.</strong> Voir chapitre 11.</p>
+<p><strong>Proposition (hors source) : exemple exécutable.</strong></p>
+<pre class="java"><code>import java.util.*;
+
+public class CollectionsDemo {
+    public static void main(String[] args) {
+        List&lt;String&gt; l = new ArrayList&lt;&gt;(List.of(&quot;b&quot;, &quot;a&quot;, &quot;b&quot;));
+        Collections.sort(l);
+        System.out.println(l); // [a, b, b]
+        Set&lt;String&gt; s = new LinkedHashSet&lt;&gt;(l);
+        System.out.println(s); // [a, b]
+        Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+        for (String x : s) m.put(x, m.getOrDefault(x, 0) + 1);
+        System.out.println(m); // {a=1, b=2}
+        Deque&lt;Integer&gt; pile = new ArrayDeque&lt;&gt;();
+        pile.push(1); pile.push(2);
+        System.out.println(pile.pop()); // 2
+    }
+}</code></pre>
+<h2 id="rapport-204-diapositives-visuelles-non-examinées">20.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 248</strong> : page de section.</li>
+<li><strong>Diapos 250, 251, 253</strong> : exemples de méthodes/classes
+génériques.</li>
+<li><strong>Diapo 256</strong> : tableau des méthodes de
+<code>Collection</code> (connu par inspection visuelle, non transcrit
+ligne à ligne).</li>
+<li><strong>Diapos 258, 260, 262, 264, 268, 270</strong> : exemples de
+code <code>ArrayList</code>, <code>LinkedList</code>,
+<code>Vector</code>, <code>Stack</code>, <code>Map</code>.</li>
+<li><strong>Diapo 271</strong> : transition TD.</li>
+</ul>
+<h2 id="rapport-205-références">20.5 Références</h2>
+<ul>
+<li>Source : diapositives 248–271.</li>
+<li>Chapitres liés : 7 (types), 11 (tableaux), 16 (equals/hashCode), 18
+(classes internes).</li>
+<li>Exercices liés : TD2 Ex.2 (<code>Cours&lt;T&gt;</code> +
+collection), TD2 Ex.3 (<code>ArrayList&lt;Integer&gt;</code>), TD2 Ex.4
+(<code>HashMap&lt;String, ArrayList&lt;Livre&gt;&gt;</code>), TD1 Ex.10
+(analyse de fichiers).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>248–271</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>12 diapositives non examinées</strong> : 248, 250, 251, 253, 256, 258, 260, 262, 264, 268, 270, 271.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>7 corrections signalées</strong>, <strong>4 nuances</strong> et <strong>1 précision</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/20-generiques-collections.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/20-generiques-collections.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/20-generiques-collections.pdf">PDF mobile (édition claire)</a> — 8 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-19.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 19</span></a><a class="next" href="td1.html"><span class="dir">Suivant →</span><span class="ttl">TD1 · Révision</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

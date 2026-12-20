@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 13 : fiche, flashcards, rapport et PDF (diapositives 136–158).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 13 · Chaînes, dates et fichiers — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 13</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 13 · diapositives 136–158</span>
+  <h1>Chapitre 13 · Chaînes, dates et fichiers</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 13
+  (136–158) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 136–158</span>
+    <span class="badge verify">8 cartes interactives</span>
+    <span class="badge neutral">5 corrections signalées</span>
+    <span class="badge warn">10 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/13-chaines-dates-fichiers.pdf">PDF mobile · 7 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/13-chaines-dates-fichiers.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 136–158</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/13-chaines-dates-fichiers.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li><code>String</code> est <strong>immuable</strong> : toute «
+modification » crée un nouvel objet.</li>
+<li><code>StringBuilder</code> est <strong>mutable</strong> et non
+synchronisé ; <code>StringBuffer</code> est synchronisé (plus
+lent).</li>
+<li><code>equals</code> compare le contenu, <code>==</code> compare les
+références.</li>
+<li><code>java.util.Date</code> est <strong>historique</strong> ;
+<code>java.time</code> (<code>LocalDate</code>,
+<code>LocalDateTime</code>, <code>DateTimeFormatter</code>) est l'API
+moderne depuis Java 8.</li>
+<li>Pour les fichiers texte :
+<code>FileReader</code>/<code>FileWriter</code>,
+<code>BufferedReader</code>/<code>PrintWriter</code> ; pour les fichiers
+binaires :
+<code>FileInputStream</code>/<code>FileOutputStream</code>.</li>
+<li>Toujours fermer les flux (try-with-resources) et gérer
+<code>IOException</code>.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 137) : « une chaîne est un tableau de
+caractères ».</strong> C'est une simplification. <code>String</code> est
+un <strong>objet immuable</strong> encapsulant une séquence de
+caractères ; son implémentation interne (tableau de <code>byte</code> ou
+de <code>char</code>) n'est pas accessible. On n'écrit pas
+<code>s[i]</code> en Java : on utilise <code>charAt(i)</code>.</li>
+<li><strong>Correction (diapo 139) : noms de méthodes.</strong>
+<code>lenght()</code> est une faute : la méthode est
+<code>length()</code>. <code>indexof()</code> doit s'écrire
+<code>indexOf()</code> (camelCase).</li>
+<li><strong>Précision (diapo 139) : <code>compareTo</code>.</strong>
+<code>compareTo</code> renvoie un entier négatif, nul ou positif selon
+l'ordre lexicographique ; <code>equals</code> renvoie un booléen. Ne pas
+confondre avec <code>==</code>.</li>
+<li><strong>Précision (diapos 141–142) : Text Blocks.</strong> Les blocs
+de texte ont été standardisés en <strong>Java 15</strong> (aperçu en 13
+et 14). Le support est postérieur à sa date initiale (2018-2019).
+L'indentation est normalisée selon l'indentation minimale.</li>
+<li><strong>Nuance (diapo 143) : <code>+</code> dans une
+boucle.</strong> La concaténation avec <code>+</code> dans une boucle
+peut être quadratique. Le compilateur transforme <code>a + b</code> en
+<code>StringBuilder</code> pour une expression simple, mais pas à
+travers les itérations. Utiliser explicitement
+<code>StringBuilder</code>.</li>
+<li><strong>Correction (diapos 146–151) : <code>Date</code> est
+dépréciée.</strong> <code>java.util.Date</code> est mutable, non
+thread-safe et ambiguë (date + heure, fuseau implicite).
+<code>SimpleDateFormat</code> n'est pas thread-safe. Depuis Java 8 :
+(code : bloc 1) <code>Date</code> reste utile pour les anciennes API ;
+<code>java.time</code> doit être préféré.</li>
+<li><strong>Précision (diapos 152–156) :
+<code>FileInputStream</code>/<code>FileOutputStream</code>.</strong> Ce
+sont des flux <strong>binaires</strong> : pour du texte, préférer
+<code>FileReader</code>/<code>BufferedReader</code> et
+<code>FileWriter</code>/<code>PrintWriter</code> (encodage explicite).
+<code>try-with-resources</code> ferme automatiquement : (code : bloc 2)
+Une erreur de fichier lève <code>FileNotFoundException</code>
+(sous-classe d'<code>IOException</code>) : exception
+<strong>vérifiée</strong>, à capturer ou propager.</li>
+<li>1 autre(s) point(s) de correction sont détaillés dans la fiche
+source.</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+LocalDate d = LocalDate.now();
+String s = d.format(DateTimeFormatter.ofPattern(&quot;dd/MM/yyyy&quot;));</code></pre>
+<h3 id="fiche-bloc-2">Bloc 2</h3>
+<pre class="java"><code>try (var in = new FileInputStream(&quot;f.bin&quot;)) {
+    // ...
+} catch (java.io.IOException e) {
+    e.printStackTrace();
+}</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 136–158 du PPTX.</li>
+<li><strong>Non examiné</strong> : 136, 140, 142, 149, 150, 151, 155,
+156, 157, 158 (diapositives essentiellement visuelles, contenu non
+transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/13-chaines-dates-fichiers.md</code> ;
+matrice complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">8 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="13-chaines-dates-fichiers" aria-label="Flashcards du chapitre 13">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 8</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 8 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>String</code> est-elle mutable ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : toute « modification » (concaténation, replace…) crée un nouvel objet. Pour construire du texte en boucle, utiliser <code>StringBuilder</code> (mutable, non synchronisé).</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>StringBuilder</code> ou <code>StringBuffer</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>StringBuilder</code> est plus rapide mais non synchronisé ; <code>StringBuffer</code> est synchronisé (thread-safe) mais plus lent. En usage local, préférer <code>StringBuilder</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi <code>+</code> dans une boucle est-il risqué ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Chaque concaténation peut recréer une chaîne : coût quadratique. Le compilateur optimise une expression simple en <code>StringBuilder</code>, mais pas à travers les itérations.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles sont les bonnes méthodes <code>length()</code> et <code>indexOf()</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>length()</code> sans faute (le support écrit <code>lenght()</code>) et <code>indexOf()</code> en camelCase (pas <code>indexof()</code>).</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quel est le problème de <code>java.util.Date</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Date est mutable, non thread-safe et ambiguë (date + heure + fuseau implicite) ; <code>SimpleDateFormat</code> n&#x27;est pas thread-safe. Depuis Java 8, préférer <code>java.time</code> (<code>LocalDate</code>, <code>DateTimeFormatter</code>).</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pour lire/écrire un fichier texte et un fichier binaire, quelles classes ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Texte : <code>FileReader</code>/<code>BufferedReader</code>, <code>FileWriter</code>/<code>PrintWriter</code> (encodage explicite) ; binaire : <code>FileInputStream</code>/<code>FileOutputStream</code>. Toujours fermer avec try-with-resources.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle exception pour un fichier introuvable ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>FileNotFoundException</code>, sous-classe d&#x27;<code>IOException</code> : exception vérifiée, à capturer ou propager. <code>IOException</code> couvre les erreurs de flux.</div>
+</article>
+<article class="fc-card" data-fc-card="7">
+<p class="fc-side">Question</p>
+<div class="fc-q">Un <code>String</code> est-il « un tableau de caractères » ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>C&#x27;est une simplification : <code>String</code> est un objet immuable qui encapsule une séquence de caractères, sans accès au tableau interne. On utilise <code>charAt(i)</code>, pas <code>s[i]</code>.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+<li><button type="button" data-fc-dot="7" aria-label="Aller à la carte 8" aria-current="false">8</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary><code>String</code> est-elle mutable ?</summary><p>Non : toute « modification » (concaténation, replace…) crée un nouvel objet. Pour construire du texte en boucle, utiliser <code>StringBuilder</code> (mutable, non synchronisé).</p></details>
+<details><summary><code>StringBuilder</code> ou <code>StringBuffer</code> ?</summary><p><code>StringBuilder</code> est plus rapide mais non synchronisé ; <code>StringBuffer</code> est synchronisé (thread-safe) mais plus lent. En usage local, préférer <code>StringBuilder</code>.</p></details>
+<details><summary>Pourquoi <code>+</code> dans une boucle est-il risqué ?</summary><p>Chaque concaténation peut recréer une chaîne : coût quadratique. Le compilateur optimise une expression simple en <code>StringBuilder</code>, mais pas à travers les itérations.</p></details>
+<details><summary>Quelles sont les bonnes méthodes <code>length()</code> et <code>indexOf()</code> ?</summary><p><code>length()</code> sans faute (le support écrit <code>lenght()</code>) et <code>indexOf()</code> en camelCase (pas <code>indexof()</code>).</p></details>
+<details><summary>Quel est le problème de <code>java.util.Date</code> ?</summary><p>Date est mutable, non thread-safe et ambiguë (date + heure + fuseau implicite) ; <code>SimpleDateFormat</code> n&#x27;est pas thread-safe. Depuis Java 8, préférer <code>java.time</code> (<code>LocalDate</code>, <code>DateTimeFormatter</code>).</p></details>
+<details><summary>Pour lire/écrire un fichier texte et un fichier binaire, quelles classes ?</summary><p>Texte : <code>FileReader</code>/<code>BufferedReader</code>, <code>FileWriter</code>/<code>PrintWriter</code> (encodage explicite) ; binaire : <code>FileInputStream</code>/<code>FileOutputStream</code>. Toujours fermer avec try-with-resources.</p></details>
+<details><summary>Quelle exception pour un fichier introuvable ?</summary><p><code>FileNotFoundException</code>, sous-classe d&#x27;<code>IOException</code> : exception vérifiée, à capturer ou propager. <code>IOException</code> couvre les erreurs de flux.</p></details>
+<details><summary>Un <code>String</code> est-il « un tableau de caractères » ?</summary><p>C&#x27;est une simplification : <code>String</code> est un objet immuable qui encapsule une séquence de caractères, sans accès au tableau interne. On utilise <code>charAt(i)</code>, pas <code>s[i]</code>.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/13-chaines-dates-fichiers.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 136 à 158 (la 158 est une page
+de transition « Travaux dirigés »). <strong>Statut</strong> : texte
+extrait ; exemples des diapositives 140, 142, 149–151 et 155–157
+<strong>non examinés</strong>.</p>
+</blockquote>
+<h2 id="rapport-131-ce-que-dit-la-source">13.1 Ce que dit la source</h2>
+<h3 id="rapport-chaînes">Chaînes</h3>
+<ul>
+<li><strong>Diapo 137</strong> : une chaîne est « un tableau de
+caractères » ; en Java, <code>String</code>, <code>StringBuffer</code>,
+<code>StringBuilder</code> ; opérations : longueur, concaténation,
+comparaison, sous-chaîne, conversion, recherche.</li>
+<li><strong>Diapo 138</strong> : <code>String</code> s'instancie
+explicitement ou non : <code>String s = "Hello world!";</code> ou
+<code>String s = new String("Hello world!");</code>.</li>
+<li><strong>Diapo 139</strong> :
+<ul>
+<li>longueur : <code>length()</code> ;</li>
+<li>concaténation : <code>concat()</code> ou <code>+</code> ;</li>
+<li>comparaison : <code>compareTo()</code>, <code>equals()</code> ;</li>
+<li>sous-chaîne : <code>substring()</code> ;</li>
+<li>conversion de casse : <code>toLowerCase()</code>,
+<code>toUpperCase()</code> ; vers <code>String</code> :
+<code>toString()</code> ;</li>
+<li>recherche : <code>indexOf()</code>, <code>lastIndexOf()</code>.</li>
+</ul></li>
+<li><strong>Diapo 140</strong> : exemples (image).</li>
+<li><strong>Diapos 141–142</strong> : <strong>Text Blocks</strong> :
+chaînes multi-lignes délimitées par <code>"""</code> ; exemple
+d'utilisation pour une requête SQL.</li>
+<li><strong>Diapo 143</strong> : concaténation avec <code>+</code> non
+optimisée.</li>
+<li><strong>Diapo 144</strong> : <code>StringBuilder</code> :
+concaténation optimisée, <code>append(...)</code> ; allocation d'un bloc
+mémoire.</li>
+<li><strong>Diapo 145</strong> : formatage :
+<code>System.out.printf</code> (affichage direct) ou
+<code>String.format</code> (retourne une <code>String</code>).</li>
+</ul>
+<h3 id="rapport-dates">Dates</h3>
+<ul>
+<li><strong>Diapos 146–151</strong> : classe <code>Date</code> :
+conversion, comparaison, formatage, etc. ; méthode <code>toString</code>
+par défaut peu lisible ; exemples.</li>
+</ul>
+<h3 id="rapport-fichiers">Fichiers</h3>
+<ul>
+<li><strong>Diapos 152–156</strong> : flux
+<code>InputStream</code>/<code>OutputStream</code> pour les fichiers ;
+<code>FileInputStream</code> (objet « in ») et
+<code>FileOutputStream</code> (objet « out ») ; méthodes de traitement ;
+exemples.</li>
+<li><strong>Diapo 157</strong> : exemple combinant chaînes, date et
+fichier pour créer un listing.</li>
+<li><strong>Diapo 158</strong> : transition « Travaux dirigés ».</li>
+</ul>
+<h2 id="rapport-132-points-clés-à-retenir">13.2 Points clés à
+retenir</h2>
+<ul>
+<li><code>String</code> est <strong>immuable</strong> : toute «
+modification » crée un nouvel objet.</li>
+<li><code>StringBuilder</code> est <strong>mutable</strong> et non
+synchronisé ; <code>StringBuffer</code> est synchronisé (plus
+lent).</li>
+<li><code>equals</code> compare le contenu, <code>==</code> compare les
+références.</li>
+<li><code>java.util.Date</code> est <strong>historique</strong> ;
+<code>java.time</code> (<code>LocalDate</code>,
+<code>LocalDateTime</code>, <code>DateTimeFormatter</code>) est l'API
+moderne depuis Java 8.</li>
+<li>Pour les fichiers texte :
+<code>FileReader</code>/<code>FileWriter</code>,
+<code>BufferedReader</code>/<code>PrintWriter</code> ; pour les fichiers
+binaires :
+<code>FileInputStream</code>/<code>FileOutputStream</code>.</li>
+<li>Toujours fermer les flux (try-with-resources) et gérer
+<code>IOException</code>.</li>
+</ul>
+<h2 id="rapport-133-corrections-et-nuances">13.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 137) : « une chaîne est un tableau de
+caractères ».</strong> C'est une simplification. <code>String</code> est
+un <strong>objet immuable</strong> encapsulant une séquence de
+caractères ; son implémentation interne (tableau de <code>byte</code> ou
+de <code>char</code>) n'est pas accessible. On n'écrit pas
+<code>s[i]</code> en Java : on utilise <code>charAt(i)</code>.</p>
+<p><strong>Correction (diapo 139) : noms de méthodes.</strong>
+<code>lenght()</code> est une faute : la méthode est
+<code>length()</code>. <code>indexof()</code> doit s'écrire
+<code>indexOf()</code> (camelCase).</p>
+<p><strong>Précision (diapo 139) : <code>compareTo</code>.</strong>
+<code>compareTo</code> renvoie un entier négatif, nul ou positif selon
+l'ordre lexicographique ; <code>equals</code> renvoie un booléen. Ne pas
+confondre avec <code>==</code>.</p>
+<p><strong>Précision (diapos 141–142) : Text Blocks.</strong> Les blocs
+de texte ont été standardisés en <strong>Java 15</strong> (aperçu en 13
+et 14). Le support est postérieur à sa date initiale (2018-2019).
+L'indentation est normalisée selon l'indentation minimale.</p>
+<p><strong>Nuance (diapo 143) : <code>+</code> dans une boucle.</strong>
+La concaténation avec <code>+</code> dans une boucle peut être
+quadratique. Le compilateur transforme <code>a + b</code> en
+<code>StringBuilder</code> pour une expression simple, mais pas à
+travers les itérations. Utiliser explicitement
+<code>StringBuilder</code>.</p>
+<p><strong>Correction (diapos 146–151) : <code>Date</code> est
+dépréciée.</strong> <code>java.util.Date</code> est mutable, non
+thread-safe et ambiguë (date + heure, fuseau implicite).
+<code>SimpleDateFormat</code> n'est pas thread-safe. Depuis Java 8 :</p>
+<pre class="java"><code>import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+LocalDate d = LocalDate.now();
+String s = d.format(DateTimeFormatter.ofPattern(&quot;dd/MM/yyyy&quot;));</code></pre>
+<p><code>Date</code> reste utile pour les anciennes API ;
+<code>java.time</code> doit être préféré.</p>
+<p><strong>Précision (diapos 152–156) :
+<code>FileInputStream</code>/<code>FileOutputStream</code>.</strong> Ce
+sont des flux <strong>binaires</strong> : pour du texte, préférer
+<code>FileReader</code>/<code>BufferedReader</code> et
+<code>FileWriter</code>/<code>PrintWriter</code> (encodage explicite).
+<code>try-with-resources</code> ferme automatiquement :</p>
+<pre class="java"><code>try (var in = new FileInputStream(&quot;f.bin&quot;)) {
+    // ...
+} catch (java.io.IOException e) {
+    e.printStackTrace();
+}</code></pre>
+<p>Une erreur de fichier lève <code>FileNotFoundException</code>
+(sous-classe d'<code>IOException</code>) : exception
+<strong>vérifiée</strong>, à capturer ou propager.</p>
+<p><strong>Nuance (diapo 157) :</strong> l'exemple de listing est une
+image ; impossible de vérifier son code ici. Voir TD1 Ex.4 et Ex.7 pour
+des implémentations proposées.</p>
+<h2 id="rapport-134-diapositives-visuelles-non-examinées">13.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 136</strong> : page de section.</li>
+<li><strong>Diapo 140</strong> : exemples de méthodes
+<code>String</code>.</li>
+<li><strong>Diapo 142</strong> : Text Block SQL.</li>
+<li><strong>Diapos 149–151</strong> : exemples <code>Date</code>.</li>
+<li><strong>Diapos 155–156</strong> : exemples fichiers.</li>
+<li><strong>Diapo 157</strong> : listing combiné.</li>
+<li><strong>Diapo 158</strong> : page « Travaux dirigés » (logo).</li>
+</ul>
+<h2 id="rapport-135-références">13.5 Références</h2>
+<ul>
+<li>Source : diapositives 136–158.</li>
+<li>Chapitres liés : 12 (E/S), 14 (regex), 19 (exceptions).</li>
+<li>Exercices liés : TD1 Ex.4 (log, dates, fichiers), TD1 Ex.7 (journal
+de transactions), TD2 Ex.5 (fichiers/BD).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>136–158</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>10 diapositives non examinées</strong> : 136, 140, 142, 149, 150, 151, 155, 156, 157, 158.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>5 corrections signalées</strong>, <strong>2 nuances</strong> et <strong>3 précisions</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/13-chaines-dates-fichiers.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/13-chaines-dates-fichiers.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/13-chaines-dates-fichiers.pdf">PDF mobile (édition claire)</a> — 7 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-12.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 12</span></a><a class="next" href="chapitre-14.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 14</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

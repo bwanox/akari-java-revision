@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 8 : fiche, flashcards, rapport et PDF (diapositives 85–88).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 8 · Constantes (`final`) et énumérations — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 08</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 08 · diapositives 85–88</span>
+  <h1>Chapitre 8 · Constantes (`final`) et énumérations</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 8
+  (85–88) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 85–88</span>
+    <span class="badge verify">6 cartes interactives</span>
+    <span class="badge neutral">3 corrections signalées</span>
+    <span class="badge warn">1 diapositive non examinée</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/08-constantes-enums.pdf">PDF mobile · 6 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/08-constantes-enums.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 85–88</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/08-constantes-enums.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li><code>final</code> interdit la <strong>réaffectation</strong> de la
+variable, pas la modification de l'objet qu'elle référence.</li>
+<li>Une constante partagée est conventionnellement
+<code>public static final</code> et nommée en MAJUSCULES
+(<code>MAX_VITESSE</code>).</li>
+<li>Un <code>enum</code> Java est un <strong>type de classe
+spécial</strong> : les valeurs sont des instances uniques et comparables
+avec <code>==</code>.</li>
+<li><code>enum</code> fonctionne avec <code>switch</code>, possède
+<code>name()</code>, <code>ordinal()</code>, <code>values()</code>,
+<code>valueOf()</code>, et peut avoir champs, constructeurs et
+méthodes.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 85) : casse et syntaxe.</strong>
+<code>Final double TTVA = 1.2;</code> ne compile pas : le mot-clé est
+<code>final</code>, en minuscules. La forme correcte est : (code : bloc
+2) (ou <code>final double TTVA = 1.2;</code> pour une constante
+d'instance). Par convention, une constante se nomme en majuscules :
+<code>TVA</code>.</li>
+<li><strong>Nuance (diapo 85) : <code>final</code> n'implique pas
+l'immuabilité profonde.</strong> (code : bloc 3) Pour une constante
+vraiment immuable, utiliser des types immuables (<code>String</code>,
+<code>Integer</code>, <code>LocalDate</code>, <code>record</code> avec
+champs finaux…).</li>
+<li><strong>Correction (diapo 87) : virgule manquante et casse.</strong>
+(code : bloc 4) Le support omet la virgule avant <code>DIMANCHE</code>
+et écrit <code>Repere</code>/<code>repere</code> avec des casses
+différentes pour la même variable.</li>
+<li><strong>Précision :</strong> <code>ordinal()</code> renvoie la
+position (0-based), fragile si l'ordre change ; préférer un champ
+explicite si la valeur doit être stable.</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>  public enum &lt;NOMENUM&gt; {
+      Valeur1,
+      Valeur2,
+      ...
+  }
+  &lt;NOMENUM&gt; &lt;VARIABLE&gt;;
+  &lt;VARIABLE&gt; = &lt;NOMENUM&gt;.VALEURi;
+  </code></pre>
+<h3 id="fiche-bloc-2">Bloc 2</h3>
+<pre class="java"><code>static final double TTVA = 1.2;</code></pre>
+<h3 id="fiche-bloc-3">Bloc 3</h3>
+<pre class="java"><code>final StringBuilder sb = new StringBuilder(&quot;a&quot;);
+sb.append(&quot;b&quot;);        // autorisé : l&#39;objet est modifié
+// sb = new StringBuilder(); // interdit : la référence est finale</code></pre>
+<h3 id="fiche-bloc-4">Bloc 4</h3>
+<pre class="java"><code>public enum Jours {
+    LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE
+}
+Jours repere = Jours.LUNDI;</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 85–88 du PPTX.</li>
+<li><strong>Non examiné</strong> : 88 (diapositives essentiellement
+visuelles, contenu non transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/08-constantes-enums.md</code> ; matrice
+complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">6 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="08-constantes-enums" aria-label="Flashcards du chapitre 8">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 6</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 6 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>final</code> rend-il l&#x27;objet référencé immuable ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : <code>final</code> interdit la réaffectation de la variable, pas la modification de l&#x27;objet. Un <code>StringBuilder</code> final peut toujours être modifié (<code>sb.append(&quot;b&quot;)</code>), mais on ne peut pas lui affecter un autre objet.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Comment déclare-t-on une constante partagée par convention ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>public static final</code>, avec un nom en MAJUSCULES, par exemple <code>MAX_VITESSE</code> ou <code>TVA</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>Final double TTVA = 1.2;</code> compile-t-il ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : <code>Final</code> avec une majuscule n&#x27;existe pas. Le mot-clé est <code>final</code>, en minuscules : <code>static final double TTVA = 1.2;</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Qu&#x27;est-ce qu&#x27;un <code>enum</code> Java ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Un type de classe spécial : chaque valeur est une instance unique, comparable avec <code>==</code>, utilisable dans un <code>switch</code>, avec <code>name()</code>, <code>ordinal()</code>, <code>values()</code>, <code>valueOf()</code>, et pouvant avoir champs, constructeurs et méthodes.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que renvoie <code>ordinal()</code> et quel est le risque ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>La position 0-based de la constante dans la déclaration. Elle change si l&#x27;ordre est modifié : pour une valeur stable, préférer un champ explicite.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle erreur le support fait-il dans l&#x27;exemple <code>Jours</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Il omet la virgule avant <code>DIMANCHE</code> et mélange les casses <code>Repere</code>/<code>repere</code> pour la même variable.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary><code>final</code> rend-il l&#x27;objet référencé immuable ?</summary><p>Non : <code>final</code> interdit la réaffectation de la variable, pas la modification de l&#x27;objet. Un <code>StringBuilder</code> final peut toujours être modifié (<code>sb.append(&quot;b&quot;)</code>), mais on ne peut pas lui affecter un autre objet.</p></details>
+<details><summary>Comment déclare-t-on une constante partagée par convention ?</summary><p><code>public static final</code>, avec un nom en MAJUSCULES, par exemple <code>MAX_VITESSE</code> ou <code>TVA</code>.</p></details>
+<details><summary><code>Final double TTVA = 1.2;</code> compile-t-il ?</summary><p>Non : <code>Final</code> avec une majuscule n&#x27;existe pas. Le mot-clé est <code>final</code>, en minuscules : <code>static final double TTVA = 1.2;</code>.</p></details>
+<details><summary>Qu&#x27;est-ce qu&#x27;un <code>enum</code> Java ?</summary><p>Un type de classe spécial : chaque valeur est une instance unique, comparable avec <code>==</code>, utilisable dans un <code>switch</code>, avec <code>name()</code>, <code>ordinal()</code>, <code>values()</code>, <code>valueOf()</code>, et pouvant avoir champs, constructeurs et méthodes.</p></details>
+<details><summary>Que renvoie <code>ordinal()</code> et quel est le risque ?</summary><p>La position 0-based de la constante dans la déclaration. Elle change si l&#x27;ordre est modifié : pour une valeur stable, préférer un champ explicite.</p></details>
+<details><summary>Quelle erreur le support fait-il dans l&#x27;exemple <code>Jours</code> ?</summary><p>Il omet la virgule avant <code>DIMANCHE</code> et mélange les casses <code>Repere</code>/<code>repere</code> pour la même variable.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/08-constantes-enums.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 85 à 88.
+<strong>Statut</strong> : texte extrait ; diapositive 88 essentiellement
+visuelle.</p>
+</blockquote>
+<h2 id="rapport-81-ce-que-dit-la-source">8.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 85</strong> : une <strong>constante</strong> est une
+valeur qui reste inchangée.
+<ul>
+<li>syntaxe : <code>final &lt;TYPE&gt; &lt;NomConstante&gt;;</code></li>
+<li>portée et durée de vie identiques à celles des variables ;</li>
+<li>certaines constantes du langage sont précédées de
+<code>static</code> ;</li>
+<li>exemple : <code>Final double TTVA = 1.2;</code></li>
+</ul></li>
+<li><strong>Diapo 86</strong> : une <strong>énumération</strong> est une
+liste de valeurs constantes.
+<pre class="java"><code>public enum &lt;NOMENUM&gt; {
+    Valeur1,
+    Valeur2,
+    ...
+}
+&lt;NOMENUM&gt; &lt;VARIABLE&gt;;
+&lt;VARIABLE&gt; = &lt;NOMENUM&gt;.VALEURi;</code></pre></li>
+<li><strong>Diapo 87</strong> : exemple <code>Jours</code>
+(LUNDI…DIMANCHE), puis
+<code>Jours repere; Repere = Jours.LUNDI;</code>.</li>
+<li><strong>Diapo 88</strong> : exemple (image non examinée).</li>
+</ul>
+<h2 id="rapport-82-points-clés-à-retenir">8.2 Points clés à retenir</h2>
+<ul>
+<li><code>final</code> interdit la <strong>réaffectation</strong> de la
+variable, pas la modification de l'objet qu'elle référence.</li>
+<li>Une constante partagée est conventionnellement
+<code>public static final</code> et nommée en MAJUSCULES
+(<code>MAX_VITESSE</code>).</li>
+<li>Un <code>enum</code> Java est un <strong>type de classe
+spécial</strong> : les valeurs sont des instances uniques et comparables
+avec <code>==</code>.</li>
+<li><code>enum</code> fonctionne avec <code>switch</code>, possède
+<code>name()</code>, <code>ordinal()</code>, <code>values()</code>,
+<code>valueOf()</code>, et peut avoir champs, constructeurs et
+méthodes.</li>
+</ul>
+<h2 id="rapport-83-corrections-et-nuances">8.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 85) : casse et syntaxe.</strong>
+<code>Final double TTVA = 1.2;</code> ne compile pas : le mot-clé est
+<code>final</code>, en minuscules. La forme correcte est :</p>
+<pre class="java"><code>static final double TTVA = 1.2;</code></pre>
+<p>(ou <code>final double TTVA = 1.2;</code> pour une constante
+d'instance). Par convention, une constante se nomme en majuscules :
+<code>TVA</code>.</p>
+<p><strong>Nuance (diapo 85) : <code>final</code> n'implique pas
+l'immuabilité profonde.</strong></p>
+<pre class="java"><code>final StringBuilder sb = new StringBuilder(&quot;a&quot;);
+sb.append(&quot;b&quot;);        // autorisé : l&#39;objet est modifié
+// sb = new StringBuilder(); // interdit : la référence est finale</code></pre>
+<p>Pour une constante vraiment immuable, utiliser des types immuables
+(<code>String</code>, <code>Integer</code>, <code>LocalDate</code>,
+<code>record</code> avec champs finaux…).</p>
+<p><strong>Correction (diapo 87) : virgule manquante et
+casse.</strong></p>
+<pre class="java"><code>public enum Jours {
+    LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE
+}
+Jours repere = Jours.LUNDI;</code></pre>
+<p>Le support omet la virgule avant <code>DIMANCHE</code> et écrit
+<code>Repere</code>/<code>repere</code> avec des casses différentes pour
+la même variable.</p>
+<p><strong>Précision :</strong> <code>ordinal()</code> renvoie la
+position (0-based), fragile si l'ordre change ; préférer un champ
+explicite si la valeur doit être stable.</p>
+<h2 id="rapport-84-diapositives-visuelles-non-examinées">8.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 88</strong> : exemple d'énumération (image)
+<strong>non examiné</strong>.</li>
+</ul>
+<h2 id="rapport-85-références">8.5 Références</h2>
+<ul>
+<li>Source : diapositives 85–88.</li>
+<li>Chapitre lié : 7 (variables et types), 10 (<code>switch</code> sur
+<code>enum</code>), 16 (<code>final</code> sur méthodes/classes).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>85–88</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>1 diapositive non examinée</strong> : 88.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>3 corrections signalées</strong>, <strong>2 nuances</strong> et <strong>1 précision</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/08-constantes-enums.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/08-constantes-enums.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/08-constantes-enums.pdf">PDF mobile (édition claire)</a> — 6 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-07.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 7</span></a><a class="next" href="chapitre-09.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 9</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

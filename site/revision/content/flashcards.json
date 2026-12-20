@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "chapters": {
+    "01-concepts-poo": [
+      {"q": "Qu'est-ce qu'une classe, et qu'est-ce qu'un objet en Java ?", "a": "Une classe est un type (un moule) qui regroupe attributs et méthodes ; un objet est une instance de ce type, créée avec `new`. Une variable d'objet contient une référence vers l'objet, pas l'objet lui-même."},
+      {"q": "Quelles sont les quatre notions de base citées par le support ?", "a": "Classe (classification d'objets ayant mêmes méthodes et données), encapsulation (passage obligé par les méthodes), héritage (nouvelle classe à partir d'une existante) et polymorphisme (une classe dérivée redéfinit des méthodes héritées)."},
+      {"q": "Le polymorphisme en Java se limite-t-il à la redéfinition ?", "a": "Non. La redéfinition (*overriding*), résolue à l'exécution, est la forme principale, mais il existe aussi la surcharge (*overloading*), résolue à la compilation, et le polymorphisme de sous-type : une variable `Animal` peut référencer un `Chien`."},
+      {"q": "Pourquoi le « destructeur » cité par le support n'existe-t-il pas en Java ?", "a": "Java n'a pas de destructeur déterministe : le ramasse-miettes libère les objets non atteignables. Pour libérer une ressource, on utilise `try-with-resources` (`AutoCloseable`) ou `close()` dans un `finally` ; `finalize()` est dépréciée."},
+      {"q": "L'encapsulation se réduit-elle à mettre les champs en `private` ?", "a": "Non. Elle regroupe données et comportement dans une même unité et protège les invariants de l'objet. `private` n'est qu'un moyen ; les accesseurs et modificateurs publics forment l'interface contrôlée."},
+      {"q": "Que sont un accesseur et un modificateur ?", "a": "Un accesseur (`getX()`) lit une donnée ; un modificateur (`setX()`) la modifie. Le constructeur, lui, porte le nom de la classe et n'a pas de type de retour."},
+      {"q": "Que signifie « instanciation » ?", "a": "C'est l'opération qui crée un objet à partir d'une classe : en Java avec `new`, ou via une fabrique, la désérialisation, la réflexion, un `record`, une énumération…"}
+    ],
+    "02-uml": [
+      {"q": "UML est-il une méthode ou un langage de programmation ?", "a": "Ni l'un ni l'autre : c'est un langage de notation graphique pour modéliser. Il ne dicte pas une méthode de conception et son résultat ne s'exécute pas."},
+      {"q": "Quels diagrammes UML sont les plus utiles dans ce cours ?", "a": "Les diagrammes de cas d'utilisation (besoins) et de classes (structure) ; les diagrammes de séquence décrivent les interactions dans le temps."},
+      {"q": "Combien de diagrammes UML existent aujourd'hui ?", "a": "Plus de 9 : le chiffre « 9 diagrammes » du support correspond à UML 1.x. UML 2 en distingue 14 (7 de structure, 7 de comportement)."},
+      {"q": "Le diagramme de cas d'utilisation est-il un diagramme statique ?", "a": "Non. En UML 2, c'est un diagramme de comportement, même si le support le classe parmi les vues statiques ; la fiche signale cette correction."},
+      {"q": "Comment dessine-t-on une généralisation et une réalisation d'interface ?", "a": "Généralisation (héritage) : flèche à triangle creux vers la super-classe. Réalisation : triangle creux avec trait pointillé vers l'interface."},
+      {"q": "UML est-il « non propriétaire » ?", "a": "La notation est un standard ouvert, mais l'acronyme et les spécifications sont gérés par l'OMG ; les outils peuvent être commerciaux. Rational Software (racheté par IBM en 2003) a contribué à UML."}
+    ],
+    "03-java-histoire-plateforme": [
+      {"q": "D'où vient Java et quand a-t-il été annoncé ?", "a": "Le projet Oak démarre en 1991 chez Sun pour l'embarqué ; il est renommé Java en 1995, année de l'annonce publique. Sun Microsystems est racheté par Oracle en 2010."},
+      {"q": "Pourquoi dit-on Java multiplateforme ?", "a": "Parce que le bytecode compilé est portable : chaque OS dispose d'une JVM qui l'exécute. La JVM et l'interface graphique, elles, dépendent de la plateforme."},
+      {"q": "Quelles sont les trois éditions historiques de Java ?", "a": "Java SE (standard), Java EE (entreprise) et Java ME (embarqué/mobile)."},
+      {"q": "Que sont devenues Java EE et Java ME ?", "a": "Java EE a été transférée à la Fondation Eclipse en 2017 et s'appelle Jakarta EE (paquetages `jakarta.*`) ; Java ME est devenue une plateforme de niche en grande partie historique. Java SE reste la plateforme standard."},
+      {"q": "Quelles idées fondatrices du langage le support met-il en avant ?", "a": "La portabilité (bytecode + JVM), la POO et une syntaxe proche de C/C++."},
+      {"q": "Peut-on affirmer que le nom Oak a été abandonné en 1994 ?", "a": "Non : le renommage en Java date de 1995. 1994 correspond aux premiers prototypes ; la confusion 1994/1995 est signalée comme une imprécision du support."},
+      {"q": "Le chiffre de 9 millions de développeurs Java est-il vérifiable ici ?", "a": "Non : c'est une donnée de 2019 citée par le support, non vérifiée dans cette révision."}
+    ],
+    "04-jvm-jdk-compilation": [
+      {"q": "Quelle est la relation entre JDK, JRE et JVM ?", "a": "JDK ⊃ JRE ⊃ JVM : le JRE = JVM + bibliothèques standard ; le JDK = JRE + outils de développement (`javac`, `java`, `jar`, `javadoc`, `jshell`…)."},
+      {"q": "Le JRE contient-il le compilateur `javac` ?", "a": "Non. `javac` fait partie du JDK. Le support laisse entendre le contraire (diapo 22) ; la fiche corrige : JRE = JVM + bibliothèques d'exécution."},
+      {"q": "Qui produit le bytecode : la JVM ou `javac` ?", "a": "`javac` traduit les fichiers `.java` en bytecode `.class`. La JVM charge, vérifie et exécute ce bytecode ; son compilateur JIT peut ensuite le traduire en code natif."},
+      {"q": "Qu'est-ce que la compilation JIT ?", "a": "La compilation « just-in-time » : la JVM interprète le bytecode, puis compile en code natif les portions chaudes au fil de l'exécution, ce qui accélère les programmes."},
+      {"q": "De quoi est composée une JVM ?", "a": "Un chargeur de classes, un vérificateur de bytecode, un moteur d'exécution (interpréteur + JIT) et un gestionnaire de mémoire (tas, ramasse-miettes, piles de threads)."},
+      {"q": "Java est-il « purement orienté objet » ?", "a": "Non : il possède des types primitifs (`int`, `double`, `char`, `boolean`…), des méthodes et champs statiques. On dit plutôt qu'il est orienté objet, avec des primitives."},
+      {"q": "Peut-on déclarer une variable objet sans `new` ?", "a": "Oui : `Voiture v;` ou `Voiture v = null;` déclarent une référence sans instancier. Le support confond déclaration et instanciation ; `new` (ou une fabrique, un record, une enum…) crée l'objet."},
+      {"q": "Java a-t-il des pointeurs ?", "a": "Il n'expose pas de pointeurs arithmétiques, mais les variables d'objet sont des références gérées ; une référence peut être `null` et provoquer une `NullPointerException`."}
+    ],
+    "05-ide-eclipse-premier-programme": [
+      {"q": "Quelle est la règle du fichier `.java` et de sa classe publique ?", "a": "Un fichier `.java` contient au plus une classe publique, et son nom doit être identique au nom du fichier."},
+      {"q": "Quelle est la signature exacte du point d'entrée ?", "a": "`public static void main(String[] args)` ; on peut aussi écrire `String... args` ou varier l'ordre des modificateurs (`static public`). Une classe peut avoir d'autres `main` surchargés, mais c'est cette signature que la JVM appelle."},
+      {"q": "Pourquoi `main` est-elle `static` ?", "a": "Parce que la JVM doit l'appeler sans instancier la classe. `args` contient les arguments passés sur la ligne de commande."},
+      {"q": "Que sont `System.out`, `System.in` et `System.err` ?", "a": "`System.out` et `System.err` sont des `PrintStream` ; `System.in` est un `InputStream` brut. `System.out` est un champ statique et `println` une méthode surchargée de `PrintStream`."},
+      {"q": "Une interface ne contient-elle que des déclarations de variables et de méthodes ?", "a": "Plus depuis Java 8 : elle peut avoir des méthodes `default` et `static` (et `private` depuis Java 9) ; ses champs sont implicitement `public static final`."},
+      {"q": "Quelle version d'Eclipse le support présente-t-il ?", "a": "Photon (2018), qui n'est plus actuelle : Eclipse publie des versions trimestrielles. Le tutoriel doit être lu comme daté."},
+      {"q": "Quelle convention de nommage appliquer aux classes et aux packages ?", "a": "Classe : première lettre majuscule (PascalCase) ; package : minuscules ; constante : MAJUSCULES."}
+    ],
+    "06-plan-evaluation": [
+      {"q": "Le PPTX fourni couvre-t-il tout le plan annoncé du cours ?", "a": "Non : il s'arrête à la Partie I (génériques et collections). Les points GUI, JDBC, MVC, JUnit et Machine Learning ne figurent pas dans le fichier fourni."},
+      {"q": "Que contient ce chapitre du support ?", "a": "Le plan et les règles d'évaluation (contrôle, mini-projet, assiduité) : aucun contenu technique, et aucune correction n'est signalée."},
+      {"q": "Pourquoi les exercices 5 à 7 du TD2 sont-ils seulement en conception ?", "a": "Ils portent sur Swing, JDBC, le scraping et JFreeChart, des technologies absentes du support fourni ; aucune exécution complète n'est possible ici."},
+      {"q": "La diapositive 57 est-elle transcrite ?", "a": "Non : elle est essentiellement visuelle et marquée « non examinée ». Aucune description n'est inventée."},
+      {"q": "Pourquoi le chapitre 6 est-il si court ?", "a": "Parce qu'il ne contient que le plan et les règles d'évaluation (diapositives 55–57), sans contenu technique : il sert surtout à savoir ce qui est au programme."},
+      {"q": "Le hub couvre-t-il les parties GUI, JDBC et MVC annoncées ?", "a": "Non : le PPTX fourni s'arrête à la Partie I (génériques et collections). Les exercices 5 à 7 du TD2 en dépendent pourtant : ils restent au statut CONCEPTION."}
+    ],
+    "07-variables-types": [
+      {"q": "Quelles sont les tailles des huit types primitifs ?", "a": "`byte` 8 bits, `short` 16, `int` 32, `long` 64, `float` 32, `double` 64, `char` 16 (UTF-16), `boolean` (taille non spécifiée par le langage)."},
+      {"q": "Quelles valeurs par défaut ont les champs et les variables locales ?", "a": "Les champs reçoivent 0 (numériques), `false`, `'\\u0000'` ou `null` ; les variables locales, elles, doivent être initialisées avant lecture."},
+      {"q": "`==` ou `equals` pour comparer des `String` ?", "a": "`==` compare les références ; `equals` compare le contenu. Pour deux chaînes de même texte mais d'objets différents, `==` peut être faux alors que `equals` est vrai."},
+      {"q": "Boxing et unboxing : dans quel sens ?", "a": "Boxing (autoboxing) : primitif → enveloppe (`int` → `Integer`) ; unboxing : enveloppe → primitif (`Integer` → `int`). Le support inverse les deux termes ; l'autoboxing existe depuis Java 5."},
+      {"q": "Une conversion de type est-elle toujours sans risque ?", "a": "Non : une conversion implicite élargit (`int` → `long` → `double`) ; une conversion explicite rétrécit et peut perdre de l'information (`(int) 3.9` donne 3)."},
+      {"q": "`static` est-il un niveau d'accès ?", "a": "Non : c'est un modificateur. Les niveaux d'accès sont `private`, `protected`, `public` et le défaut (package-private). `protected` donne accès au même package et aux sous-classes."},
+      {"q": "Peut-on affecter `1` à un `boolean`, comme en C ?", "a": "Non : `boolean b = 1;` ne compile pas. On affecte uniquement `true` ou `false`, sans conversion entre booléen et numérique."},
+      {"q": "Pourquoi `char T = 'B'; T = '\\u0066';` n'est-il pas cohérent dans le support ?", "a": "Parce que `'\\u0066'` vaut `'f'`, pas `'B'`. Les deux notations ne sont pas équivalentes ; la fiche signale cette incohérence."}
+    ],
+    "08-constantes-enums": [
+      {"q": "`final` rend-il l'objet référencé immuable ?", "a": "Non : `final` interdit la réaffectation de la variable, pas la modification de l'objet. Un `StringBuilder` final peut toujours être modifié (`sb.append(\"b\")`), mais on ne peut pas lui affecter un autre objet."},
+      {"q": "Comment déclare-t-on une constante partagée par convention ?", "a": "`public static final`, avec un nom en MAJUSCULES, par exemple `MAX_VITESSE` ou `TVA`."},
+      {"q": "`Final double TTVA = 1.2;` compile-t-il ?", "a": "Non : `Final` avec une majuscule n'existe pas. Le mot-clé est `final`, en minuscules : `static final double TTVA = 1.2;`."},
+      {"q": "Qu'est-ce qu'un `enum` Java ?", "a": "Un type de classe spécial : chaque valeur est une instance unique, comparable avec `==`, utilisable dans un `switch`, avec `name()`, `ordinal()`, `values()`, `valueOf()`, et pouvant avoir champs, constructeurs et méthodes."},
+      {"q": "Que renvoie `ordinal()` et quel est le risque ?", "a": "La position 0-based de la constante dans la déclaration. Elle change si l'ordre est modifié : pour une valeur stable, préférer un champ explicite."},
+      {"q": "Quelle erreur le support fait-il dans l'exemple `Jours` ?", "a": "Il omet la virgule avant `DIMANCHE` et mélange les casses `Repere`/`repere` pour la même variable."}
+    ],
+    "09-operateurs": [
+      {"q": "Qu'est-ce qu'un opérateur court-circuitant ?", "a": "`&&` et `||` : le second opérande n'est évalué que si nécessaire. `&`, `|`, `^` sur booléens évaluent les deux, et servent aussi aux opérations bit à bit sur les entiers."},
+      {"q": "Quelle différence entre `i++` et `++i` ?", "a": "`i++` renvoie l'ancienne valeur puis incrémente ; `++i` incrémente puis renvoie la nouvelle valeur."},
+      {"q": "Que vaut `7 + 3 * 2` et pourquoi ?", "a": "13 : la multiplication est prioritaire sur l'addition, comme dans la table de priorité `* / %` > `+ -`."},
+      {"q": "Que donne `0.1 + 0.2 == 0.3` ?", "a": "`false`, à cause de la représentation binaire des flottants. Comparer avec une tolérance (`Math.abs(a-b) < 1e-9`) ou utiliser `BigDecimal` pour la monnaie."},
+      {"q": "Que fait un dépassement d'entier en Java ?", "a": "Il « boucle » silencieusement : `Integer.MAX_VALUE + 1` donne `Integer.MIN_VALUE`, sans exception. Pour être sûr, utiliser `Math.addExact`, `long` ou `BigInteger`."},
+      {"q": "Que valent `\"a\" + 1 + 2` et `1 + 2 + \"a\"` ?", "a": "`\"a12\"` et `\"3a\"` : l'évaluation est associative à gauche et `+` concatène dès qu'un opérande est une `String`."},
+      {"q": "`>>` et `>>>` : quelle différence ?", "a": "`>>` conserve le signe (décalage arithmétique), `>>>` remplit de zéros (décalage logique). Java n'a pas d'opérateur de rotation : utiliser `Integer.rotateLeft/rotateRight`."}
+    ],
+    "10-structures-controle": [
+      {"q": "Que se passe-t-il sans `break` dans un `switch` ?", "a": "Le cas « tombe » dans le suivant (*fall-through*), exécutant les instructions des cas suivants jusqu'à un `break` ou la fin. C'est parfois volontaire, souvent un bug."},
+      {"q": "Quels types `switch` accepte-t-il en Java ?", "a": "`byte`, `short`, `char`, `int` (et leurs enveloppes), `String` (Java 7+), `enum` ; pas `long`, `float`, `double` ni `boolean`."},
+      {"q": "`for`, `while`, `do-while` : quand choisir chacun ?", "a": "`for` quand le nombre d'itérations est connu ; `while` quand il dépend d'une condition ; `do-while` garantit au moins une exécution, même si la condition est fausse dès le départ."},
+      {"q": "Peut-on modifier le tableau avec la variable d'un `for-each` ?", "a": "Non : la variable de boucle est une copie. Pour modifier les éléments, utiliser un index ; pour supprimer pendant un parcours, `Iterator.remove()`."},
+      {"q": "À quoi servent `break` et `continue` ?", "a": "`break` sort de la boucle (ou du `switch`) ; `continue` passe à l'itération suivante. Avec une étiquette (`label: for`), on peut cibler une boucle précise."},
+      {"q": "Que fait le `switch` moderne (Java 14+) ?", "a": "Il peut être une expression avec la syntaxe flèche (`case 2 -> 28;`) ; depuis Java 21, il supporte aussi le filtrage de motifs (`case Integer i ->`)."},
+      {"q": "Pourquoi toujours mettre des accolades dans un `if` ?", "a": "Pour éviter le « dangling else » (le `else` associé au mauvais `if`) et les bugs lors de l'ajout d'une instruction."}
+    ],
+    "11-tableaux": [
+      {"q": "Comment connaître la taille d'un tableau et peut-elle changer ?", "a": "Avec le champ `length` (pas `length()`), et non : la taille est fixée à la création. Un accès hors bornes lève `ArrayIndexOutOfBoundsException`."},
+      {"q": "Que contient un tableau d'objets nouvellement créé ?", "a": "Des références `null` (ou 0/false pour les primitifs) : `new String[3]` contient trois `null`."},
+      {"q": "Copier un tableau d'objets copie-t-il les objets ?", "a": "Non : c'est une copie superficielle, les références sont copiées ; les objets restent partagés. Pour un tableau 2D, copier les lignes si besoin."},
+      {"q": "`Arrays.asList` renvoie-t-il une liste modifiable ?", "a": "Non : la liste est de taille fixe et adossée au tableau ; `add`/`remove` lèvent `UnsupportedOperationException`. Pour une liste modifiable : `new ArrayList<>(Arrays.asList(...))`."},
+      {"q": "Peut-on faire `binarySearch` sur un tableau non trié ?", "a": "Non : le résultat est indéfini. Trier d'abord avec `sort` (ordre naturel ou `Comparator`)."},
+      {"q": "`Arrays.toString` suffit-il pour un tableau 2D ?", "a": "Non : utiliser `Arrays.deepToString`, qui descend récursivement."},
+      {"q": "Un tableau 2D est-il forcément rectangulaire ?", "a": "Non : `int[][]` est un tableau de tableaux ; les lignes peuvent avoir des tailles différentes (*jagged arrays*)."}
+    ],
+    "12-entrees-sorties": [
+      {"q": "Pourquoi mélanger `nextInt()` et `nextLine()` est-il un piège ?", "a": "`nextInt()` ne consomme pas le retour à la ligne : le `nextLine()` suivant lit une ligne vide. Lire la ligne restante ou utiliser `nextLine()` puis parser évite le problème."},
+      {"q": "`Scanner` ou `BufferedReader` ?", "a": "`Scanner` est pratique pour tokeniser et convertir ; `BufferedReader` est plus rapide pour de gros fichiers texte. Les deux enveloppent un flux brut comme `System.in`."},
+      {"q": "Que sont `System.out`, `System.in`, `System.err` ?", "a": "`System.out` : `PrintStream` prêt à l'emploi ; `System.in` : `InputStream` brut ; `System.err` : `PrintStream` pour les erreurs. `println` est une méthode surchargée de `PrintStream`."},
+      {"q": "Que faire avant `nextInt()` ?", "a": "Tester `hasNextInt()` (ou gérer `InputMismatchException`). `next()` lit un token, `nextLine()` la ligne entière."},
+      {"q": "Pourquoi fermer un flux fichier ?", "a": "Sinon fuite de descripteur. `try-with-resources` ferme automatiquement les ressources `AutoCloseable` ; attention à ne pas fermer `System.in` trop tôt."},
+      {"q": "Quels formats utiliser avec `printf` ?", "a": "`%d` entier, `%s` chaîne, `%f` flottant, `%.2f` arrondi à 2 décimales, `%n` saut de ligne portable."},
+      {"q": "Un flux « texte 16 bits » manipule-t-il des caractères de 16 bits sur le disque ?", "a": "Pas exactement : il manipule des `char` UTF-16 en mémoire, mais les octets écrits dépendent de l'encodage (UTF-8 par défaut pour beaucoup d'API depuis Java 18). Au fond, tout est octet."}
+    ],
+    "13-chaines-dates-fichiers": [
+      {"q": "`String` est-elle mutable ?", "a": "Non : toute « modification » (concaténation, replace…) crée un nouvel objet. Pour construire du texte en boucle, utiliser `StringBuilder` (mutable, non synchronisé)."},
+      {"q": "`StringBuilder` ou `StringBuffer` ?", "a": "`StringBuilder` est plus rapide mais non synchronisé ; `StringBuffer` est synchronisé (thread-safe) mais plus lent. En usage local, préférer `StringBuilder`."},
+      {"q": "Pourquoi `+` dans une boucle est-il risqué ?", "a": "Chaque concaténation peut recréer une chaîne : coût quadratique. Le compilateur optimise une expression simple en `StringBuilder`, mais pas à travers les itérations."},
+      {"q": "Quelles sont les bonnes méthodes `length()` et `indexOf()` ?", "a": "`length()` sans faute (le support écrit `lenght()`) et `indexOf()` en camelCase (pas `indexof()`)."},
+      {"q": "Quel est le problème de `java.util.Date` ?", "a": "Date est mutable, non thread-safe et ambiguë (date + heure + fuseau implicite) ; `SimpleDateFormat` n'est pas thread-safe. Depuis Java 8, préférer `java.time` (`LocalDate`, `DateTimeFormatter`)."},
+      {"q": "Pour lire/écrire un fichier texte et un fichier binaire, quelles classes ?", "a": "Texte : `FileReader`/`BufferedReader`, `FileWriter`/`PrintWriter` (encodage explicite) ; binaire : `FileInputStream`/`FileOutputStream`. Toujours fermer avec try-with-resources."},
+      {"q": "Quelle exception pour un fichier introuvable ?", "a": "`FileNotFoundException`, sous-classe d'`IOException` : exception vérifiée, à capturer ou propager. `IOException` couvre les erreurs de flux."},
+      {"q": "Un `String` est-il « un tableau de caractères » ?", "a": "C'est une simplification : `String` est un objet immuable qui encapsule une séquence de caractères, sans accès au tableau interne. On utilise `charAt(i)`, pas `s[i]`."}
+    ],
+    "14-expressions-regulieres": [
+      {"q": "`matches` teste-t-il la présence d'un motif ou toute la chaîne ?", "a": "Toute la chaîne. `\"abc123\".matches(\"[a-z]+\")` est faux ; pour chercher un motif, utiliser `find()` ou `.*motif.*`."},
+      {"q": "Pourquoi écrire `\"\\\\d+\"` en Java ?", "a": "Parce que `\\` est déjà un échappement dans les chaînes Java : un antislash de regex doit être doublé."},
+      {"q": "Que signifient `. \\d \\w \\s + * ? {m,n}` ?", "a": "`.` : un caractère sauf retour ligne ; `\\d` chiffre ; `\\w` mot ; `\\s` espace ; `+` : 1 ou plus ; `*` : 0 ou plus ; `?` : 0 ou 1 ; `{m,n}` : entre m et n répétitions."},
+      {"q": "`split(\",\")` sur `\"a,b,,\"` conserve-t-il les vides finaux ?", "a": "Non : ils sont supprimés. Utiliser `split(\",\", -1)`. Et attention, le séparateur est une regex : `split(\"\\\\.\")` pour un point littéral."},
+      {"q": "`Pattern` et `Matcher` sont-ils thread-safe ?", "a": "`Pattern` est immuable et thread-safe, à réutiliser via `Pattern.compile` ; `Matcher`, lui, ne l'est pas (il porte l'état de la recherche)."},
+      {"q": "Qu'est-ce que le *catastrophic backtracking* ?", "a": "Une regex à répétitions imbriquées (`(a+)+$`) peut exploser en temps sur une entrée longue (déni de service). Préférer des motifs simples ou des bornes."}
+    ],
+    "15-classes-objets-packages": [
+      {"q": "Java transmet-il les objets par référence ?", "a": "Non : tout est transmis par valeur. Pour un objet, la valeur copiée est la référence : la méthode peut modifier l'état de l'objet, mais pas réaffecter la variable de l'appelant."},
+      {"q": "Que font `this(...)` et `super(...)` ?", "a": "`this(...)` chaîne un constructeur de la même classe ; `super(...)` appelle le constructeur de la classe mère. Les deux doivent être la première instruction du constructeur."},
+      {"q": "Quelle différence entre surcharge et redéfinition ?", "a": "Surcharge : même nom, paramètres différents, résolution à la compilation. Redéfinition : même signature dans une sous-classe, résolution dynamique à l'exécution. « Surdéfinition » est ambigu et à éviter."},
+      {"q": "`static` appartient-il à l'instance ?", "a": "Non : un membre statique appartient à la classe. Une méthode statique ne peut pas utiliser `this`, ni un membre d'instance directement."},
+      {"q": "Que signifie `protected` ?", "a": "Accessible dans le même package et dans les sous-classes, même d'un autre package. Le support le restreint à tort aux classes filles."},
+      {"q": "Pourquoi ne pas fermer une ressource dans un destructeur ?", "a": "Java n'a pas de destructeur déterministe : le ramasse-miettes n'appelle rien à un moment garanti. Utiliser `try-with-resources` avec `AutoCloseable.close()`."},
+      {"q": "Quelle convention pour les packages ?", "a": "Miroir d'un domaine, en minuscules (`fr.ensa.kenitra.poo`) ; le package par défaut est déconseillé pour du code publié."},
+      {"q": "Les modules (`module-info.java`) sont-ils obligatoires ?", "a": "Non : ils sont utiles aux bibliothèques et aux gros projets ; un petit projet de cours fonctionne très bien sur le classpath."}
+    ],
+    "16-heritage-polymorphisme": [
+      {"q": "Quelle différence entre `extends` et `implements` ?", "a": "`extends` hérite d'une seule classe ; `implements` implémente plusieurs interfaces. L'héritage de classe est toujours simple en Java."},
+      {"q": "Comment est choisie la méthode appelée ?", "a": "La redéfinition est résolue à l'exécution selon le type réel de l'objet ; la surcharge selon le type déclaré des arguments, à la compilation."},
+      {"q": "À quoi sert `@Override` ?", "a": "C'est une sécurité de compilation : elle vérifie qu'on redéfinit bien une méthode existante (et évite une faute de signature silencieuse)."},
+      {"q": "Une méthode statique est-elle polymorphique ?", "a": "Non : elle peut être surchargée ou masquée (*hidden*), mais il n'y a pas de dispatching dynamique ; c'est le type de la référence qui décide."},
+      {"q": "Que contient `Object` ?", "a": "La racine de la hiérarchie : `equals`, `hashCode`, `toString`, `getClass`, `clone`, `wait`, `notify`…"},
+      {"q": "Quel contrat lie `equals` et `hashCode` ?", "a": "Si `equals` est redéfinie, `hashCode` doit l'être aussi : deux objets égaux doivent avoir le même hash. Sinon, `HashMap` et `HashSet` se comportent mal."},
+      {"q": "`==` est-il interdit pour les objets ?", "a": "Non : `==` teste l'identité (même objet), correct pour `null`, les enum et quand l'identité est voulue ; `equals` teste le contenu."},
+      {"q": "Pourquoi `Object[] t = new String[1]; t[0] = 42;` échoue-t-il ?", "a": "`ArrayStoreException` : les tableaux sont covariants (`String[]` est un `Object[]`) mais vérifient le type réel à l'exécution. La covariance autorise donc des erreurs d'exécution."},
+      {"q": "Les champs sont-ils polymorphes ?", "a": "Non : un champ masqué est accédé selon le type de la référence (`super.n` ou `((Base)obj).n`). Éviter de dupliquer les noms de champs."}
+    ],
+    "17-abstraites-interfaces": [
+      {"q": "Peut-on instancier une classe abstraite ?", "a": "Non. Elle peut avoir des constructeurs (appelés par les sous-classes), des champs d'instance et des méthodes concrètes."},
+      {"q": "Que doit faire une classe qui n'implémente pas toutes les méthodes abstraites d'une interface ?", "a": "Elle doit être déclarée abstraite elle-même."},
+      {"q": "Que peut contenir une interface moderne ?", "a": "Des constantes `public static final`, des méthodes abstraites (`public abstract`), `default` et `static` (Java 8), `private` (Java 9), et des types imbriqués."},
+      {"q": "Une méthode abstraite peut-elle être `private`, `static` ou `final` ?", "a": "Non : elle se termine par `;`, sans accolades, et doit être implémentée par une sous-classe."},
+      {"q": "Classe abstraite ou interface ?", "a": "Classe abstraite : état partagé, constructeurs, relation « est-un », code commun. Interface : contrat multiple, capacité transversale, découplage. On peut combiner les deux."},
+      {"q": "Deux interfaces ont la même méthode `default` : que faire ?", "a": "La classe doit redéfinir la méthode explicitement ; `Interface.super.methode()` permet de choisir l'implémentation."}
+    ],
+    "18-classes-internes": [
+      {"q": "Quelles sont les quatre formes de classes imbriquées ?", "a": "Classe interne membre (non statique), classe imbriquée statique, classe locale (dans une méthode), classe anonyme."},
+      {"q": "Comment instancie-t-on une classe interne membre ?", "a": "`Outer.Inner i = outer.new Inner();` (une instance externe est nécessaire). Une classe imbriquée statique s'instancie par `new Outer.Nested()`."},
+      {"q": "Une classe interne a-t-elle accès à l'instance externe ?", "a": "Oui, via une référence implicite ; `Outer.this` désigne l'instance externe."},
+      {"q": "Qu'est-ce qu'une classe locale peut capturer ?", "a": "Les variables locales effectivement finales (ou `final`). Depuis Java 8, le mot `final` n'est pas obligatoire si la variable n'est jamais réaffectée."},
+      {"q": "Peut-on déclarer des membres statiques dans une classe interne non statique ?", "a": "Depuis Java 16 (JEP 395), oui. Avant, non (règle datée du support) ; une classe imbriquée statique a toujours pu en avoir."},
+      {"q": "Classes anonymes ou lambdas ?", "a": "Les classes anonymes restent utiles avec état, constructeur hérité ou plusieurs méthodes ; les lambdas remplacent souvent les classes anonymes pour les interfaces fonctionnelles (Java 8)."}
+    ],
+    "19-exceptions": [
+      {"q": "Quelle est la hiérarchie des exceptions ?", "a": "`Throwable` → `Error` et `Exception` ; `Exception` → `RuntimeException` (non vérifiées) et exceptions vérifiées (ex. `IOException`)."},
+      {"q": "Vérifiée ou non vérifiée : qui doit être géré ?", "a": "Les vérifiées doivent être capturées ou déclarées avec `throws`. Les non vérifiées (`RuntimeException`, `Error`) ne sont pas obligatoirement gérées ; `Error` est en général irrécupérable."},
+      {"q": "Dans quel ordre écrire les `catch` ?", "a": "Du plus spécifique au plus général : `catch (Exception e)` avant `catch (IOException e)` provoquerait une erreur de compilation (bloc inatteignable)."},
+      {"q": "`finally` s'exécute-t-il après un `return` ?", "a": "Oui, sauf `System.exit()` ou arrêt brutal de la JVM ; il peut même écraser la valeur de retour, ce qui est dangereux."},
+      {"q": "Qu'est-ce que try-with-resources ?", "a": "Depuis Java 7, il ferme automatiquement les ressources `AutoCloseable` déclarées dans le `try` ; souvent préférable à un `finally` pour les flux."},
+      {"q": "Qu'est-ce qu'un multi-catch ?", "a": "Depuis Java 7 : `catch (IOException | SQLException e)` regroupe plusieurs types pour un même traitement."},
+      {"q": "Pourquoi `catch (Exception e) { }` est-il une mauvaise pratique ?", "a": "Parce qu'il avale silencieusement l'exception. Journaliser ou relancer (`throw`), éventuellement avec une exception personnalisée."},
+      {"q": "Le support parle d'« erreur de manipulation des pointeurs » : qu'est-ce en Java ?", "a": "Java n'a pas de pointeurs explicites ; l'équivalent est la `NullPointerException`, provoquée par l'usage d'une référence `null`."}
+    ],
+    "20-generiques-collections": [
+      {"q": "Que signifie l'effacement de type (*type erasure*) ?", "a": "Les génériques sont contrôlés à la compilation puis effacés à l'exécution : pas de `new T()`, pas d'`instanceof T`, pas de tableau générique."},
+      {"q": "Peut-on écrire `List<int>` ?", "a": "Non : les génériques n'acceptent que des types objets ; utiliser `List<Integer>` (avec autoboxing) et se méfier du `==` sur `Integer` (cache de -128 à 127)."},
+      {"q": "`List`, `Set`, `Queue`, `Map` : quelle différence ?", "a": "`List` : ordre et doublons ; `Set` : unicité ; `Queue` : file (FIFO en général) ; `Deque` : double extrémité ; `Map` : clé → valeur (n'hérite pas de `Collection`)."},
+      {"q": "`ArrayList` ou `LinkedList` ?", "a": "`ArrayList` : accès indexé O(1), insertion/suppression au milieu O(n) ; `LinkedList` : accès O(n), insertion/suppression aux extrémités O(1). Choisir selon l'usage."},
+      {"q": "`HashSet` ou `TreeSet` ?", "a": "`HashSet` : unicité rapide, ordre non garanti, accepte au plus un `null` ; `TreeSet` : trié, O(log n), refuse `null` avec l'ordre naturel."},
+      {"q": "Pourquoi `equals`/`hashCode` sont-ils essentiels dans `HashMap`/`HashSet` ?", "a": "Ils déterminent le seau et l'égalité des clés ; s'ils ne sont pas cohérents, on insère des doublons ou on ne retrouve pas les valeurs."},
+      {"q": "`Queue` est-elle toujours FIFO ?", "a": "Non : `PriorityQueue` extrait selon la priorité, pas l'ordre d'arrivée ; `ArrayDeque`/`LinkedList` se comportent en FIFO avec `offer`/`poll`."},
+      {"q": "Quelles méthodes principales pour `Stack` ?", "a": "`push`, `pop` (retire et renvoie le sommet), `peek` (regarde sans retirer), `empty`, `search`. `Stack` est historique ; préférer `Deque`/`ArrayDeque`."},
+      {"q": "`Map` est-elle une `Collection` ?", "a": "Non : c'est une famille distincte (paires clé/valeur). `HashMap` accepte une clé `null` et des valeurs `null` ; `TreeMap` refuse les clés `null`."}
+    ]
+  },
+  "td": {
+    "td1": [
+      {"q": "Que demande l'Ex. 1 sur la classe `Voiture` ?", "a": "Champs `id`, `marque`, `vitesse`, `puissance` ; `id` auto-incrémenté par un compteur statique et final (pas de setter) ; constructeur, getters/setters, `toString`, test avec deux voitures."},
+      {"q": "Quel diagramme UML l'Ex. 5 fournit-il ?", "a": "`Crashable` est réalisée par `Voiture` et `Avion` ; `Planeur` et `Jet` sont des sous-classes d'`Avion` ; `VehiculePrioritaire` hérite de `Voiture`, `Ambulance` de `VehiculePrioritaire` ; `crash()` est redéfinie."},
+      {"q": "Que fait l'Ex. 6 avec les élus ?", "a": "`Elu extends Personne` avec une liste d'assistants et `embaucher/licencier/verserDotation` ; `EluMafieux` n'embauche que les mêmes noms, `EluEconome` plafonne à 3000 DH, `EluEscroc` détourne le reste. Cela illustre le polymorphisme."},
+      {"q": "Quels invariants l'Ex. 7 impose-t-il au compte bancaire ?", "a": "Solde ≥ −découvert max ; retrait ≤ débit max ; montants positifs ; numéro unique auto-attribué et titulaire non modifiable."},
+      {"q": "Combien d'exercices du TD1 ont une solution vérifiée ?", "a": "1, 3, 5, 6 et 7 (le 7 partiellement) : leurs fichiers Java ont été compilés et exécutés sous JDK 26. Aucun corrigé officiel n'existe : ce sont des solutions proposées."},
+      {"q": "Quels exercices TD1 restent en conception ?", "a": "Les Ex. 8, 9 et 10 (concessionnaire, agence de voyage, recrutement) n'ont pas de code complet ; l'Ex. 2 (UML) et l'Ex. 4 (log) sont partiels."}
+    ],
+    "td2": [
+      {"q": "Que fait l'Ex. 2 sur les génériques ?", "a": "Une classe `Cours<T>` avec une classe interne `Etudiant` (`id` de type T, `nom`), une `ArrayList`, et `ajouterEtudiant`, `afficherEtudiants`, `supprimerEtudiant` ; comparer avec `equals`, et T ne peut pas être un primitif."},
+      {"q": "Comment l'Ex. 3 calcule-t-il la moyenne en O(1) ?", "a": "En maintenant une somme et un nombre de notes : `ajouterNote` borne 0..20 et met à jour la moyenne sans reparcourir la liste ; 0 si aucune note."},
+      {"q": "Quel choix de structure pour la bibliothèque de l'Ex. 4 ?", "a": "`HashMap<String, ArrayList<Livre>>` (catégorie → livres), avec `computeIfAbsent`, `removeIf` et `Comparator.comparingInt` pour trier par année."},
+      {"q": "Pourquoi les Ex. 5 à 7 ne sont-ils pas exécutés ?", "a": "Ils dépendent de Swing, JDBC, du scraping et de JFreeChart, absents du cours fourni et non disponibles ici : statut CONCEPTION, pas de code vérifié."},
+      {"q": "Quel regex de mot de passe l'Ex. 5 propose-t-il ?", "a": "`^[A-Z][A-Za-z0-9]{6,}#$` : première majuscule, au moins 8 symboles au total, reste alphanumérique, finit par `#` ; le login suit `^[A-Za-z]{4,}$`."},
+      {"q": "Quelle est la limite générale des TD ?", "a": "Aucun corrigé officiel n'existe ; les solutions sont proposées, les statuts OK/PARTIEL/CONCEPTION sont repris, et les exercices GUI/JDBC/scraping ne sont pas vérifiés."}
+    ]
+  }
+}

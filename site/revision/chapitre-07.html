@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 7 : fiche, flashcards, rapport et PDF (diapositives 58–84).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 7 · Variables, types primitifs, enveloppeurs, casting, portée — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 07</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 07 · diapositives 58–84</span>
+  <h1>Chapitre 7 · Variables, types primitifs, enveloppeurs, casting, portée</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 7
+  (58–84) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 58–84</span>
+    <span class="badge verify">8 cartes interactives</span>
+    <span class="badge neutral">9 corrections signalées</span>
+    <span class="badge warn">12 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/07-variables-types.pdf">PDF mobile · 8 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/07-variables-types.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 58–84</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/07-variables-types.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li><strong><code>byte</code></strong> : 8 bits · 0</li>
+<li><strong><code>short</code></strong> : 16 bits · 0</li>
+<li><strong><code>int</code></strong> : 32 bits · 0</li>
+<li><strong><code>long</code></strong> : 64 bits · 0L</li>
+<li><strong><code>float</code></strong> : 32 bits · 0.0f</li>
+<li><strong><code>double</code></strong> : 64 bits · 0.0d</li>
+<li><strong><code>char</code></strong> : 16 bits (UTF-16) ·
+<code>'\u0000'</code></li>
+<li><strong><code>boolean</code></strong> : non spécifiée ·
+<code>false</code></li>
+<li>Les variables <strong>locales</strong> doivent être initialisées
+avant lecture ; les champs reçoivent une valeur par défaut.</li>
+<li>Le type <code>String</code> est une classe immuable ;
+<code>==</code> compare les références, <code>equals</code> le
+contenu.</li>
+<li>Une conversion implicite élargit (<code>int</code> →
+<code>long</code> → <code>double</code>) ; une conversion explicite
+rétrécit et peut perdre de l'information.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 60) : règles des identifiants.</strong> Un
+identifiant Java peut commencer par une <strong>lettre</strong>,
+<code>_</code> ou <code>$</code> (mais les conventions déconseillent
+<code>_</code> et <code>$</code>). Le support omet ces deux cas. La
+limite « 247 caractères » n'existe pas dans la spécification Java ; la
+seule limite pratique est celle de la constante UTF-8 du fichier de
+classe (65535 octets). Depuis Java 9, <code>_</code> seul est un
+identifiant réservé et interdit. Suite dans la fiche détaillée.</li>
+<li><strong>Correction (diapos 63–64) : exemple <code>char</code>
+incohérent.</strong> Le support écrit <code>char T = 'B'</code> puis
+<code>T = '\u0066'</code>. Or <code>'\u0066'</code> est le caractère
+<code>f</code>, pas <code>B</code>. Les deux notations ne sont pas
+équivalentes : (code : bloc 1)</li>
+<li><strong>Correction (diapo 64) : <code>boolean</code>.</strong> Le
+support dit qu'« avec une variable boolean, c'est impossible d'effectuer
+une affectation ». C'est faux : on peut affecter <code>true</code> ou
+<code>false</code>. Ce qui est impossible, c'est la conversion entre
+<code>boolean</code> et un type numérique (<code>boolean b = 1;</code>
+ne compile pas, contrairement à C/C++).</li>
+<li><strong>Correction (diapo 68) : faute de nom.</strong>
+<code>Long.parsLong</code> doit être <code>Long.parseLong</code>.</li>
+<li><strong>Correction (diapo 76) : boxing et unboxing sont
+inversés.</strong> - <strong>Boxing</strong> (autoboxing) : conversion
+d'un primitif vers son enveloppe, <code>int → Integer</code>. -
+<strong>Unboxing</strong> : conversion d'une enveloppe vers le primitif,
+<code>Integer → int</code>. Le support écrit l'inverse. L'autoboxing
+existe depuis Java 5.</li>
+<li><strong>Correction (diapo 81) : <code>static</code> n'est pas un
+niveau d'accès.</strong> <code>static</code> est un modificateur de
+variable/méthode, pas un droit d'accès. Les niveaux d'accès sont
+<code>private</code>, <code>protected</code>, <code>public</code> et le
+défaut (« package-private »). Une variable <code>protected</code> est
+accessible dans le même package <strong>et</strong> dans les
+sous-classes, même d'un autre package.</li>
+<li><strong>Précision (diapo 82) :</strong> en Java, l'héritage de
+classe est toujours simple (<code>extends</code>), et il n'existe pas
+d'héritage <code>private</code>/<code>protected</code> comme en C++ ; on
+peut en revanche implémenter plusieurs interfaces.</li>
+<li>2 autre(s) point(s) de correction sont détaillés dans la fiche
+source.</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>char T = &#39;B&#39;;       // T vaut &#39;B&#39;
+T = &#39;\u0066&#39;;       // T vaut &#39;f&#39;</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 58–84 du PPTX.</li>
+<li><strong>Non examiné</strong> : 58, 65, 69, 70, 71, 72, 73, 74, 75,
+78, 80, 83 (diapositives essentiellement visuelles, contenu non
+transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/07-variables-types.md</code> ; matrice
+complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">8 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="07-variables-types" aria-label="Flashcards du chapitre 7">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 8</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 8 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles sont les tailles des huit types primitifs ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>byte</code> 8 bits, <code>short</code> 16, <code>int</code> 32, <code>long</code> 64, <code>float</code> 32, <code>double</code> 64, <code>char</code> 16 (UTF-16), <code>boolean</code> (taille non spécifiée par le langage).</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles valeurs par défaut ont les champs et les variables locales ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Les champs reçoivent 0 (numériques), <code>false</code>, <code>&#x27;\u0000&#x27;</code> ou <code>null</code> ; les variables locales, elles, doivent être initialisées avant lecture.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>==</code> ou <code>equals</code> pour comparer des <code>String</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>==</code> compare les références ; <code>equals</code> compare le contenu. Pour deux chaînes de même texte mais d&#x27;objets différents, <code>==</code> peut être faux alors que <code>equals</code> est vrai.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Boxing et unboxing : dans quel sens ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Boxing (autoboxing) : primitif → enveloppe (<code>int</code> → <code>Integer</code>) ; unboxing : enveloppe → primitif (<code>Integer</code> → <code>int</code>). Le support inverse les deux termes ; l&#x27;autoboxing existe depuis Java 5.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Une conversion de type est-elle toujours sans risque ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : une conversion implicite élargit (<code>int</code> → <code>long</code> → <code>double</code>) ; une conversion explicite rétrécit et peut perdre de l&#x27;information (<code>(int) 3.9</code> donne 3).</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>static</code> est-il un niveau d&#x27;accès ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : c&#x27;est un modificateur. Les niveaux d&#x27;accès sont <code>private</code>, <code>protected</code>, <code>public</code> et le défaut (package-private). <code>protected</code> donne accès au même package et aux sous-classes.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q">Peut-on affecter <code>1</code> à un <code>boolean</code>, comme en C ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : <code>boolean b = 1;</code> ne compile pas. On affecte uniquement <code>true</code> ou <code>false</code>, sans conversion entre booléen et numérique.</div>
+</article>
+<article class="fc-card" data-fc-card="7">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi <code>char T = &#x27;B&#x27;; T = &#x27;\u0066&#x27;;</code> n&#x27;est-il pas cohérent dans le support ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Parce que <code>&#x27;\u0066&#x27;</code> vaut <code>&#x27;f&#x27;</code>, pas <code>&#x27;B&#x27;</code>. Les deux notations ne sont pas équivalentes ; la fiche signale cette incohérence.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+<li><button type="button" data-fc-dot="7" aria-label="Aller à la carte 8" aria-current="false">8</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Quelles sont les tailles des huit types primitifs ?</summary><p><code>byte</code> 8 bits, <code>short</code> 16, <code>int</code> 32, <code>long</code> 64, <code>float</code> 32, <code>double</code> 64, <code>char</code> 16 (UTF-16), <code>boolean</code> (taille non spécifiée par le langage).</p></details>
+<details><summary>Quelles valeurs par défaut ont les champs et les variables locales ?</summary><p>Les champs reçoivent 0 (numériques), <code>false</code>, <code>&#x27;\u0000&#x27;</code> ou <code>null</code> ; les variables locales, elles, doivent être initialisées avant lecture.</p></details>
+<details><summary><code>==</code> ou <code>equals</code> pour comparer des <code>String</code> ?</summary><p><code>==</code> compare les références ; <code>equals</code> compare le contenu. Pour deux chaînes de même texte mais d&#x27;objets différents, <code>==</code> peut être faux alors que <code>equals</code> est vrai.</p></details>
+<details><summary>Boxing et unboxing : dans quel sens ?</summary><p>Boxing (autoboxing) : primitif → enveloppe (<code>int</code> → <code>Integer</code>) ; unboxing : enveloppe → primitif (<code>Integer</code> → <code>int</code>). Le support inverse les deux termes ; l&#x27;autoboxing existe depuis Java 5.</p></details>
+<details><summary>Une conversion de type est-elle toujours sans risque ?</summary><p>Non : une conversion implicite élargit (<code>int</code> → <code>long</code> → <code>double</code>) ; une conversion explicite rétrécit et peut perdre de l&#x27;information (<code>(int) 3.9</code> donne 3).</p></details>
+<details><summary><code>static</code> est-il un niveau d&#x27;accès ?</summary><p>Non : c&#x27;est un modificateur. Les niveaux d&#x27;accès sont <code>private</code>, <code>protected</code>, <code>public</code> et le défaut (package-private). <code>protected</code> donne accès au même package et aux sous-classes.</p></details>
+<details><summary>Peut-on affecter <code>1</code> à un <code>boolean</code>, comme en C ?</summary><p>Non : <code>boolean b = 1;</code> ne compile pas. On affecte uniquement <code>true</code> ou <code>false</code>, sans conversion entre booléen et numérique.</p></details>
+<details><summary>Pourquoi <code>char T = &#x27;B&#x27;; T = &#x27;\u0066&#x27;;</code> n&#x27;est-il pas cohérent dans le support ?</summary><p>Parce que <code>&#x27;\u0066&#x27;</code> vaut <code>&#x27;f&#x27;</code>, pas <code>&#x27;B&#x27;</code>. Les deux notations ne sont pas équivalentes ; la fiche signale cette incohérence.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/07-variables-types.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 58 à 84.
+<strong>Statut</strong> : texte extrait ; exemples et tableaux visuels
+des diapositives 78, 80 et 83 <strong>non examinés</strong>.</p>
+</blockquote>
+<h2 id="rapport-71-ce-que-dit-la-source">7.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 59</strong> : une <strong>variable</strong> est un
+emplacement mémoire réservé lors de la déclaration. Catégories :
+<ul>
+<li>variable d'<strong>instance</strong> (ou d'objet) : un exemplaire
+par objet ;</li>
+<li>variable de <strong>classe</strong> (<code>static</code>) : unique,
+partagée entre les objets ;</li>
+<li>variable <strong>locale</strong> : déclarée dans une méthode ;</li>
+<li><strong>paramètre</strong> : variable reçue à l'appel d'une
+méthode.</li>
+</ul></li>
+<li><strong>Diapo 60</strong> : syntaxe
+<code>&lt;TYPE&gt; &lt;NOMVARIABLE&gt;;</code>. Règles annoncées :
+commencer par une lettre ; lettres, chiffres et <code>_</code> ;
+sensibilité à la casse ; « taille non limitée » (le support affirme que
+le compilateur ne prend en compte que les 247 premiers caractères) ; pas
+de mot réservé. Exemple : <code>int a, b, c;</code>.</li>
+<li><strong>Diapos 61–65</strong> : <strong>8 types primitifs</strong> :
+<code>char</code>, <code>byte</code>, <code>short</code>,
+<code>int</code>, <code>long</code>, <code>float</code>,
+<code>double</code>, <code>boolean</code>.
+<ul>
+<li>entiers en décimal, hexadécimal ou octal ;</li>
+<li>réels en décimal ou notation exponentielle (<code>1.234E+8</code>,
+<code>5E-2</code>) ;</li>
+<li><code>char</code> stocke une valeur Unicode ;</li>
+<li><code>String</code> n'est <strong>pas</strong> un type primitif,
+c'est une classe ;</li>
+<li><code>boolean</code> : deux états (vrai/faux) ;</li>
+<li>littéraux numériques : binaire <code>0b</code>, hexadécimal
+<code>0x</code>, suffixes <code>F/f</code> (float) et <code>L/l</code>
+(long).</li>
+</ul></li>
+<li><strong>Diapos 66–77</strong> : <strong>enveloppeurs</strong>
+(<em>wrappers</em>) <code>Byte</code>, <code>Short</code>,
+<code>Integer</code>, <code>Long</code>, <code>Float</code>,
+<code>Double</code>, <code>Character</code>, <code>Boolean</code>… :
+objets représentant les primitifs, avec des méthodes utilitaires
+(<code>Integer.parseInt</code>, <code>MAX_VALUE</code>,
+<code>MIN_VALUE</code>, <code>intValue</code>, etc.), la classe
+<code>Number</code>, la classe <code>Void</code>, le
+<strong>boxing/unboxing</strong>.</li>
+<li><strong>Diapo 78</strong> : conversion de type
+(<strong>casting</strong> ou transtypage) : implicite (sans perte, faite
+par le compilateur) ou explicite (forcée, avec risque de perte).</li>
+<li><strong>Diapos 79–80</strong> : <strong>portée</strong> : locale
+(bloc/méthode), de classe, paramètres.</li>
+<li><strong>Diapos 81–83</strong> : niveaux d'accès :
+<code>private</code>, <code>protected</code>, <code>public</code>,
+<code>static</code> et « default » (paquetage).</li>
+<li><strong>Diapo 84</strong> : <strong>durée de vie</strong> : locale
+(pendant le traitement), d'objet (tant que l'instance est disponible),
+<code>static</code> (toute la durée du programme).</li>
+</ul>
+<h2 id="rapport-72-points-clés-à-retenir">7.2 Points clés à retenir</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Taille indicative</th>
+<th>Valeur par défaut (champ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>8 bits</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>16 bits</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>32 bits</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>64 bits</td>
+<td>0L</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>32 bits</td>
+<td>0.0f</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>64 bits</td>
+<td>0.0d</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>16 bits (UTF-16)</td>
+<td><code>'\u0000'</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>non spécifiée</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Les variables <strong>locales</strong> doivent être initialisées
+avant lecture ; les champs reçoivent une valeur par défaut.</li>
+<li>Le type <code>String</code> est une classe immuable ;
+<code>==</code> compare les références, <code>equals</code> le
+contenu.</li>
+<li>Une conversion implicite élargit (<code>int</code> →
+<code>long</code> → <code>double</code>) ; une conversion explicite
+rétrécit et peut perdre de l'information.</li>
+</ul>
+<h2 id="rapport-73-corrections-et-nuances">7.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 60) : règles des identifiants.</strong> Un
+identifiant Java peut commencer par une <strong>lettre</strong>,
+<code>_</code> ou <code>$</code> (mais les conventions déconseillent
+<code>_</code> et <code>$</code>). Le support omet ces deux cas. La
+limite « 247 caractères » n'existe pas dans la spécification Java ; la
+seule limite pratique est celle de la constante UTF-8 du fichier de
+classe (65535 octets). Depuis Java 9, <code>_</code> seul est un
+identifiant réservé et interdit. Les mots-clés sont bien interdits.</p>
+<p><strong>Correction (diapos 63–64) : exemple <code>char</code>
+incohérent.</strong> Le support écrit <code>char T = 'B'</code> puis
+<code>T = '\u0066'</code>. Or <code>'\u0066'</code> est le caractère
+<code>f</code>, pas <code>B</code>. Les deux notations ne sont pas
+équivalentes :</p>
+<pre class="java"><code>char T = &#39;B&#39;;       // T vaut &#39;B&#39;
+T = &#39;\u0066&#39;;       // T vaut &#39;f&#39;</code></pre>
+<p><strong>Correction (diapo 64) : <code>boolean</code>.</strong> Le
+support dit qu'« avec une variable boolean, c'est impossible d'effectuer
+une affectation ». C'est faux : on peut affecter <code>true</code> ou
+<code>false</code>. Ce qui est impossible, c'est la conversion entre
+<code>boolean</code> et un type numérique (<code>boolean b = 1;</code>
+ne compile pas, contrairement à C/C++).</p>
+<p><strong>Correction (diapo 68) : faute de nom.</strong>
+<code>Long.parsLong</code> doit être <code>Long.parseLong</code>.</p>
+<p><strong>Correction (diapo 76) : boxing et unboxing sont
+inversés.</strong></p>
+<ul>
+<li><strong>Boxing</strong> (autoboxing) : conversion d'un primitif vers
+son enveloppe, <code>int → Integer</code>.</li>
+<li><strong>Unboxing</strong> : conversion d'une enveloppe vers le
+primitif, <code>Integer → int</code>.</li>
+</ul>
+<p>Le support écrit l'inverse. L'autoboxing existe depuis Java 5.</p>
+<p><strong>Correction (diapo 81) : <code>static</code> n'est pas un
+niveau d'accès.</strong> <code>static</code> est un modificateur de
+variable/méthode, pas un droit d'accès. Les niveaux d'accès sont
+<code>private</code>, <code>protected</code>, <code>public</code> et le
+défaut (« package-private »). Une variable <code>protected</code> est
+accessible dans le même package <strong>et</strong> dans les
+sous-classes, même d'un autre package.</p>
+<p><strong>Précision (diapo 82) :</strong> en Java, l'héritage de classe
+est toujours simple (<code>extends</code>), et il n'existe pas
+d'héritage <code>private</code>/<code>protected</code> comme en C++ ; on
+peut en revanche implémenter plusieurs interfaces.</p>
+<p><strong>Précision (diapo 84) :</strong> une variable d'instance peut
+survivre tant que l'objet est <strong>atteignable</strong> ; le
+ramasse-miettes peut libérer un objet encore référencé par une variable
+locale si celle-ci n'est plus utilisée (optimisation), ce qui nuance la
+notion de « durée de vie » simplifiée du support.</p>
+<p><strong>Nuance (diapo 62) :</strong> le « signe par défaut » signifie
+qu'un littéral entier est positif par défaut ; le signe <code>-</code>
+est un opérateur unaire.</p>
+<h2 id="rapport-74-diapositives-visuelles-non-examinées">7.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 58</strong> : page de section.</li>
+<li><strong>Diapo 65</strong> : exemples de littéraux (image).</li>
+<li><strong>Diapos 69–75</strong> : tableaux des méthodes de
+<code>Number</code> et <code>Character</code> (images).</li>
+<li><strong>Diapo 78</strong> : schéma du casting implicite/explicite
+<strong>non examiné</strong>.</li>
+<li><strong>Diapos 80, 83</strong> : exemples de portée et de niveaux
+d'accès (images).</li>
+</ul>
+<h2 id="rapport-75-références">7.5 Références</h2>
+<ul>
+<li>Source : diapositives 58–84.</li>
+<li>Chapitres liés : 8 (constantes/enums), 9 (opérateurs), 15
+(classes/objets), 20 (génériques : types paramétrés = types de
+référence).</li>
+<li>Exercices liés : TD1 Ex.1 (attributs et constructeur), TD2 Ex.2
+(<code>Cours&lt;T&gt;</code>), TD2 Ex.3 (<code>Eleve</code>).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>58–84</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>12 diapositives non examinées</strong> : 58, 65, 69, 70, 71, 72, 73, 74, 75, 78, 80, 83.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>9 corrections signalées</strong>, <strong>1 nuance</strong> et <strong>1 précision</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/07-variables-types.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/07-variables-types.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/07-variables-types.pdf">PDF mobile (édition claire)</a> — 8 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-06.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 6</span></a><a class="next" href="chapitre-08.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 8</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

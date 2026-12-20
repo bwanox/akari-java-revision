@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 1 : fiche, flashcards, rapport et PDF (diapositives 4–9).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 1 · Concepts de base de la POO — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 01</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 01 · diapositives 4–9</span>
+  <h1>Chapitre 1 · Concepts de base de la POO</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 1
+  (4–9) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 4–9</span>
+    <span class="badge verify">7 cartes interactives</span>
+    <span class="badge neutral">3 corrections signalées</span>
+    <span class="badge warn">5 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/01-concepts-poo.pdf">PDF mobile · 5 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/01-concepts-poo.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 4–9</strong> · résumé mobile · source détaillée
+: <code>akari-java-v2-docs/cours/01-concepts-poo.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li>Une <strong>classe</strong> est un type (un moule) ; un
+<strong>objet</strong> est une valeur de ce type (une instance).</li>
+<li>En Java, une variable d'objet contient une
+<strong>référence</strong> vers l'objet, pas l'objet lui-même.</li>
+<li>Le constructeur porte le nom de la classe et n'a
+<strong>pas</strong> de type de retour.</li>
+<li>Accesseur = <code>getX()</code> ; modificateur =
+<code>setX()</code>.</li>
+<li>Les quatre notions du support (classe, encapsulation, héritage,
+polymorphisme) structurent tout le reste du cours.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 8) : le polymorphisme n'est pas seulement
+la redéfinition.</strong> Le support définit le polymorphisme comme la
+redéfinition des méthodes héritées. C'est la forme principale en Java
+(liaison dynamique), mais il en existe d'autres : 1. la
+<strong>surcharge</strong> de méthodes (<em>overloading</em>), résolue à
+la compilation ; 2. la <strong>redéfinition</strong>
+(<em>overriding</em>), résolue à l'exécution pour les méthodes non
+statiques ; 3. Suite dans la fiche détaillée.</li>
+<li><strong>Correction (diapo 9) : le « destructeur » n'existe pas en
+Java.</strong> Le support cite un destructeur parmi les fonctions
+membres. Java ne possède pas de destructeur déterministe : le
+<strong>ramasse-miettes</strong> libère les objets non atteignables.
+Pour libérer une ressource (fichier, connexion), on utilise
+<code>try-with-resources</code> avec <code>AutoCloseable</code>, ou
+<code>close()</code> dans un <code>finally</code>. Suite dans la fiche
+détaillée.</li>
+<li><strong>Nuance (diapo 8) : l'encapsulation ne se réduit pas au
+masquage.</strong> L'encapsulation regroupe données et comportement dans
+une même unité et protège les <strong>invariants</strong> de l'objet. Le
+masquage (<code>private</code>) n'est qu'un moyen ; les
+accesseurs/modificateurs publics sont l'interface contrôlée.</li>
+<li><strong>Nuance (diapo 7) : « objet = exemplaire typique »</strong>
+se lit « objet = instance de la classe ». Une classe peut avoir zéro, un
+ou plusieurs objets.</li>
+</ul>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 4–9 du PPTX.</li>
+<li><strong>Non examiné</strong> : 4, 5, 6, 8, 9 (diapositives
+essentiellement visuelles, contenu non transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/01-concepts-poo.md</code> ; matrice
+complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">7 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="01-concepts-poo" aria-label="Flashcards du chapitre 1">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 7</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 7 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Qu&#x27;est-ce qu&#x27;une classe, et qu&#x27;est-ce qu&#x27;un objet en Java ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Une classe est un type (un moule) qui regroupe attributs et méthodes ; un objet est une instance de ce type, créée avec <code>new</code>. Une variable d&#x27;objet contient une référence vers l&#x27;objet, pas l&#x27;objet lui-même.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles sont les quatre notions de base citées par le support ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Classe (classification d&#x27;objets ayant mêmes méthodes et données), encapsulation (passage obligé par les méthodes), héritage (nouvelle classe à partir d&#x27;une existante) et polymorphisme (une classe dérivée redéfinit des méthodes héritées).</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Le polymorphisme en Java se limite-t-il à la redéfinition ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non. La redéfinition (<em>overriding</em>), résolue à l&#x27;exécution, est la forme principale, mais il existe aussi la surcharge (<em>overloading</em>), résolue à la compilation, et le polymorphisme de sous-type : une variable <code>Animal</code> peut référencer un <code>Chien</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi le « destructeur » cité par le support n&#x27;existe-t-il pas en Java ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Java n&#x27;a pas de destructeur déterministe : le ramasse-miettes libère les objets non atteignables. Pour libérer une ressource, on utilise <code>try-with-resources</code> (<code>AutoCloseable</code>) ou <code>close()</code> dans un <code>finally</code> ; <code>finalize()</code> est dépréciée.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">L&#x27;encapsulation se réduit-elle à mettre les champs en <code>private</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non. Elle regroupe données et comportement dans une même unité et protège les invariants de l&#x27;objet. <code>private</code> n&#x27;est qu&#x27;un moyen ; les accesseurs et modificateurs publics forment l&#x27;interface contrôlée.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que sont un accesseur et un modificateur ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Un accesseur (<code>getX()</code>) lit une donnée ; un modificateur (<code>setX()</code>) la modifie. Le constructeur, lui, porte le nom de la classe et n&#x27;a pas de type de retour.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que signifie « instanciation » ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>C&#x27;est l&#x27;opération qui crée un objet à partir d&#x27;une classe : en Java avec <code>new</code>, ou via une fabrique, la désérialisation, la réflexion, un <code>record</code>, une énumération…</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Qu&#x27;est-ce qu&#x27;une classe, et qu&#x27;est-ce qu&#x27;un objet en Java ?</summary><p>Une classe est un type (un moule) qui regroupe attributs et méthodes ; un objet est une instance de ce type, créée avec <code>new</code>. Une variable d&#x27;objet contient une référence vers l&#x27;objet, pas l&#x27;objet lui-même.</p></details>
+<details><summary>Quelles sont les quatre notions de base citées par le support ?</summary><p>Classe (classification d&#x27;objets ayant mêmes méthodes et données), encapsulation (passage obligé par les méthodes), héritage (nouvelle classe à partir d&#x27;une existante) et polymorphisme (une classe dérivée redéfinit des méthodes héritées).</p></details>
+<details><summary>Le polymorphisme en Java se limite-t-il à la redéfinition ?</summary><p>Non. La redéfinition (<em>overriding</em>), résolue à l&#x27;exécution, est la forme principale, mais il existe aussi la surcharge (<em>overloading</em>), résolue à la compilation, et le polymorphisme de sous-type : une variable <code>Animal</code> peut référencer un <code>Chien</code>.</p></details>
+<details><summary>Pourquoi le « destructeur » cité par le support n&#x27;existe-t-il pas en Java ?</summary><p>Java n&#x27;a pas de destructeur déterministe : le ramasse-miettes libère les objets non atteignables. Pour libérer une ressource, on utilise <code>try-with-resources</code> (<code>AutoCloseable</code>) ou <code>close()</code> dans un <code>finally</code> ; <code>finalize()</code> est dépréciée.</p></details>
+<details><summary>L&#x27;encapsulation se réduit-elle à mettre les champs en <code>private</code> ?</summary><p>Non. Elle regroupe données et comportement dans une même unité et protège les invariants de l&#x27;objet. <code>private</code> n&#x27;est qu&#x27;un moyen ; les accesseurs et modificateurs publics forment l&#x27;interface contrôlée.</p></details>
+<details><summary>Que sont un accesseur et un modificateur ?</summary><p>Un accesseur (<code>getX()</code>) lit une donnée ; un modificateur (<code>setX()</code>) la modifie. Le constructeur, lui, porte le nom de la classe et n&#x27;a pas de type de retour.</p></details>
+<details><summary>Que signifie « instanciation » ?</summary><p>C&#x27;est l&#x27;opération qui crée un objet à partir d&#x27;une classe : en Java avec <code>new</code>, ou via une fabrique, la désérialisation, la réflexion, un <code>record</code>, une énumération…</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/01-concepts-poo.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> :
+<code>POO Java - Introduction &amp; Partie 1.pptx</code>, diapositives 4
+à 9. <strong>Statut</strong> : texte extrait intégralement ; figures des
+diapositives 5, 6, 8 et 9 <strong>non examinées</strong>.
+<strong>Références</strong> : chaque point est suivi de « diapo N ».</p>
+</blockquote>
+<h2 id="rapport-11-ce-que-dit-la-source">1.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 5</strong> : la programmation orientée objet est « une
+programmation des classes (catégories d'objet) ». Elle est présentée
+comme une amélioration de la programmation structurée pour une meilleure
+« réutilisation et extension ». Formule affichée : « UNE CLASSE =
+{MÉTHODES + ATTRIBUTS} ».</li>
+<li><strong>Diapo 6</strong> : objectif de B. Stroustrup : ajouter des
+classes au langage C, c'est-à-dire « greffer » la programmation orientée
+objet sur un langage procédural.</li>
+<li><strong>Diapo 7</strong> : la classe améliore la notion de structure
+en ajoutant la description des méthodes à celle des données. L'objet est
+une instance de la classe, un « exemplaire typique » de celle-ci.</li>
+<li><strong>Diapo 8</strong> : quatre notions :
+<ul>
+<li><strong>classe</strong> : classification d'objets ayant les mêmes
+méthodes et données ;</li>
+<li><strong>encapsulation</strong> : « passage obligé par les méthodes »
+pour manipuler les données ;</li>
+<li><strong>héritage</strong> : création d'une nouvelle classe à partir
+d'une classe existante, en ajoutant méthodes et données ;</li>
+<li><strong>polymorphisme</strong> : lorsqu'une classe dérivée redéfinit
+les méthodes héritées de la classe mère.</li>
+</ul></li>
+<li><strong>Diapo 9</strong> : l'<strong>instanciation</strong> est
+l'opération qui crée l'objet de type classe. Fonctions membres publiques
+citées : <strong>constructeur</strong> (construire),
+<strong>destructeur</strong> (détruire), <strong>accesseurs</strong>
+(lire), <strong>modificateurs</strong> (modifier).</li>
+</ul>
+<h2 id="rapport-12-points-clés-à-retenir">1.2 Points clés à retenir</h2>
+<ul>
+<li>Une <strong>classe</strong> est un type (un moule) ; un
+<strong>objet</strong> est une valeur de ce type (une instance).</li>
+<li>En Java, une variable d'objet contient une
+<strong>référence</strong> vers l'objet, pas l'objet lui-même.</li>
+<li>Le constructeur porte le nom de la classe et n'a
+<strong>pas</strong> de type de retour.</li>
+<li>Accesseur = <code>getX()</code> ; modificateur =
+<code>setX()</code>.</li>
+<li>Les quatre notions du support (classe, encapsulation, héritage,
+polymorphisme) structurent tout le reste du cours.</li>
+</ul>
+<h2 id="rapport-13-corrections-et-nuances">1.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 8) : le polymorphisme n'est pas seulement
+la redéfinition.</strong> Le support définit le polymorphisme comme la
+redéfinition des méthodes héritées. C'est la forme principale en Java
+(liaison dynamique), mais il en existe d'autres :</p>
+<ol type="1">
+<li>la <strong>surcharge</strong> de méthodes (<em>overloading</em>),
+résolue à la compilation ;</li>
+<li>la <strong>redéfinition</strong> (<em>overriding</em>), résolue à
+l'exécution pour les méthodes non statiques ;</li>
+<li>le <strong>polymorphisme de sous-type</strong> : une variable de
+type <code>Animal</code> peut référencer un <code>Chien</code> et
+appeler la version redéfinie de <code>crier()</code>. La surcharge et la
+redéfinition sont détaillées aux chapitres 15 et 16.</li>
+</ol>
+<p><strong>Correction (diapo 9) : le « destructeur » n'existe pas en
+Java.</strong> Le support cite un destructeur parmi les fonctions
+membres. Java ne possède pas de destructeur déterministe : le
+<strong>ramasse-miettes</strong> libère les objets non atteignables.
+Pour libérer une ressource (fichier, connexion), on utilise
+<code>try-with-resources</code> avec <code>AutoCloseable</code>, ou
+<code>close()</code> dans un <code>finally</code>. La méthode
+<code>finalize()</code> est dépréciée et ne doit pas être utilisée.</p>
+<p><strong>Nuance (diapo 8) : l'encapsulation ne se réduit pas au
+masquage.</strong> L'encapsulation regroupe données et comportement dans
+une même unité et protège les <strong>invariants</strong> de l'objet. Le
+masquage (<code>private</code>) n'est qu'un moyen ; les
+accesseurs/modificateurs publics sont l'interface contrôlée.</p>
+<p><strong>Nuance (diapo 7) : « objet = exemplaire typique »</strong> se
+lit « objet = instance de la classe ». Une classe peut avoir zéro, un ou
+plusieurs objets.</p>
+<h2 id="rapport-14-diapositives-visuelles-non-examinées">1.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 4</strong> : page de section « Introduction », logos
+uniquement.</li>
+<li><strong>Diapo 5</strong> : figure <code>image6.png</code>
+(dictionnaire de données/fonctions) <strong>non
+transcrite</strong>.</li>
+<li><strong>Diapo 6</strong> : portraits et illustrations C / C++
+<strong>non transcrits</strong>.</li>
+<li><strong>Diapo 8</strong> : <code>image10.png</code> (encapsulation)
+et <code>image11.jpeg</code> (Car / Mercedes / Audi) <strong>non
+transcrites</strong>.</li>
+<li><strong>Diapo 9</strong> : <code>image12.jpeg</code> <strong>non
+transcrite</strong>.</li>
+</ul>
+<p>Aucune description détaillée de ces figures n'est inventée ici ;
+elles sont visibles dans le fichier original.</p>
+<h2 id="rapport-15-références">1.5 Références</h2>
+<ul>
+<li>Source : diapositives 4–9.</li>
+<li>Pour aller plus loin (proposition) : Javadoc de
+<code>java.lang.Object</code>, chapitres 15 et 16 de ce recueil.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>4–9</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>5 diapositives non examinées</strong> : 4, 5, 6, 8, 9.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>3 corrections signalées</strong>, <strong>3 nuances</strong> et <strong>aucune précision</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/01-concepts-poo.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/01-concepts-poo.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/01-concepts-poo.pdf">PDF mobile (édition claire)</a> — 5 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="index.html"><span class="dir">← Précédent</span><span class="ttl">Hub de révision</span></a><a class="next" href="chapitre-02.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 2</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

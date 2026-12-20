@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du TD1 : fiche, flashcards, rapport détaillé et PDF.">
+<meta name="color-scheme" content="light">
+<title>TD1 · Révision mobile — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>TD1</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Travaux dirigés · TD1</span>
+  <h1>TD1 · Révision</h1>
+  <p class="lead">Fiche mobile, flashcards, rapport détaillé et PDF du TD1.
+  Aucun corrigé officiel n'existe : les solutions sont proposées.</p>
+  <div class="badge-row">
+    <span class="badge verify">6 cartes interactives</span>
+    <span class="badge neutral">Solutions proposées uniquement</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/TD1-revision-mobile.pdf">PDF mobile · 11 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du TD1, copié depuis
+  <code>akari-java-mobile-chapitres/sources/TD1-revision-mobile.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><p><strong>Source</strong> : <code>Java - TD1.docx</code> (10 exercices,
+1 image UML) · analyse détaillée :
+<code>akari-java-v2-docs/td/TD1.md</code>.</p>
+<blockquote>
+<p><strong>Lecture</strong> : aucun corrigé officiel n'existe. Les
+solutions sont <strong>proposées</strong>. <code>OK</code> = fichier
+Java compilé et exécuté (JDK 26) ; <code>PARTIEL</code> = pistes ;
+<code>CONCEPTION</code> = pas de code. Les énoncés longs sont résumés,
+pas recopiés intégralement.</p>
+</blockquote>
+<h2 id="fiche-ex-1--voiture--constructeur-getters-tostring">Ex. 1 ·
+<code>Voiture</code> — constructeur, getters, <code>toString</code></h2>
+<ul>
+<li>Champs : <code>id</code>, <code>marque</code>, <code>vitesse</code>,
+<code>puissance</code>.</li>
+<li><code>id</code> auto-incrémenté : compteur <code>static</code>,
+champ <code>final</code>, pas de setter.</li>
+<li>Constructeur avec arguments ; getters/setters ;
+<code>toString</code>.</li>
+<li>Tester avec deux voitures pour voir deux <code>id</code>
+distincts.</li>
+<li><strong>Statut : OK</strong> (<code>Ex1Voiture.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-2--uml-dun-site-de-vente">Ex. 2 · UML d'un site de
+vente</h2>
+<ul>
+<li>Acteurs : consommateur, magasinier, administrateur.</li>
+<li>Cas : créer un compte, consulter le catalogue, commander, suivre,
+valider un compte, envoyer, gérer le stock.</li>
+<li>Classes : <code>Produit</code>, <code>Client</code>,
+<code>Commande</code>, <code>LigneCommande</code>,
+<code>Magasin</code>.</li>
+<li>Associations : client → commandes ; commande → lignes ; ligne →
+produit ; magasin → catalogue.</li>
+<li>Diagrammes demandés : cas d'utilisation, classes, séquence.</li>
+<li><strong>Statut : PARTIEL</strong> (conception seulement, pas
+d'implémentation complète).</li>
+</ul>
+<h2 id="fiche-ex-3--expressions-régulières">Ex. 3 · Expressions
+régulières</h2>
+<ul>
+<li>Jeu de caractères : <code>[a-zA-Z0-9]+</code>.</li>
+<li><code>p</code> suivi de <code>q*</code> : <code>pq*</code>.</li>
+<li>Minuscules jointes par <code>_</code> :
+<code>[a-z]+(_[a-z]+)*</code>.</li>
+<li>Majuscule + minuscules : <code>[A-Z][a-z]+</code>.</li>
+<li><code>p</code> … <code>q</code> : <code>p.*q</code> (<code>.</code>
+ne franchit pas le retour ligne par défaut).</li>
+<li>Contient <code>g</code> : <code>.*g.*</code> ; <code>g</code> au
+milieu : <code>^(?!g)(?=.*g).*(?&lt;!g)$</code>.</li>
+<li><code>\w+</code> pour lettres/chiffres/<code>_</code> ; e-mail :
+<code>[\w.+-]+@[\w-]+(\.[\w-]+)+</code>.</li>
+<li>Mot de passe :
+<code>^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$</code>.</li>
+<li>Entier : <code>[+-]?\d+</code> ; réel :
+<code>[+-]?\d+([.,]\d+)?</code>.</li>
+<li>Date : regex de format <strong>puis</strong> <code>LocalDate</code>
+strict (une regex ne vérifie pas le 31 février).</li>
+<li><strong>Statut : OK</strong> (<code>Ex3Regex.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-4--log-dates-fichiers">Ex. 4 · Log, dates,
+fichiers</h2>
+<ul>
+<li>Menu Connexion/Déconnexion ; message de réussite.</li>
+<li>Écrire dans <code>log.txt</code> : date + heure + événement
+(<code>LocalDateTime</code>, <code>DateTimeFormatter</code>).</li>
+<li>Écriture en ajout : <code>new FileWriter(fichier, true)</code>,
+<code>PrintWriter</code>.</li>
+<li>Parties : comptes (<code>user.txt</code>), client Tesla, fichier de
+félicitations si anniversaire.</li>
+<li>Contrôles regex sur nom, ville, date <code>JJ/MM/AAAA</code> +
+validation de la date réelle.</li>
+<li>Gérer <code>IOException</code> ; fermer les flux
+(try-with-resources).</li>
+<li><strong>Statut : PARTIEL</strong> (squelette + pistes ; parties
+Tesla/comptes non écrites).</li>
+</ul>
+<h2 id="fiche-ex-5--interface-crashable">Ex. 5 · Interface
+<code>Crashable</code></h2>
+<ul>
+<li>Diagramme source (image du TD1) : <code>Crashable</code> est
+<strong>réalisée par <code>Voiture</code> et
+<code>Avion</code></strong>.</li>
+<li><code>Planeur</code> et <code>Jet</code> sont des
+<strong>sous-classes</strong> (dans le diagramme,
+d'<code>Avion</code>).</li>
+<li><code>VehiculePrioritaire</code> hérite de <code>Voiture</code> ;
+<code>Ambulance</code> hérite de <code>VehiculePrioritaire</code>.</li>
+<li><code>crash()</code> est déclarée dans l'interface et redéfinie dans
+les classes.</li>
+<li><strong>Statut : OK</strong> (<code>Ex5Crashable.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-6--élus">Ex. 6 · Élus</h2>
+<ul>
+<li><code>Elu extends Personne</code> : liste d'assistants
+(<code>Personne</code>).</li>
+<li>Méthodes : <code>embaucher</code>, <code>licencier</code>,
+<code>verserDotation</code>.</li>
+<li><code>EluMafieux</code> : n'embauche que les personnes du même
+nom.</li>
+<li><code>EluEconome</code> : au plus 3000 DH par assistant ; le reste
+n'est pas dépensé.</li>
+<li><code>EluEscroc</code> : au plus 3000 DH par assistant ; le reste va
+sur son compte suisse.</li>
+<li>Intérêt : manipulation polymorphe via
+<code>Elu e = new EluMafieux(...)</code>.</li>
+<li><strong>Statut : OK</strong> (<code>Ex6Elus.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-7--compte-bancaire">Ex. 7 · <code>Compte</code>
+bancaire</h2>
+<ul>
+<li>Numéro unique auto-attribué (<code>static</code>), titulaire non
+modifiable, solde, découvert max, débit max.</li>
+<li>Invariants : solde ≥ −découvert max ; retrait ≤ débit max ; montants
+positifs.</li>
+<li>Méthodes : <code>crediter</code>, <code>debiter</code>,
+<code>virer</code>, <code>estADecouvert</code>,
+<code>debitAutorise</code>, <code>toString</code>.</li>
+<li>Phases : menu agent, contrôles regex, journaux
+transaction/événement, exceptions, fichier bilan.</li>
+<li><strong>Statut : PARTIEL/OK</strong> (<code>Ex7Compte.java</code>
+compile et s'exécute sur le scénario du <code>main</code> ; les phases
+2–4 ne sont pas garanties).</li>
+</ul>
+<h2 id="fiche-ex-8--concessionnaire">Ex. 8 · Concessionnaire</h2>
+<ul>
+<li>Classes : <code>Personne</code> → <code>Client</code>,
+<code>AgentMaintenance</code> ; <code>Voiture</code> ;
+<code>Maintenance</code>.</li>
+<li>Marques : classe abstraite <code>Marque</code> → Porsche, Ferrari,
+Mercedes, Maserati.</li>
+<li>Méthodes : <code>MCheck</code> (montant par mois),
+<code>QCheck</code> (quantité par mois), <code>Prime</code> (meilleur
+agent, 2000 DH).</li>
+<li>Ajouter regex et exceptions.</li>
+<li><strong>Statut : CONCEPTION</strong> (pas de code).</li>
+</ul>
+<h2 id="fiche-ex-9--agence-de-voyage">Ex. 9 · Agence de voyage</h2>
+<ul>
+<li>Classes : <code>Client</code>, <code>Formule</code>,
+<code>Satisfaction</code>, <code>Personnel</code>.</li>
+<li>Client : nom, âge, genre, formule, destination, CIN, passeport (8
+alphanumériques), dates d'expiration.</li>
+<li>Formule : référence, description, ville, dates aller/retour, prix
+TTC.</li>
+<li>Authentification : interface <code>Personne.checkLogin()</code>
+<strong>puis</strong> version avec exception.</li>
+<li><strong>Statut : CONCEPTION</strong> (extraits de code
+seulement).</li>
+</ul>
+<h2 id="fiche-ex-10--cabinet-de-recrutement">Ex. 10 · Cabinet de
+recrutement</h2>
+<ul>
+<li>Classes : <code>Competence</code> (soft/hard), <code>Offre</code>,
+<code>Referentiel</code>, <code>Analyse</code>,
+<code>FichierService</code>.</li>
+<li>Fichiers : <code>Hard.txt</code>, <code>Soft.txt</code>,
+<code>Offre.txt</code>, <code>analyse.txt</code>.</li>
+<li>Normaliser les compétences (<code>trim</code>,
+<code>equalsIgnoreCase</code>) et valider les dates.</li>
+<li>Analyse : nombre d'offres par compétence ; min, max, moyenne,
+médiane.</li>
+<li>Médiane : trier puis prendre le milieu (ou la moyenne des deux
+milieux si pair).</li>
+<li><strong>Statut : CONCEPTION</strong> (pas de code complet).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">6 cartes sur les exercices du TD1, rédigées à partir de la fiche et du rapport.</p>
+  <div class="fc" data-deck="td1" aria-label="Flashcards du TD1">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 6</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 6 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que demande l&#x27;Ex. 1 sur la classe <code>Voiture</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Champs <code>id</code>, <code>marque</code>, <code>vitesse</code>, <code>puissance</code> ; <code>id</code> auto-incrémenté par un compteur statique et final (pas de setter) ; constructeur, getters/setters, <code>toString</code>, test avec deux voitures.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quel diagramme UML l&#x27;Ex. 5 fournit-il ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>Crashable</code> est réalisée par <code>Voiture</code> et <code>Avion</code> ; <code>Planeur</code> et <code>Jet</code> sont des sous-classes d&#x27;<code>Avion</code> ; <code>VehiculePrioritaire</code> hérite de <code>Voiture</code>, <code>Ambulance</code> de <code>VehiculePrioritaire</code> ; <code>crash()</code> est redéfinie.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que fait l&#x27;Ex. 6 avec les élus ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>Elu extends Personne</code> avec une liste d&#x27;assistants et <code>embaucher/licencier/verserDotation</code> ; <code>EluMafieux</code> n&#x27;embauche que les mêmes noms, <code>EluEconome</code> plafonne à 3000 DH, <code>EluEscroc</code> détourne le reste. Cela illustre le polymorphisme.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quels invariants l&#x27;Ex. 7 impose-t-il au compte bancaire ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Solde ≥ −découvert max ; retrait ≤ débit max ; montants positifs ; numéro unique auto-attribué et titulaire non modifiable.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Combien d&#x27;exercices du TD1 ont une solution vérifiée ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>1, 3, 5, 6 et 7 (le 7 partiellement) : leurs fichiers Java ont été compilés et exécutés sous JDK 26. Aucun corrigé officiel n&#x27;existe : ce sont des solutions proposées.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quels exercices TD1 restent en conception ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Les Ex. 8, 9 et 10 (concessionnaire, agence de voyage, recrutement) n&#x27;ont pas de code complet ; l&#x27;Ex. 2 (UML) et l&#x27;Ex. 4 (log) sont partiels.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Que demande l&#x27;Ex. 1 sur la classe <code>Voiture</code> ?</summary><p>Champs <code>id</code>, <code>marque</code>, <code>vitesse</code>, <code>puissance</code> ; <code>id</code> auto-incrémenté par un compteur statique et final (pas de setter) ; constructeur, getters/setters, <code>toString</code>, test avec deux voitures.</p></details>
+<details><summary>Quel diagramme UML l&#x27;Ex. 5 fournit-il ?</summary><p><code>Crashable</code> est réalisée par <code>Voiture</code> et <code>Avion</code> ; <code>Planeur</code> et <code>Jet</code> sont des sous-classes d&#x27;<code>Avion</code> ; <code>VehiculePrioritaire</code> hérite de <code>Voiture</code>, <code>Ambulance</code> de <code>VehiculePrioritaire</code> ; <code>crash()</code> est redéfinie.</p></details>
+<details><summary>Que fait l&#x27;Ex. 6 avec les élus ?</summary><p><code>Elu extends Personne</code> avec une liste d&#x27;assistants et <code>embaucher/licencier/verserDotation</code> ; <code>EluMafieux</code> n&#x27;embauche que les mêmes noms, <code>EluEconome</code> plafonne à 3000 DH, <code>EluEscroc</code> détourne le reste. Cela illustre le polymorphisme.</p></details>
+<details><summary>Quels invariants l&#x27;Ex. 7 impose-t-il au compte bancaire ?</summary><p>Solde ≥ −découvert max ; retrait ≤ débit max ; montants positifs ; numéro unique auto-attribué et titulaire non modifiable.</p></details>
+<details><summary>Combien d&#x27;exercices du TD1 ont une solution vérifiée ?</summary><p>1, 3, 5, 6 et 7 (le 7 partiellement) : leurs fichiers Java ont été compilés et exécutés sous JDK 26. Aucun corrigé officiel n&#x27;existe : ce sont des solutions proposées.</p></details>
+<details><summary>Quels exercices TD1 restent en conception ?</summary><p>Les Ex. 8, 9 et 10 (concessionnaire, agence de voyage, recrutement) n&#x27;ont pas de code complet ; l&#x27;Ex. 2 (UML) et l&#x27;Ex. 4 (log) sont partiels.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Analyse exercice par exercice, copiée depuis
+  <code>akari-java-v2-docs/td/TD1.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : <code>Java - TD1.docx</code> (10 exercices,
+1 image UML à l'Ex.5). <strong>Convention</strong> : « TD1 Ex. N, §k »
+renvoie à l'exercice et au paragraphe de l'extraction
+(<code>Java__TD1_dump.txt</code>). <strong>Aucun corrigé officiel
+n'existe dans les sources</strong> : toutes les solutions ci-dessous
+sont marquées <strong>Solution proposée</strong>. <strong>État</strong>
+: <code>complet</code> (solution existante ou détaillée),
+<code>partiel</code> (pistes + code incomplet), <code>non traité</code>
+(conception seulement).</p>
+</blockquote>
+<h2 id="rapport-synthèse">Synthèse</h2>
+<table>
+<thead>
+<tr>
+<th>Ex.</th>
+<th>Thème</th>
+<th>État</th>
+<th>Référence du code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Constructeur / getters / setters / <code>toString</code></td>
+<td>complet (solution existante)</td>
+<td><code>akari-java-course-deliverables/solutions-tests/td1/Ex1Voiture.java</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>UML site de vente</td>
+<td>partiel (conception)</td>
+<td>aucun code</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Expressions régulières</td>
+<td>complet (solution existante)</td>
+<td><code>.../td1/Ex3Regex.java</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Chaînes, dates, fichiers, log</td>
+<td>partiel (conception + squelette)</td>
+<td>ancien brouillon
+<code>java-revision-site-20261219-111142/solutions/td1/Ex4Log.java</code>
+non vérifié</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Héritage / interface <code>Crashable</code></td>
+<td>complet (solution existante + UML source)</td>
+<td><code>.../td1/Ex5Crashable.java</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Héritage / redéfinition (<code>Elu</code>)</td>
+<td>complet (solution existante)</td>
+<td><code>.../td1/Ex6Elus.java</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cahier des charges <code>Compte</code></td>
+<td>partiel à complet selon les phases</td>
+<td><code>.../td1/Ex7Compte.java</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cahier des charges concessionnaire</td>
+<td>non traité (conception)</td>
+<td>aucun code</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cahier des charges agence de voyage</td>
+<td>non traité (conception)</td>
+<td>aucun code</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cahier des charges cabinet de recrutement</td>
+<td>non traité (conception)</td>
+<td>aucun code</td>
+</tr>
+</tbody>
+</table>
+<p>Les fichiers de <code>solutions-tests/</code> sont des solutions
+proposées. Les neuf fichiers TD1/TD2 ont été <strong>compilés et
+exécutés avec succès</strong> sous JDK 26 dans cette passe ; les sorties
+sont consignées dans
+<code>akari-java-v2-docs/build/rapport_verification.txt</code>. Les
+extraits de code affichés ci-dessous restent des propositions
+pédagogiques : seul le fichier de <code>solutions-tests/</code> est
+couvert par la vérification.</p>
+<hr />
+<h2
+id="rapport-exercice-1--constructeur--getter--setter--tostring">Exercice
+1 — Constructeur / Getter &amp; Setter / <code>toString</code></h2>
+<h3 id="rapport-énoncé-source-05">Énoncé (source, §0–5)</h3>
+<p>Définir une classe <code>Voiture</code> avec <code>Id</code>,
+<code>Marque</code>, <code>Vitesse</code>, <code>Puissance</code> ; un
+constructeur qui initialise les attributs avec <code>Id</code>
+auto-incrémenté ; les accesseurs ; <code>toString()</code> ; un
+programme de test.</p>
+<h3 id="rapport-solution-proposée">Solution proposée</h3>
+<pre class="java"><code>public class Voiture {
+    private static int compteur = 0;   // partagé : auto-incrémentation
+    private final int id;
+    private String marque;
+    private double vitesse;
+    private int puissance;
+
+    public Voiture(String marque, double vitesse, int puissance) {
+        this.id = ++compteur;
+        this.marque = marque;
+        this.vitesse = vitesse;
+        this.puissance = puissance;
+    }
+
+    public int getId() { return id; }
+    public String getMarque() { return marque; }
+    public void setMarque(String marque) { this.marque = marque; }
+    public double getVitesse() { return vitesse; }
+    public void setVitesse(double vitesse) { this.vitesse = vitesse; }
+    public int getPuissance() { return puissance; }
+    public void setPuissance(int puissance) { this.puissance = puissance; }
+
+    @Override
+    public String toString() {
+        return &quot;Voiture{id=&quot; + id + &quot;, marque=&#39;&quot; + marque + &quot;&#39;, vitesse=&quot; + vitesse
+                + &quot;, puissance=&quot; + puissance + &quot;}&quot;;
+    }
+}
+
+class TestVoiture {
+    public static void main(String[] args) {
+        Voiture v1 = new Voiture(&quot;Dacia&quot;, 120.5, 75);
+        Voiture v2 = new Voiture(&quot;Renault&quot;, 140.0, 90);
+        System.out.println(v1);
+        System.out.println(v2); // id différent : auto-incrément
+    }
+}</code></pre>
+<p><strong>Points de correction usuels</strong> : <code>Id</code> ne
+doit pas être modifiable (<code>final</code> + pas de setter) ; le
+compteur doit être <code>static</code> ; <code>toString</code> doit
+inclure tous les champs utiles.</p>
+<h3 id="rapport-état-et-vérification">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex1Voiture.java</code>, <strong>compilée
+et exécutée avec succès</strong> (JDK 26).</li>
+<li>Sortie constatée : deux voitures avec des <code>id</code> distincts,
+puis modification de la vitesse (voir
+<code>build/rapport_verification.txt</code>).</li>
+<li>Le code affiché ci-dessus est une proposition pédagogique, pas le
+fichier vérifié.</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-2--uml-dun-site-de-vente-par-correspondance">Exercice
+2 — UML d'un site de vente par correspondance</h2>
+<h3 id="rapport-énoncé-source-637">Énoncé (source, §6–37)</h3>
+<p>Clients (consommateurs) et magasin. Le consommateur peut passer
+commande, accéder au catalogue, suivre sa commande, créer un compte (mot
+de passe + question secrète). Le magasin suit et envoie les commandes,
+crée et valide les comptes. Le magasinier stocke les produits. Un
+produit a une référence, un libellé, une quantité, un prix. Travail :
+acteurs + cas d'utilisation ; classes + attributs/méthodes +
+associations ; diagrammes de cas d'utilisation, de classes et de
+séquence ; puis implémentation avec constructeurs (défaut, arguments,
+copie), getters/setters, <code>toString</code>, <code>affiche</code>,
+classe de test.</p>
+<h3 id="rapport-proposition-de-conception-non-exécutée">Proposition de
+conception (non exécutée)</h3>
+<p><strong>Acteurs</strong> : Consommateur (client), Magasinier,
+Administrateur du magasin (valide les comptes). <strong>Cas
+d'utilisation</strong> :</p>
+<ul>
+<li>Consommateur : créer un compte, consulter le catalogue, passer une
+commande, suivre une commande.</li>
+<li>Magasinier : gérer le stock (ajouter/mettre à jour les
+produits).</li>
+<li>Administrateur : valider un compte, suivre toutes les commandes,
+envoyer les commandes.</li>
+</ul>
+<p><strong>Classes principales</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Attributs</th>
+<th>Méthodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Produit</code></td>
+<td><code>reference</code>, <code>libelle</code>, <code>quantite</code>,
+<code>prix</code></td>
+<td>getters/setters, <code>toString</code>, <code>affiche</code></td>
+</tr>
+<tr>
+<td><code>Client</code></td>
+<td><code>id</code>, <code>nom</code>, <code>motDePasse</code>,
+<code>questionSecrete</code>, <code>reponse</code>,
+<code>valide</code></td>
+<td>s'authentifier, passer commande</td>
+</tr>
+<tr>
+<td><code>Commande</code></td>
+<td><code>numero</code>, <code>date</code>, <code>statut</code>,
+<code>lignes</code></td>
+<td>ajouterLigne, calculerTotal, suivre</td>
+</tr>
+<tr>
+<td><code>LigneCommande</code></td>
+<td><code>produit</code>, <code>quantite</code></td>
+<td>totalLigne</td>
+</tr>
+<tr>
+<td><code>Magasin</code></td>
+<td><code>catalogue</code>, <code>commandes</code>,
+<code>clients</code></td>
+<td>validerCompte, envoyerCommande</td>
+</tr>
+<tr>
+<td><code>Magasinier</code></td>
+<td><code>nom</code></td>
+<td>stocker(Produit, qte)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Associations</strong> :
+<code>Client 1 --- 0..* Commande</code> ;
+<code>Commande 1 --- 1..* LigneCommande</code> ;
+<code>LigneCommande * --- 1 Produit</code> ;
+<code>Magasin 1 --- * Produit</code> ;
+<code>Magasin 1 --- * Commande</code>.</p>
+<p><strong>Diagramme de séquence (passer commande)</strong> :
+Consommateur → Interface : « commander » ; Interface → ServiceCommande :
+créerCommande(client) ; ServiceCommande → Stock :
+vérifierDisponibilité(produit, qte) ; Stock → ServiceCommande :
+disponible/indisponible ; ServiceCommande → Commande : ajouterLigne ;
+Commande → ServiceCommande : total ; ServiceCommande → Interface :
+confirmation ; Interface → Consommateur : afficher récapitulatif.</p>
+<p>Un diagramme ASCII suffit pour l'édition :</p>
+<pre class="text"><code>Consommateur      Interface        ServiceCommande      Stock
+     | commander      |                  |                 |
+     |---------------&gt;|                  |                 |
+     |                |-----------------&gt;|                 |
+     |                |                  |----------------&gt;|
+     |                |                  |&lt;----------------|
+     |                |&lt;-----------------|  confirmation   |
+     |&lt;---------------|                  |                 |</code></pre>
+<h3 id="rapport-état-et-vérification-1">État et vérification</h3>
+<ul>
+<li><strong>Partiel</strong> : conception proposée uniquement ; aucune
+implémentation complète des 6 classes n'est fournie ici.</li>
+<li>Les diagrammes sont des <strong>propositions</strong> de l'auteur,
+pas des diagrammes vus dans la source.</li>
+</ul>
+<hr />
+<h2 id="rapport-exercice-3--expressions-régulières">Exercice 3 —
+Expressions régulières</h2>
+<h3 id="rapport-énoncé-source-3952">Énoncé (source, §39–52)</h3>
+<p>Écrire un programme Java de vérification de regex pour : caractères
+limités à <code>a-z A-Z 0-9</code> ; un <code>p</code> suivi de zéro ou
+plusieurs <code>q</code> ; séquences de lettres minuscules jointes par
+<code>_</code> ; une majuscule suivie de minuscules ; <code>p</code>
+suivi de n'importe quoi puis se terminant par <code>q</code> ; un mot
+contenant <code>g</code> ; un mot contenant <code>g</code> mais ni au
+début ni à la fin ; uniquement lettres/chiffres/<code>_</code> ; e-mail
+; date au format anglais puis français ; mot de passe (8 caractères
+min., lettres, chiffres, caractère spécial) ; mot uniquement numérique
+(entier, réel).</p>
+<h3 id="rapport-solution-proposée-1">Solution proposée</h3>
+<p>Table des motifs (chaîne Java telle qu'on l'écrit) :</p>
+<table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Regex Java</th>
+<th>Remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a-z A-Z 0-9</code> seulement</td>
+<td><code>"[a-zA-Z0-9]+"</code></td>
+<td><code>+</code> = au moins un</td>
+</tr>
+<tr>
+<td><code>p</code> suivi de <code>q*</code></td>
+<td><code>"pq*"</code></td>
+<td>correspond à <code>p</code>, <code>pq</code>, <code>pqq</code>…</td>
+</tr>
+<tr>
+<td>minuscules jointes par <code>_</code></td>
+<td><code>"[a-z]+(_[a-z]+)*"</code></td>
+<td>exactement le motif complet</td>
+</tr>
+<tr>
+<td>Majuscule + minuscules</td>
+<td><code>"[A-Z][a-z]+"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>p</code> … <code>q</code></td>
+<td><code>"p.*q"</code></td>
+<td><code>.</code> ne franchit pas le retour ligne par défaut ; ajouter
+<code>(?s)</code> pour tout</td>
+</tr>
+<tr>
+<td>contient <code>g</code></td>
+<td><code>".*g.*"</code></td>
+<td>ou <code>Pattern.find()</code></td>
+</tr>
+<tr>
+<td><code>g</code> ni début ni fin</td>
+<td><code>"^(?!g)(?=.*g).*(?&lt;!g)$"</code></td>
+<td>lookarounds</td>
+</tr>
+<tr>
+<td>lettres/chiffres/<code>_</code></td>
+<td><code>"\\w+"</code></td>
+<td>en Java <code>\w</code> = ASCII par défaut</td>
+</tr>
+<tr>
+<td>e-mail</td>
+<td><code>"[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+"</code></td>
+<td>simplifié (RFC 5322 plus complexe)</td>
+</tr>
+<tr>
+<td>date française</td>
+<td>`"^(0[1-9]</td>
+<td>[12]\d</td>
+</tr>
+<tr>
+<td>date anglaise</td>
+<td>`"^(0[1-9]</td>
+<td>1[0-2])/(0[1-9]</td>
+</tr>
+<tr>
+<td>mot de passe</td>
+<td><code>"^(?=.*[A-Za-z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$"</code></td>
+<td>8 min., lettre, chiffre, spécial</td>
+</tr>
+<tr>
+<td>entier</td>
+<td><code>"[+-]?\\d+"</code></td>
+<td></td>
+</tr>
+<tr>
+<td>réel</td>
+<td><code>"[+-]?\\d+([.,]\\d+)?"</code></td>
+<td>ou `[+-]?(\d+([.,]\d*)?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nuance date</strong> : une regex valide le <em>format</em>,
+pas la date réelle (31/02 passe). Pour une vraie validation, utiliser
+<code>DateTimeFormatter</code> avec <code>ResolverStyle.STRICT</code> et
+capturer <code>DateTimeParseException</code> :</p>
+<pre class="java"><code>DateTimeFormatter f = DateTimeFormatter.ofPattern(&quot;dd/MM/uuuu&quot;)
+        .withResolverStyle(ResolverStyle.STRICT);
+LocalDate.parse(&quot;31/02/2020&quot;, f); // exception</code></pre>
+<p><strong>Squelette de programme</strong> :</p>
+<pre class="java"><code>import java.util.regex.*;
+
+public class Ex3Regex {
+    static boolean verifie(String s, String regex) {
+        return Pattern.matches(regex, s);
+    }
+    public static void main(String[] args) {
+        System.out.println(verifie(&quot;pq&quot;, &quot;pq*&quot;));      // true
+        System.out.println(verifie(&quot;abc_12&quot;, &quot;\\w+&quot;)); // true
+        System.out.println(verifie(&quot;a.b+c@exemple.tn&quot;,
+            &quot;[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+&quot;));         // true
+    }
+}</code></pre>
+<h3 id="rapport-état-et-vérification-2">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex3Regex.java</code>, <strong>compilée et
+exécutée avec succès</strong> (JDK 26).</li>
+<li>Les motifs ci-dessus sont des propositions raisonnées une par une ;
+les cas limites (date réelle, e-mail) sont explicitement limités.</li>
+</ul>
+<hr />
+<h2 id="rapport-exercice-4--chaînes-dates-fichiers-log">Exercice 4 —
+Chaînes, dates, fichiers, log</h2>
+<h3 id="rapport-énoncé-source-5363">Énoncé (source, §53–63)</h3>
+<p>Application administrateur réseau :</p>
+<ol type="1">
+<li>menu Connexion / Déconnexion ; message de succès ;</li>
+<li>fichier <code>log.txt</code> avec date, heure et événement ;</li>
+<li>parties progressives : connexion/déconnexion + log ; création de
+compte ; fichier <code>user.txt</code> ;</li>
+<li>application « Tesla » : saisir les informations d'un client (nom,
+prénom, date de naissance, adresse, ville), les stocker dans un fichier
+texte/CSV, générer un fichier de félicitations si la date de naissance
+coïncide avec le jour, avec le nom de l'entreprise ;</li>
+<li>améliorer avec des regex : noms/adresse/ville = chaînes, date au
+format <code>JJ/MM/AAAA</code>.</li>
+</ol>
+<h3 id="rapport-solution-proposée-squelette-non-testée">Solution
+proposée (squelette, non testée)</h3>
+<pre class="java"><code>import java.io.*;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
+
+public class Ex4Log {
+    private static final DateTimeFormatter FMT =
+            DateTimeFormatter.ofPattern(&quot;dd/MM/yyyy HH:mm:ss&quot;);
+
+    static void ecrire(String fichier, String ligne) {
+        try (PrintWriter out = new PrintWriter(
+                new FileWriter(fichier, true))) {
+            out.println(ligne);
+        } catch (IOException e) {
+            System.err.println(&quot;Erreur fichier : &quot; + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String utilisateur = &quot;anonyme&quot;;
+        boolean connecte = false;
+        while (true) {
+            System.out.println(&quot;1. Connexion  2. Déconnexion  3. Quitter&quot;);
+            String choix = sc.nextLine();
+            String evenement;
+            switch (choix) {
+                case &quot;1&quot; -&gt; { connecte = true; evenement = &quot;CONNEXION&quot;; }
+                case &quot;2&quot; -&gt; { connecte = false; evenement = &quot;DECONNEXION&quot;; }
+                case &quot;3&quot; -&gt; { return; }
+                default -&gt; { System.out.println(&quot;Choix invalide&quot;); continue; }
+            }
+            String horodatage = LocalDateTime.now().format(FMT);
+            ecrire(&quot;log.txt&quot;, horodatage + &quot; | &quot; + utilisateur + &quot; | &quot; + evenement);
+            System.out.println(evenement.equals(&quot;CONNEXION&quot;)
+                    ? &quot;Connexion réussie&quot; : &quot;Déconnexion réussie&quot;);
+        }
+    }
+}</code></pre>
+<p><strong>Extensions</strong> (comptes, <code>user.txt</code>,
+félicitations Tesla) : ajouter une classe <code>Client</code>
+(<code>nom</code>, <code>prenom</code>, <code>naissance</code>,
+<code>adresse</code>, <code>ville</code>), les contrôles regex :</p>
+<ul>
+<li>nom/prénom/ville : <code>^[\\p{L}][\\p{L} -]*$</code> ;</li>
+<li>date : <code>^(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}$</code>
+puis validation <code>LocalDate</code>.</li>
+</ul>
+<p>Comparaison anniversaire :
+<code>naissance.getDayOfMonth() == LocalDate.now().getDayOfMonth()</code>
+et même mois.</p>
+<h3 id="rapport-état-et-vérification-3">État et vérification</h3>
+<ul>
+<li><strong>Partiel</strong> : le squelette couvre les parties 1–3 ; les
+parties Tesla/comptes sont des pistes.</li>
+<li>Aucun code de cet exercice n'a été exécuté dans cette passe. Un
+ancien brouillon existe dans
+<code>java-revision-site-20261219-111142/solutions/td1/Ex4Log.java</code>
+; il n'est pas vérifié.</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-5--héritage--redéfinition--interface-crashable">Exercice
+5 — Héritage / redéfinition / interface (<code>Crashable</code>)</h2>
+<h3 id="rapport-énoncé-source-6668">Énoncé (source, §66–68)</h3>
+<p>Proposer le code Java du diagramme de classes fourni en image.</p>
+<h3
+id="rapport-lecture-de-limage-source-inspection-visuelle-de-wordmediaimage1png">Lecture
+de l'image source (inspection visuelle de
+<code>word/media/image1.png</code>)</h3>
+<p>Le diagramme contient :</p>
+<ul>
+<li><code>Voiture</code> : <code>estDemare: boolean</code>,
+<code>puissance: int</code>, <code>vitesse: double</code> ;
+<code>Voiture()</code>, <code>Voiture(int)</code>,
+<code>getPuissance()</code>, <code>getVitesse()</code>,
+<code>isDemare()</code>, <code>demare(boolean)</code>,
+<code>setVitesse(double)</code>, <code>crash()</code> ;</li>
+<li><code>VehiculePrioritaire</code> hérite de <code>Voiture</code> :
+<code>gyrophare: boolean</code>, <code>isGyrophare()</code>,
+<code>setGyrophare(boolean)</code> ;</li>
+<li><code>Ambulance</code> hérite de <code>VehiculePrioritaire</code> :
+<code>malade: String</code>, <code>getMalade()</code>,
+<code>setMalade(String)</code> ;</li>
+<li>interface <code>«interface» Crashable</code> : <code>crash()</code>
+;</li>
+<li><code>Voiture</code> et <code>Avion</code> réalisent
+(<code>implements</code>) <code>Crashable</code> ;</li>
+<li><code>Avion</code> : <code># altitude: int</code>,
+<code>vol()</code> ;</li>
+<li><code>Planeur</code> et <code>Jet</code> héritent
+d'<code>Avion</code>.</li>
+</ul>
+<p><strong>Inspection demandée par l'utilisateur</strong> :
+<code>Crashable</code> est réalisée par <code>Voiture</code> et
+<code>Avion</code> ; <code>Planeur</code> et <code>Jet</code> sont des
+sous-classes. Le diagramme source ne contient <strong>aucune</strong>
+association d'héritage entre <code>Voiture</code> et <code>Avion</code>
+: ce sont deux réalisations distinctes de l'interface.</p>
+<h3 id="rapport-solution-proposée-squelette">Solution proposée
+(squelette)</h3>
+<pre class="java"><code>interface Crashable { void crash(); }
+
+class Voiture implements Crashable {
+    private boolean estDemare;
+    private int puissance;
+    private double vitesse;
+
+    public Voiture() { this(0); }
+    public Voiture(int puissance) { this.puissance = puissance; }
+
+    public int getPuissance() { return puissance; }
+    public double getVitesse() { return vitesse; }
+    public boolean isDemare() { return estDemare; }
+    public void demare(boolean d) { estDemare = d; }
+    public void setVitesse(double v) { vitesse = v; }
+
+    @Override public void crash() {
+        estDemare = false;
+        vitesse = 0;
+        System.out.println(&quot;Crash de la voiture&quot;);
+    }
+}
+
+class VehiculePrioritaire extends Voiture {
+    private boolean gyrophare;
+    public boolean isGyrophare() { return gyrophare; }
+    public void setGyrophare(boolean g) { gyrophare = g; }
+}
+
+class Ambulance extends VehiculePrioritaire {
+    private String malade;
+    public String getMalade() { return malade; }
+    public void setMalade(String m) { malade = m; }
+}
+
+class Avion implements Crashable {
+    protected int altitude;
+    public void vol() { altitude += 100; }
+    @Override public void crash() {
+        altitude = 0;
+        System.out.println(&quot;Crash de l&#39;avion&quot;);
+    }
+}
+
+class Planeur extends Avion { }
+class Jet extends Avion { }</code></pre>
+<p><strong>Point de conception</strong> : <code>crash()</code> est
+déclarée dans l'interface et redéfinie dans les classes qui
+l'implémentent. <code>VehiculePrioritaire</code> et
+<code>Ambulance</code> héritent de <code>Voiture</code> et donc aussi de
+<code>crash()</code>.</p>
+<h3 id="rapport-état-et-vérification-4">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex5Crashable.java</code>,
+<strong>compilée et exécutée avec succès</strong> (JDK 26).</li>
+<li>Le diagramme source est la seule référence de structure ; le code
+ci-dessus en est une proposition directe. La sortie vérifiée montre
+<code>Jet</code> et <code>Planeur</code> traités comme des avions
+(héritage d'<code>Avion</code>).</li>
+</ul>
+<hr />
+<h2 id="rapport-exercice-6--héritage--redéfinition-elu">Exercice 6 —
+Héritage / redéfinition (<code>Elu</code>)</h2>
+<h3 id="rapport-énoncé-source-6985">Énoncé (source, §69–85)</h3>
+<p>À partir de <code>Personne</code> (<code>nom</code>,
+<code>prenom</code>, <code>compteBancaire</code>,
+<code>addSous(int)</code>), écrire :</p>
+<ol type="1">
+<li><code>Elu</code> : une personne avec un ensemble d'assistants
+(<code>Personne</code>), qui peut embaucher/licencier et répartir
+équitablement une dotation sur leurs comptes ;</li>
+<li><code>EluMafieux</code> : n'embauche que les personnes portant le
+même nom que lui ; répartit équitablement ;</li>
+<li><code>EluEconome</code> : chaque assistant reçoit au plus 3000 DH,
+le reste n'est pas dépensé ;</li>
+<li><code>EluEscroc</code> : a un compte en Suisse ; embauche qui il
+veut ; chaque assistant reçoit au plus 3000 DH, le reste va sur son
+compte suisse.</li>
+</ol>
+<h3 id="rapport-solution-proposée-2">Solution proposée</h3>
+<pre class="java"><code>import java.util.*;
+
+class Personne {
+    String nom, prenom;
+    int compteBancaire;
+    Personne(String nom, String prenom) {
+        this.nom = nom; this.prenom = prenom; this.compteBancaire = 0;
+    }
+    void addSous(int montant) { compteBancaire += montant; }
+}
+
+class Elu extends Personne {
+    protected List&lt;Personne&gt; assistants = new ArrayList&lt;&gt;();
+    Elu(String nom, String prenom) { super(nom, prenom); }
+
+    public void embaucher(Personne p) { assistants.add(p); }
+    public void licencier(Personne p) { assistants.remove(p); }
+
+    public void verserDotation(int somme) {
+        if (assistants.isEmpty()) return;
+        int part = somme / assistants.size();
+        for (Personne p : assistants) p.addSous(part);
+    }
+}
+
+class EluMafieux extends Elu {
+    EluMafieux(String nom, String prenom) { super(nom, prenom); }
+    @Override public void embaucher(Personne p) {
+        if (nom.equals(p.nom)) super.embaucher(p);
+    }
+}
+
+class EluEconome extends Elu {
+    EluEconome(String nom, String prenom) { super(nom, prenom); }
+    @Override public void verserDotation(int somme) {
+        if (assistants.isEmpty()) return;
+        int part = Math.min(3000, somme / assistants.size());
+        for (Personne p : assistants) p.addSous(part);
+    }
+}
+
+class EluEscroc extends Elu {
+    private int compteSuisse;
+    EluEscroc(String nom, String prenom) { super(nom, prenom); }
+    @Override public void verserDotation(int somme) {
+        if (assistants.isEmpty()) { compteSuisse += somme; return; }
+        int part = Math.min(3000, somme / assistants.size());
+        int distribue = 0;
+        for (Personne p : assistants) { p.addSous(part); distribue += part; }
+        compteSuisse += somme - distribue;
+    }
+    public int getCompteSuisse() { return compteSuisse; }
+}</code></pre>
+<p><strong>Polymorphisme</strong> :
+<code>Elu e = new EluMafieux(...); e.embaucher(...)</code> appelle la
+version redéfinie. C'est le point clé de l'énoncé (« manipuler comme des
+élus normaux »).</p>
+<h3 id="rapport-état-et-vérification-5">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex6Elus.java</code>, <strong>compilée et
+exécutée avec succès</strong> (JDK 26) : deux assistants reçoivent 500
+chacun pour une dotation de 1000.</li>
+<li>Les règles de répartition (part entière, reste) sont une
+interprétation : l'énoncé ne précise pas le traitement des
+arrondis.</li>
+</ul>
+<hr />
+<h2 id="rapport-exercice-7--cahier-des-charges-compte-bancaire">Exercice
+7 — Cahier des charges <code>Compte</code> bancaire</h2>
+<h3 id="rapport-énoncé-source-87137">Énoncé (source, §87–137)</h3>
+<p>Classe <code>Compte</code> : numéro unique auto-attribué (n+1),
+titulaire non modifiable, solde en dirhams (positif, nul ou négatif),
+découvert maximal, débit maximal, créditer, débiter, virement,
+consultation. Contraintes : solde ≥ -découvert max ; un retrait ≤ débit
+max ; constructeur avec nom seul (solde 0, découvert 800, débit 1000) ou
+valeurs explicites ; affichage complet. Phases : 1) spécification +
+diagrammes + implémentation + test ; 2) menu agent + contrôles regex ;
+3) journaux transaction/événement + exceptions ; 4) fichier bilan
+(clients, opérations OK/KO par catégorie).</p>
+<h3 id="rapport-spécification-proposée">Spécification proposée</h3>
+<pre class="text"><code>Compte
+- numero: int            (unique, attribué par la banque, non modifiable)
+- titulaire: String      (non modifiable après création)
+- solde: double
+- decouvertMax: double
+- debitMax: double
+- static compteur: int   (numérotation n+1)
+
++ Compte(titulaire)
++ Compte(titulaire, solde, debitMax, decouvertMax)
++ crediter(montant)      // montant &gt; 0 ; solde += montant
++ debiter(montant)       // montant &gt; 0 ; montant &lt;= debitMax ; solde - montant &gt;= -decouvertMax
++ virer(Compte dest, montant)
++ estADecouvert(): boolean
++ debitAutorise(): double // min(debitMax, solde + decouvertMax)
++ getNumero(), getTitulaire(), getSolde(), getDecouvertMax(), getDebitMax()
++ toString()</code></pre>
+<p><strong>Invariants</strong> : <code>solde &gt;= -decouvertMax</code>
+; <code>numero</code> unique et positif ; <code>titulaire</code> non nul
+et non modifiable ; montants d'opération strictement positifs.</p>
+<p><strong>Exceptions proposées</strong> :
+<code>MontantInvalideException</code>,
+<code>DebitDepasseException</code>,
+<code>SoldeInsuffisantException</code>,
+<code>CompteIntrouvableException</code>.</p>
+<p><strong>Journal</strong> :</p>
+<ul>
+<li><code>transaction.log</code> : date, numéro, titulaire, nature,
+montant, résultat ;</li>
+<li><code>evenements.log</code> : opérations refusées avec le motif
+;</li>
+<li><code>bilan.txt</code> : totaux (clients, opérations, OK, KO par
+catégorie).</li>
+</ul>
+<h3 id="rapport-état-et-vérification-6">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex7Compte.java</code>, <strong>compilée
+et exécutée avec succès</strong> (JDK 26) : crédit, débit, virement et
+consultation du découvert fonctionnent sur les scénarios du
+<code>main</code>.</li>
+<li>Les phases 2 à 4 (menu, regex, journaux, exceptions, bilan) ne sont
+pas garanties complètes dans ce fichier ; les traiter comme
+<strong>partielles</strong> malgré la compilation réussie.</li>
+<li>Tout code de journalisation proposé doit être testé avec un
+répertoire d'écriture autorisé.</li>
+</ul>
+<hr />
+<h2 id="rapport-exercice-8--cahier-des-charges-concessionnaire">Exercice
+8 — Cahier des charges concessionnaire</h2>
+<h3 id="rapport-énoncé-source-139197">Énoncé (source, §139–197)</h3>
+<p>Application de gestion d'un atelier de maintenance. Entités :
+<code>Voiture</code> (id auto-incrémenté, marque, matricule, date de
+production, prix HT), client (id auto, code client, nom, prénom, date de
+naissance, genre), opération de maintenance (code client, matricule,
+dates, nature, montant TTC avec TVA 20 %, mode de paiement
+CASH/CARTE/CHEQUE, agent). Conception demandée (acteurs, cas
+d'utilisation, classes, diagrammes), implémentation avec constructeurs,
+getters/setters, <code>toString</code>, <code>affiche</code>, test, puis
+méthodes <code>MCheck</code> (montants par mois), <code>QCheck</code>
+(quantité par mois), <code>Prime</code> (meilleur agent : 2000 DH),
+héritage/classes abstraites par marque (PORSCHE, FERRARI, MERCEDES,
+MASERATI), regex et exceptions.</p>
+<h3 id="rapport-proposition-de-conception-non-exécutée-1">Proposition de
+conception (non exécutée)</h3>
+<p><strong>Acteurs</strong> : Technicien/Agent de maintenance, Directeur
+d'agence, Client (accueil). <strong>Cas d'utilisation</strong> :
+accueillir client, saisir voiture, saisir opération, consulter tableau
+de bord, calculer primes, éditer facture. <strong>Classes</strong> :</p>
+<ul>
+<li><code>Personne</code> (id, nom, prénom, dateNaissance, genre) ;</li>
+<li><code>Client extends Personne</code> (codeClient) ;</li>
+<li><code>AgentMaintenance extends Personne</code> (codeAgent, salaire)
+;</li>
+<li><code>Voiture</code> (id, marque, matricule, dateProduction, prixHT)
+;</li>
+<li><code>Marque</code> (abstraite) et <code>Porsche</code>,
+<code>Ferrari</code>, <code>Mercedes</code>, <code>Maserati</code>
+(caractéristiques propres, ex. coefficient de maintenance) ;</li>
+<li><code>Maintenance</code> (id, client, voiture, dateEntree,
+dateSortie, nature, montantTTC, modePaiement, agent) ;</li>
+<li><code>Atelier</code> (collections de clients, voitures,
+maintenances) avec <code>MCheck(mois)</code>, <code>QCheck(mois)</code>,
+<code>Prime(mois)</code>.</li>
+</ul>
+<p><strong>Associations</strong> : <code>Client 1 --- * Voiture</code>
+(ou <em>..</em>), <code>Client 1 --- * Maintenance</code>,
+<code>Voiture 1 --- * Maintenance</code>,
+<code>AgentMaintenance 1 --- * Maintenance</code>.</p>
+<p><strong>Méthodes de gestion</strong> :</p>
+<pre class="java"><code>double MCheck(int mois) {   // somme des montants TTC du mois
+    return maintenances.stream()
+        .filter(m -&gt; m.getDateSortie().getMonthValue() == mois)
+        .mapToDouble(Maintenance::getMontantTTC).sum();
+}
+long QCheck(int mois) {
+    return maintenances.stream()
+        .filter(m -&gt; m.getDateSortie().getMonthValue() == mois).count();
+}
+AgentMaintenance prime(int mois) { // agent avec le plus d&#39;opérations
+    return maintenances.stream()
+        .filter(m -&gt; m.getDateSortie().getMonthValue() == mois)
+        .collect(java.util.stream.Collectors.groupingBy(
+            Maintenance::getAgent, java.util.stream.Collectors.counting()))
+        .entrySet().stream().max(java.util.Map.Entry.comparingByValue())
+        .map(java.util.Map.Entry::getKey).orElse(null);
+}</code></pre>
+<h3 id="rapport-état-et-vérification-7">État et vérification</h3>
+<ul>
+<li><strong>Non traité</strong> : conception proposée, aucune
+implémentation complète. Les méthodes ci-dessus sont des esquisses non
+compilées.</li>
+<li>Diagrammes : propositions de l'auteur.</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-9--cahier-des-charges-agence-de-voyage">Exercice 9
+— Cahier des charges agence de voyage</h2>
+<h3 id="rapport-énoncé-source-199238">Énoncé (source, §199–238)</h3>
+<p>Compte rendu de réunion : le service commercial veut une application
+pour :</p>
+<ul>
+<li>créer des clients (nom, âge, genre, formule, destination, CIN +
+expiration, passeport alphanumérique 8 caractères + expiration) ;</li>
+<li>saisir des formules (référence numérique, description, ville, dates
+aller/retour, prix TTC/personne) ;</li>
+<li>saisir la satisfaction des clients (note 1–5, retour texte).
+Questions : conception (acteurs, cas d'utilisation, classes, diagrammes)
+; implémentation 1 (<code>Client</code>, <code>Formule</code>,
+<code>Satisfaction</code> avec constructeurs défaut/arguments/copie,
+getters/setters, <code>toString</code>, <code>affiche</code>, test) ;
+implémentation 2 (authentification : interface <code>Personne</code>
+avec <code>checkLogin()</code>, classe <code>Personnel</code> avec
+<code>login</code>, <code>password</code>, <code>nom</code>,
+constructeur avec arguments, message d'erreur si incorrect) ; version
+avec <strong>exception</strong> au lieu de l'interface.</li>
+</ul>
+<h3 id="rapport-proposition-de-conception-non-exécutée-2">Proposition de
+conception (non exécutée)</h3>
+<p><strong>Acteurs</strong> : Responsable prospection, Responsable
+qualité, Chef de service (personnel authentifié).
+<strong>Classes</strong> : <code>Personne</code> (interface ou
+abstraite), <code>Client extends Personne</code> (nom, age, genre,
+formule, destination, cin, expirationCIN, passeport,
+expirationPasseport), <code>Formule</code> (reference, description,
+ville, dateAller, dateRetour, prixTTC), <code>Satisfaction</code>
+(client, note 1..5, retour), <code>Personnel implements Personne</code>
+(login, password, nom), <code>Agence</code> (collections).
+<strong>Validation</strong> : passeport <code>^[A-Za-z0-9]{8}$</code> ;
+note entre 1 et 5 ; dates cohérentes. <strong>Exception
+proposée</strong> :</p>
+<pre class="java"><code>class LoginIncorrectException extends Exception {
+    LoginIncorrectException(String m) { super(m); }
+}
+class Personnel {
+    private String login, password, nom;
+    Personnel(String login, String password, String nom) {
+        this.login = login; this.password = password; this.nom = nom;
+    }
+    void checkLogin(String l, String p) throws LoginIncorrectException {
+        if (!login.equals(l) || !password.equals(p))
+            throw new LoginIncorrectException(&quot;Login ou mot de passe incorrect&quot;);
+    }
+}</code></pre>
+<h3 id="rapport-état-et-vérification-8">État et vérification</h3>
+<ul>
+<li><strong>Non traité</strong> : conception + extraits de code
+seulement.</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-10--cahier-des-charges-cabinet-de-recrutement">Exercice
+10 — Cahier des charges cabinet de recrutement</h2>
+<h3 id="rapport-énoncé-source-240260">Énoncé (source, §240–260)</h3>
+<p>Application de gestion et d'analyse d'annonces d'emploi :</p>
+<ul>
+<li>saisir des référentiels de compétences SoftSkills et HardSkills dans
+deux fichiers texte, avec contrôle de saisie (normalisation
+<code>Java</code>/<code>java</code>/<code>JAVA</code>, fautes de frappe)
+;</li>
+<li>saisir des offres d'emploi dans <code>Offre.txt</code> (numéro,
+entreprise, date, softskill, hardskill) avec contrôle de la date et des
+compétences ;</li>
+<li>analyser les offres : nombre par compétence, fichier
+<code>analyse.txt</code> au format
+<code>Nom de la compétence | Type | Nombre d'offres</code> ;</li>
+<li>calculer min, max, moyenne et médiane des compétences demandées,
+puis refaire ces méthodes avec des bibliothèques. Conception : cas
+d'utilisation, classes, séquence, cas de test unitaires.</li>
+</ul>
+<h3 id="rapport-proposition-de-conception-non-exécutée-3">Proposition de
+conception (non exécutée)</h3>
+<p><strong>Classes</strong> :</p>
+<ul>
+<li><code>Competence</code> (nom, type
+<code>SOFT</code>/<code>HARD</code>) ;</li>
+<li><code>Offre</code> (numero, entreprise, date, softSkill, hardSkill)
+;</li>
+<li><code>Referentiel</code> (ensembles de compétences, normalisation et
+validation) ;</li>
+<li><code>Analyse</code> (comptage par compétence, statistiques) ;</li>
+<li><code>FichierService</code> (lecture/écriture, regex).</li>
+</ul>
+<p><strong>Contrôles proposés</strong> :</p>
+<ul>
+<li>date : <code>^(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}$</code>
++ validation <code>LocalDate</code> ;</li>
+<li>compétence normalisée : <code>trim</code>, suppression des espaces
+multiples, <code>equalsIgnoreCase</code> contre le référentiel ;</li>
+<li>offre : numéro entier &gt; 0, entreprise non vide, compétences
+présentes dans le référentiel.</li>
+</ul>
+<p><strong>Statistiques</strong> : sur la liste des nombres d'offres par
+compétence, <code>min</code>, <code>max</code>, moyenne, médiane (tri
+puis milieu, ou moyenne des deux milieux si pair). Proposition
+d'implémentation :</p>
+<pre class="java"><code>static double mediane(java.util.List&lt;Integer&gt; valeurs) {
+    if (valeurs.isEmpty()) return 0;
+    java.util.List&lt;Integer&gt; v = new java.util.ArrayList&lt;&gt;(valeurs);
+    java.util.Collections.sort(v);
+    int n = v.size();
+    return (n % 2 == 1) ? v.get(n / 2) : (v.get(n / 2 - 1) + v.get(n / 2)) / 2.0;
+}</code></pre>
+<h3 id="rapport-état-et-vérification-9">État et vérification</h3>
+<ul>
+<li><strong>Non traité</strong> : conception et esquisses seulement ;
+aucune gestion de fichiers complète.</li>
+<li>Aucun test unitaire n'a été écrit dans cette passe.</li>
+</ul>
+<hr />
+<h2 id="rapport-bilan-td1">Bilan TD1</h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Constat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corrigés officiels</td>
+<td><strong>aucun</strong> dans les sources</td>
+</tr>
+<tr>
+<td>Solutions complètes existantes</td>
+<td>Ex.1, 3, 5, 6, 7 (fichiers Java <strong>compilés et
+exécutés</strong> sous JDK 26 ; voir
+<code>build/rapport_verification.txt</code>)</td>
+</tr>
+<tr>
+<td>Exercices seulement conçus</td>
+<td>Ex.2, 8, 9, 10</td>
+</tr>
+<tr>
+<td>Exercice partiel</td>
+<td>Ex.4 (squelette)</td>
+</tr>
+<tr>
+<td>Image source</td>
+<td>Ex.5 : diagramme UML lu (voir section)</td>
+</tr>
+<tr>
+<td>À faire avant publication</td>
+<td>compiler et exécuter chaque solution, ajouter des tests</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Statuts</h3><p><code>OK</code> : solution compilée et exécutée sous JDK 26 dans la passe v2. <code>PARTIEL</code> : pistes ou code incomplet. <code>CONCEPTION</code> : pas de code.</p><p>Aucun corrigé officiel n'existe dans les sources.</p></div>
+    <div class="source-box"><h3>Corrections</h3><p><strong>aucune correction</strong> dans la fiche mobile.</p><p>Les solutions sont des propositions pédagogiques.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/td/TD1-revision-mobile.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/td/TD1.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/TD1-revision-mobile.pdf">PDF mobile (édition claire)</a> — 11 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Les exercices GUI/JDBC/scraping ne sont pas exécutés ; certains exercices restent en conception.
+  Le PDF provient de l'édition claire mobile, pas d'une relecture des énoncés originaux.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-20.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 20</span></a><a class="next" href="td2.html"><span class="dir">Suivant →</span><span class="ttl">TD2 · Révision</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

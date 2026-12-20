@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du TD2 : fiche, flashcards, rapport détaillé et PDF.">
+<meta name="color-scheme" content="light">
+<title>TD2 · Révision mobile — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>TD2</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Travaux dirigés · TD2</span>
+  <h1>TD2 · Révision</h1>
+  <p class="lead">Fiche mobile, flashcards, rapport détaillé et PDF du TD2.
+  Aucun corrigé officiel n'existe : les solutions sont proposées.</p>
+  <div class="badge-row">
+    <span class="badge verify">6 cartes interactives</span>
+    <span class="badge neutral">Solutions proposées uniquement</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/TD2-revision-mobile.pdf">PDF mobile · 8 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du TD2, copié depuis
+  <code>akari-java-mobile-chapitres/sources/TD2-revision-mobile.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><p><strong>Source</strong> : <code>Java - TD2.docx</code> (7 exercices,
+aucune image) · analyse détaillée :
+<code>akari-java-v2-docs/td/TD2.md</code>.</p>
+<blockquote>
+<p><strong>Lecture</strong> : aucun corrigé officiel n'existe. Les
+solutions sont <strong>proposées</strong>. <code>OK</code> = fichier
+Java compilé et exécuté (JDK 26) ; <code>CONCEPTION</code> = pas de code
+exécutable. Les exercices 5 à 7 dépendent de Swing, JDBC et de
+bibliothèques externes absentes du cours fourni.</p>
+</blockquote>
+<h2 id="fiche-ex-1--voiture-et-sa-pile-interne">Ex. 1 ·
+<code>Voiture</code> et sa pile interne</h2>
+<ul>
+<li><code>Voiture</code> contient une classe interne
+<code>Pile</code>.</li>
+<li><code>roule(int n)</code> consomme des unités ; un compteur suit les
+unités consommées.</li>
+<li>Pile vide ⇒ la voiture s'arrête.</li>
+<li>Seule <code>Voiture</code> est visible en UML : la pile est
+interne.</li>
+<li><strong>Statut : OK</strong>
+(<code>Ex1VoiturePile.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-2--courst-générique">Ex. 2 ·
+<code>Cours&lt;T&gt;</code> générique</h2>
+<ul>
+<li>Classe générique <code>Cours&lt;T&gt;</code> ; classe interne
+<code>Etudiant</code> avec <code>id</code> de type <code>T</code> et
+<code>nom</code>.</li>
+<li>Collection <code>ArrayList&lt;Etudiant&gt;</code>.</li>
+<li>Méthodes : <code>ajouterEtudiant(T id, String nom)</code>,
+<code>afficherEtudiants()</code>,
+<code>supprimerEtudiant(T id)</code>.</li>
+<li>Comparer avec <code>equals</code>, pas <code>==</code> ;
+<code>T</code> ne peut pas être un primitif.</li>
+<li><strong>Statut : OK</strong> (<code>Ex2Cours.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-3--eleve-et-moyenne-en-o1">Ex. 3 · <code>Eleve</code>
+et moyenne en O(1)</h2>
+<ul>
+<li>Attributs : <code>nom</code>,
+<code>ArrayList&lt;Integer&gt; listeNotes</code>,
+<code>moyenne</code>.</li>
+<li>Un constructeur qui n'initialise que le nom.</li>
+<li><code>ajouterNote(int)</code> : borne 0..20, met à jour la moyenne
+<strong>sans reparcourir</strong> la liste.</li>
+<li>Astuce : maintenir <code>somme</code> et <code>nombre</code> ;
+<code>moyenne = somme / nombre</code> (0 si aucune note).</li>
+<li><code>toString</code> du type <code>Sophie (12.25)</code>.</li>
+<li>Question 4 : <code>Eleve extends Personne</code> ; question 5 :
+exceptions.</li>
+<li><strong>Statut : OK</strong> (<code>Ex3Eleve.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-4--bibliotheque">Ex. 4 · <code>Bibliotheque</code></h2>
+<ul>
+<li><code>HashMap&lt;String, ArrayList&lt;Livre&gt;&gt;</code> :
+catégorie → livres.</li>
+<li>Classe interne <code>Livre</code> : <code>titre</code>,
+<code>auteur</code>, <code>annee</code>.</li>
+<li><code>ajouterLivre</code> crée la catégorie si absente
+(<code>computeIfAbsent</code>).</li>
+<li><code>afficherLivres</code>, <code>supprimerLivre</code>
+(<code>removeIf</code>), <code>trierLivresParAnnee</code>
+(<code>Comparator.comparingInt</code>).</li>
+<li><strong>Statut : OK</strong>
+(<code>Ex4Bibliotheque.java</code>).</li>
+</ul>
+<h2 id="fiche-ex-5--étudiants--gui-jdbc-scraping">Ex. 5 · Étudiants :
+GUI, JDBC, scraping</h2>
+<ul>
+<li>Modèle : <code>Personne</code> → <code>Etudiant</code> (CNE, année,
+filière) ; <code>Admin</code> ; <code>DAO</code>.</li>
+<li>Login : au moins 4 caractères sans chiffre
+(<code>^[A-Za-z]{4,}$</code>).</li>
+<li>Mot de passe : 8 symboles min., première majuscule, reste
+alphanumérique, finit par <code>#</code>
+(<code>^[A-Z][A-Za-z0-9]{6,}#$</code>).</li>
+<li>Date <code>JJ/MM/AAAA</code> + validation réelle ; nom/prénom
+alphabétiques ; CNE entier ; année 1..5.</li>
+<li>GUI Swing : saisie, connexion, menu, <code>JTable</code> ; base :
+<code>PreparedStatement</code>, <code>try-with-resources</code>.</li>
+<li><strong>Statut : CONCEPTION</strong> (non exécuté ; Swing/JDBC
+absents du cours).</li>
+</ul>
+<h2 id="fiche-ex-6--scraping-de-googlecom">Ex. 6 · Scraping de
+google.com</h2>
+<ul>
+<li>Récupérer le titre et les <code>href</code> des balises
+<code>&lt;a&gt;</code>.</li>
+<li>Outils : <code>HttpClient</code> (Java 11) ou Jsoup ; parser le
+HTML.</li>
+<li>GUI : champ URL + bouton ; table <code>Scrapping</code> en base ;
+réaffichage en tableau.</li>
+<li>Contraintes : HTML dynamique, blocage possible, respect de
+<code>robots.txt</code> et des conditions d'utilisation.</li>
+<li><strong>Statut : CONCEPTION</strong> (non exécuté ; dépend du réseau
+et d'une bibliothèque externe).</li>
+</ul>
+<h2 id="fiche-ex-7--données-climat">Ex. 7 · Données climat</h2>
+<ul>
+<li><code>Climat</code> : ressenti, vent, humidité, UV, nuages, pluie,
+état, date/heure.</li>
+<li>ETL : <code>Extract</code> (weather.com), <code>Transform</code>
+(formatage, setters), <code>Loading</code> (base, table
+<code>Climat</code>).</li>
+<li>GUI : ville, date, lancer, compte rendu, chargement,
+<code>JTable</code>.</li>
+<li><code>Visu</code> : courbe chronologique avec JFreeChart.</li>
+<li><strong>Statut : CONCEPTION</strong> (non exécuté ; dépend de
+weather.com, JDBC et JFreeChart).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">6 cartes sur les exercices du TD2, rédigées à partir de la fiche et du rapport.</p>
+  <div class="fc" data-deck="td2" aria-label="Flashcards du TD2">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 6</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 6 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que fait l&#x27;Ex. 2 sur les génériques ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Une classe <code>Cours&lt;T&gt;</code> avec une classe interne <code>Etudiant</code> (<code>id</code> de type T, <code>nom</code>), une <code>ArrayList</code>, et <code>ajouterEtudiant</code>, <code>afficherEtudiants</code>, <code>supprimerEtudiant</code> ; comparer avec <code>equals</code>, et T ne peut pas être un primitif.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Comment l&#x27;Ex. 3 calcule-t-il la moyenne en O(1) ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>En maintenant une somme et un nombre de notes : <code>ajouterNote</code> borne 0..20 et met à jour la moyenne sans reparcourir la liste ; 0 si aucune note.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quel choix de structure pour la bibliothèque de l&#x27;Ex. 4 ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>HashMap&lt;String, ArrayList&lt;Livre&gt;&gt;</code> (catégorie → livres), avec <code>computeIfAbsent</code>, <code>removeIf</code> et <code>Comparator.comparingInt</code> pour trier par année.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi les Ex. 5 à 7 ne sont-ils pas exécutés ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Ils dépendent de Swing, JDBC, du scraping et de JFreeChart, absents du cours fourni et non disponibles ici : statut CONCEPTION, pas de code vérifié.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quel regex de mot de passe l&#x27;Ex. 5 propose-t-il ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>^[A-Z][A-Za-z0-9]{6,}#$</code> : première majuscule, au moins 8 symboles au total, reste alphanumérique, finit par <code>#</code> ; le login suit <code>^[A-Za-z]{4,}$</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle est la limite générale des TD ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Aucun corrigé officiel n&#x27;existe ; les solutions sont proposées, les statuts OK/PARTIEL/CONCEPTION sont repris, et les exercices GUI/JDBC/scraping ne sont pas vérifiés.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Que fait l&#x27;Ex. 2 sur les génériques ?</summary><p>Une classe <code>Cours&lt;T&gt;</code> avec une classe interne <code>Etudiant</code> (<code>id</code> de type T, <code>nom</code>), une <code>ArrayList</code>, et <code>ajouterEtudiant</code>, <code>afficherEtudiants</code>, <code>supprimerEtudiant</code> ; comparer avec <code>equals</code>, et T ne peut pas être un primitif.</p></details>
+<details><summary>Comment l&#x27;Ex. 3 calcule-t-il la moyenne en O(1) ?</summary><p>En maintenant une somme et un nombre de notes : <code>ajouterNote</code> borne 0..20 et met à jour la moyenne sans reparcourir la liste ; 0 si aucune note.</p></details>
+<details><summary>Quel choix de structure pour la bibliothèque de l&#x27;Ex. 4 ?</summary><p><code>HashMap&lt;String, ArrayList&lt;Livre&gt;&gt;</code> (catégorie → livres), avec <code>computeIfAbsent</code>, <code>removeIf</code> et <code>Comparator.comparingInt</code> pour trier par année.</p></details>
+<details><summary>Pourquoi les Ex. 5 à 7 ne sont-ils pas exécutés ?</summary><p>Ils dépendent de Swing, JDBC, du scraping et de JFreeChart, absents du cours fourni et non disponibles ici : statut CONCEPTION, pas de code vérifié.</p></details>
+<details><summary>Quel regex de mot de passe l&#x27;Ex. 5 propose-t-il ?</summary><p><code>^[A-Z][A-Za-z0-9]{6,}#$</code> : première majuscule, au moins 8 symboles au total, reste alphanumérique, finit par <code>#</code> ; le login suit <code>^[A-Za-z]{4,}$</code>.</p></details>
+<details><summary>Quelle est la limite générale des TD ?</summary><p>Aucun corrigé officiel n&#x27;existe ; les solutions sont proposées, les statuts OK/PARTIEL/CONCEPTION sont repris, et les exercices GUI/JDBC/scraping ne sont pas vérifiés.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Analyse exercice par exercice, copiée depuis
+  <code>akari-java-v2-docs/td/TD2.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : <code>Java - TD2.docx</code> (7 exercices,
+aucune image). <strong>Convention</strong> : « TD2 Ex. N, §k » renvoie à
+l'exercice et au paragraphe de l'extraction
+(<code>Java__TD2_dump.txt</code>). <strong>Aucun corrigé officiel
+n'existe dans les sources</strong> : toutes les solutions sont marquées
+<strong>Solution proposée</strong>. <strong>État</strong> :
+<code>complet</code> (solution existante), <code>partiel</code> (pistes
++ code incomplet), <code>non traité</code> (conception seulement).</p>
+</blockquote>
+<h2 id="rapport-synthèse">Synthèse</h2>
+<table>
+<thead>
+<tr>
+<th>Ex.</th>
+<th>Thème</th>
+<th>État</th>
+<th>Référence du code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Classe externe/interne (<code>Voiture</code> + pile)</td>
+<td>complet (solution existante)</td>
+<td><code>akari-java-course-deliverables/solutions-tests/td2/Ex1VoiturePile.java</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Générique <code>Cours&lt;T&gt;</code> + classe interne +
+collection</td>
+<td>complet (solution existante)</td>
+<td><code>.../td2/Ex2Cours.java</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Collection <code>Eleve</code> + moyenne en temps constant</td>
+<td>complet (solution existante)</td>
+<td><code>.../td2/Ex3Eleve.java</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Bibliotheque</code> : <code>HashMap</code> + classe interne +
+tri</td>
+<td>complet (solution existante)</td>
+<td><code>.../td2/Ex4Bibliotheque.java</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>GUI / JDBC / scraping (fiches étudiant)</td>
+<td>non traité (conception)</td>
+<td>aucun code</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Scraping google.com + GUI + BDD</td>
+<td>non traité (conception)</td>
+<td>aucun code</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Données climat : scraping, BDD, JFreeChart</td>
+<td>non traité (conception)</td>
+<td>aucun code</td>
+</tr>
+</tbody>
+</table>
+<p>Les fichiers de <code>solutions-tests/</code> sont des solutions
+proposées. Les neuf fichiers TD1/TD2 ont été <strong>compilés et
+exécutés avec succès</strong> sous JDK 26 dans cette passe
+(<code>akari-java-v2-docs/build/rapport_verification.txt</code>). Les
+exercices 5 à 7 exigent Swing, JDBC, un pilote de base de données, Jsoup
+et JFreeChart : ces technologies ne sont pas couvertes par le cours
+fourni (le plan les annonce mais le PPTX s'arrête à la Partie I).</p>
+<hr />
+<h2
+id="rapport-exercice-1--classe-externe--interne--voiture-et-pile">Exercice
+1 — Classe externe / interne : voiture et pile</h2>
+<h3 id="rapport-énoncé-source-05">Énoncé (source, §0–5)</h3>
+<p>Une voiture dispose d'une pile. Si la pile est vide, la voiture
+s'arrête. <code>roule(int n)</code> consomme des unités de pile ; le
+tableau de bord affiche un compteur des unités consommées. Seule la
+classe <code>Voiture</code> est visible en UML.</p>
+<h3 id="rapport-solution-proposée">Solution proposée</h3>
+<pre class="java"><code>public class Ex1VoiturePile {
+
+    static class Voiture {
+        private final Pile pile;
+        private int compteurConsomme;
+
+        Voiture(int capacite) { this.pile = new Pile(capacite); }
+
+        class Pile {   // classe interne : participe à l&#39;état de la Voiture
+            private final int[] elements;
+            private int sommet;
+            Pile(int capacite) { elements = new int[capacite]; }
+            boolean estVide() { return sommet == 0; }
+            boolean estPleine() { return sommet == elements.length; }
+            void empiler(int v) {
+                if (estPleine()) throw new IllegalStateException(&quot;Pile pleine&quot;);
+                elements[sommet++] = v;
+            }
+            int depiler() {
+                if (estVide()) throw new IllegalStateException(&quot;Pile vide&quot;);
+                return elements[--sommet];
+            }
+        }
+
+        void charger(int unites) { for (int i = 0; i &lt; unites; i++) pile.empiler(1); }
+
+        boolean roule(int n) {
+            while (n &gt; 0 &amp;&amp; !pile.estVide()) {
+                pile.depiler();
+                compteurConsomme++;
+                n--;
+            }
+            return !pile.estVide(); // la voiture s&#39;arrête si la pile est vide
+        }
+
+        int getCompteur() { return compteurConsomme; }
+    }
+
+    public static void main(String[] args) {
+        Voiture v = new Voiture(10);
+        v.charger(5);
+        System.out.println(v.roule(3) + &quot; compteur=&quot; + v.getCompteur()); // true 3
+        System.out.println(v.roule(5) + &quot; compteur=&quot; + v.getCompteur()); // false 5
+    }
+}</code></pre>
+<p><strong>UML proposé</strong> : <code>Voiture</code> contient une
+<code>Pile</code> (composition, losange noir), <code>Pile</code> est une
+classe interne ; <code>Voiture</code> a
+<code>+ roule(int): boolean</code>, <code>+ charger(int)</code>,
+<code>+ getCompteur(): int</code>.</p>
+<h3 id="rapport-état-et-vérification">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex1VoiturePile.java</code>,
+<strong>compilée et exécutée avec succès</strong> (JDK 26 ; voir
+<code>build/rapport_verification.txt</code>).</li>
+<li>Le choix « classe interne non statique » est proposé ; une classe
+interne statique fonctionnerait aussi, mais l'énoncé impose « la seule
+classe UML visible est Voiture ».</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-2--courst--classe-générique-classe-interne-collection">Exercice
+2 — <code>Cours&lt;T&gt;</code> : classe générique, classe interne,
+collection</h2>
+<h3 id="rapport-énoncé-source-628">Énoncé (source, §6–28)</h3>
+<p>Créer <code>Cours&lt;T&gt;</code> avec une classe interne
+<code>Étudiant</code> (<code>id</code> de type <code>T</code>,
+<code>nom</code> <code>String</code>), des méthodes
+<code>ajouterÉtudiant(T id, String nom)</code>,
+<code>afficherÉtudiants()</code>, <code>supprimerÉtudiant(T id)</code>,
+puis un <code>Main</code> avec des identifiants
+<code>Integer</code>.</p>
+<h3 id="rapport-solution-proposée-1">Solution proposée</h3>
+<pre class="java"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class Ex2Cours&lt;T&gt; {
+
+    class Etudiant {
+        private final T id;
+        private final String nom;
+        Etudiant(T id, String nom) { this.id = id; this.nom = nom; }
+        @Override public String toString() { return id + &quot; - &quot; + nom; }
+    }
+
+    private final List&lt;Etudiant&gt; etudiants = new ArrayList&lt;&gt;();
+
+    public void ajouterEtudiant(T id, String nom) { etudiants.add(new Etudiant(id, nom)); }
+
+    public void afficherEtudiants() {
+        if (etudiants.isEmpty()) { System.out.println(&quot;Aucun étudiant&quot;); return; }
+        for (Etudiant e : etudiants) System.out.println(e);
+    }
+
+    public void supprimerEtudiant(T id) {
+        etudiants.removeIf(e -&gt; e.id.equals(id));
+    }
+
+    public static void main(String[] args) {
+        Cours&lt;Integer&gt; c = new Cours&lt;&gt;();
+        c.ajouterEtudiant(1, &quot;Alice&quot;);
+        c.ajouterEtudiant(2, &quot;Bob&quot;);
+        c.afficherEtudiants();
+        c.supprimerEtudiant(1);
+        c.afficherEtudiants();
+    }
+}</code></pre>
+<p><strong>Points clés</strong> : <code>T</code> ne peut pas être un
+primitif ; <code>id.equals(...)</code> et non <code>==</code> ; la
+classe interne <code>Etudiant</code> peut accéder au paramètre de type
+<code>T</code> de la classe externe.</p>
+<h3 id="rapport-état-et-vérification-1">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex2Cours.java</code>, <strong>compilée et
+exécutée avec succès</strong> (JDK 26 ; voir
+<code>build/rapport_verification.txt</code>).</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-3--eleve--collection-et-moyenne-en-temps-constant">Exercice
+3 — <code>Eleve</code> : collection et moyenne en temps constant</h2>
+<h3 id="rapport-énoncé-source-3363">Énoncé (source, §33–63)</h3>
+<p><code>Eleve</code> a <code>nom</code> (<code>String</code>),
+<code>listeNotes</code> (<code>ArrayList&lt;Integer&gt;</code>) et
+<code>moyenne</code> (<code>double</code>, toujours égale à la moyenne
+des notes ; 0 si aucune note). Un seul constructeur initialise le nom.
+Cinq méthodes : <code>getMoyenne()</code>, <code>getNom()</code>,
+<code>getListeNotes()</code>, <code>ajouterNote(int)</code> (note &lt; 0
+→ 0 ; note &gt; 20 → 20 ; mise à jour de la moyenne <strong>en temps
+constant</strong>), <code>toString()</code> (ex.
+<code>"Sophie (12.25)"</code>). Puis : diagrammes, implémentation, test,
+<code>Eleve</code> hérite de <code>Personne</code>, exceptions.</p>
+<h3 id="rapport-solution-proposée-2">Solution proposée</h3>
+<pre class="java"><code>import java.util.ArrayList;
+
+class Personne {
+    protected String nom;
+    Personne(String nom) { this.nom = nom; }
+}
+
+class Eleve extends Personne {
+    private final ArrayList&lt;Integer&gt; listeNotes = new ArrayList&lt;&gt;();
+    private double moyenne;
+    private long somme;          // optimisation : somme et nombre
+    private int nombre;
+
+    Eleve(String nom) { super(nom); }
+
+    public double getMoyenne() { return moyenne; }
+    public String getNom() { return nom; }
+    public ArrayList&lt;Integer&gt; getListeNotes() { return new ArrayList&lt;&gt;(listeNotes); }
+
+    public void ajouterNote(int note) {
+        if (note &lt; 0) note = 0;
+        if (note &gt; 20) note = 20;
+        listeNotes.add(note);
+        somme += note;
+        nombre++;
+        moyenne = (double) somme / nombre; // O(1), pas de re-parcours
+    }
+
+    @Override public String toString() {
+        return nom + &quot; (&quot; + moyenne + &quot;)&quot;;
+    }
+}</code></pre>
+<p><strong>Justification du O(1)</strong> : le support insiste sur «
+temps constant, et non proportionnel au nombre de notes ». On maintient
+<code>somme</code> et <code>nombre</code> au lieu de recalculer la
+moyenne à chaque ajout. La moyenne peut aussi être mise à jour par
+<code>moyenne = (moyenne * (nombre - 1) + note) / nombre</code>, mais la
+somme entière évite les erreurs d'arrondi cumulées.</p>
+<p><strong>Exceptions proposées</strong> (question 5) :
+<code>NoteInvalideException</code> si l'on choisit de refuser au lieu de
+borner, <code>ListeVideException</code> pour <code>getMoyenne</code> si
+la politique l'exige (le sujet impose 0, donc pas d'exception ici).</p>
+<h3 id="rapport-état-et-vérification-2">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex3Eleve.java</code>, <strong>compilée et
+exécutée avec succès</strong> (JDK 26 ; voir
+<code>build/rapport_verification.txt</code>).</li>
+<li>La version du sujet borne les notes (0..20) ; elle ne doit donc pas
+lever d'exception pour une note hors bornes, sauf choix documenté.</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-4--bibliotheque--hashmap-classe-interne-tri">Exercice
+4 — <code>Bibliotheque</code> : <code>HashMap</code>, classe interne,
+tri</h2>
+<h3 id="rapport-énoncé-source-6488">Énoncé (source, §64–88)</h3>
+<p><code>Bibliotheque</code> stocke
+<code>HashMap&lt;String, ArrayList&lt;Livre&gt;&gt;</code> (catégorie →
+livres). <code>Livre</code> interne avec <code>titre</code>,
+<code>auteur</code>, <code>annee</code>. Méthodes :
+<code>ajouterLivre(categorie, titre, auteur, annee)</code> (créer la
+catégorie si absente), <code>afficherLivres()</code>,
+<code>supprimerLivre(categorie, titre)</code>,
+<code>trierLivresParAnnee(categorie)</code>. <code>Main</code> de
+test.</p>
+<h3 id="rapport-solution-proposée-3">Solution proposée</h3>
+<pre class="java"><code>import java.util.*;
+
+public class Ex4Bibliotheque {
+
+    class Livre {
+        private final String titre, auteur;
+        private final int annee;
+        Livre(String titre, String auteur, int annee) {
+            this.titre = titre; this.auteur = auteur; this.annee = annee;
+        }
+        @Override public String toString() {
+            return titre + &quot; (&quot; + auteur + &quot;, &quot; + annee + &quot;)&quot;;
+        }
+    }
+
+    private final Map&lt;String, ArrayList&lt;Livre&gt;&gt; livres = new HashMap&lt;&gt;();
+
+    public void ajouterLivre(String categorie, String titre, String auteur, int annee) {
+        livres.computeIfAbsent(categorie, k -&gt; new ArrayList&lt;&gt;())
+              .add(new Livre(titre, auteur, annee));
+    }
+
+    public void afficherLivres() {
+        livres.forEach((cat, liste) -&gt; {
+            System.out.println(&quot;== &quot; + cat);
+            liste.forEach(System.out::println);
+        });
+    }
+
+    public void supprimerLivre(String categorie, String titre) {
+        ArrayList&lt;Livre&gt; liste = livres.get(categorie);
+        if (liste != null) liste.removeIf(l -&gt; l.titre.equals(titre));
+    }
+
+    public void trierLivresParAnnee(String categorie) {
+        ArrayList&lt;Livre&gt; liste = livres.get(categorie);
+        if (liste != null) liste.sort(Comparator.comparingInt(l -&gt; l.annee));
+    }
+
+    public static void main(String[] args) {
+        Ex4Bibliotheque b = new Ex4Bibliotheque();
+        b.ajouterLivre(&quot;Science&quot;, &quot;Java&quot;, &quot;Auteur A&quot;, 2018);
+        b.ajouterLivre(&quot;Science&quot;, &quot;Algo&quot;, &quot;Auteur B&quot;, 2010);
+        b.afficherLivres();
+        b.trierLivresParAnnee(&quot;Science&quot;);
+        b.afficherLivres();
+    }
+}</code></pre>
+<p><strong>Points clés</strong> : <code>computeIfAbsent</code> évite le
+test <code>if (liste == null)</code> ; <code>removeIf</code> évite les
+erreurs de suppression pendant un parcours ;
+<code>Comparator.comparingInt</code> trie sans écrire de
+<code>compare</code> manuel.</p>
+<h3 id="rapport-état-et-vérification-3">État et vérification</h3>
+<ul>
+<li>Solution existante : <code>Ex4Bibliotheque.java</code>,
+<strong>compilée et exécutée avec succès</strong> (JDK 26 ; voir
+<code>build/rapport_verification.txt</code>).</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-5--gui--jdbc--scraping--fiches-étudiant">Exercice 5
+— GUI / JDBC / scraping : fiches étudiant</h2>
+<h3 id="rapport-énoncé-source-89135">Énoncé (source, §89–135)</h3>
+<p>Étudiant = personne + CNE, année d'étude, filière ; personne = nom,
+prénom, date de naissance. L'administration saisit/consulte et génère un
+fichier de la liste. Conception (diagrammes), puis :</p>
+<ol type="1">
+<li>classes et méthodes, constructeurs, getters/setters,
+<code>toString</code>, <code>affiche</code>, collection, test ;</li>
+<li>authentification (créer compte/se connecter), login ≥ 4 caractères
+sans chiffre, mot de passe ≥ 8 symboles avec première majuscule, reste
+alphanumérique, dernier caractère <code>#</code> ; regex + exceptions ;
+contrôle date <code>JJ/MM/AAAA</code>, nom/prénom alphabétiques, CNE
+entier, année 1..5 ; consultation du fichier ; tests OK/KO ;</li>
+<li>interface graphique de saisie/connexion/menu ;</li>
+<li>base de données table <code>Etudiant</code> (connexion, insertion,
+consultation, génération de fichier) ;</li>
+<li>scraping d'une page d'étudiants, insertion en base, graphiques par
+année/filière.</li>
+</ol>
+<h3 id="rapport-pistes-de-conception-non-traité">Pistes de conception
+(non traité)</h3>
+<pre class="text"><code>Personne { nom: String, prenom: String, dateNaissance: LocalDate }
+Etudiant extends Personne { cne: int, annee: int, filiere: String }
+Admin { login: String, motDePasse: String }
+GestionEtudiants { List&lt;Etudiant&gt;; ajouter(); consulter(); genererFichier() }
+EtudiantDAO { Connection; insert(Etudiant); findAll() }</code></pre>
+<p><strong>Regex utiles</strong> :</p>
+<ul>
+<li>login : <code>^[A-Za-z]{4,}$</code> (4 caractères minimum, sans
+chiffre) ;</li>
+<li>mot de passe : <code>^[A-Z][A-Za-z0-9]{6,}#$</code> (au moins 8
+symboles : 1 majuscule + 6 alphanumériques + <code>#</code>) ;</li>
+<li>date : <code>^(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}$</code>
++ <code>LocalDate</code> strict ;</li>
+<li>nom/prénom : <code>^\\p{L}[\\p{L} -]*$</code> ;</li>
+<li>CNE : <code>^\\d+$</code> ; année : <code>^[1-5]$</code>.</li>
+</ul>
+<p><strong>Architecture GUI proposée</strong> : Swing
+(<code>JFrame</code>, <code>JPanel</code>, <code>JTextField</code>,
+<code>JPasswordField</code>, <code>JButton</code>, <code>JTable</code>,
+<code>DefaultTableModel</code>), contrôleurs séparés des vues.
+<strong>JDBC proposé</strong> :
+<code>DriverManager.getConnection(url, user, password)</code>,
+<code>PreparedStatement</code> (jamais de concaténation SQL),
+<code>try-with-resources</code>, <code>SQLException</code> gérée.</p>
+<h3 id="rapport-état-et-vérification-4">État et vérification</h3>
+<ul>
+<li><strong>Non traité</strong> : architecture et regex seulement.
+Aucune interface Swing ni connexion JDBC n'a été écrite ou
+exécutée.</li>
+<li>Le cours fourni ne couvre ni Swing ni JDBC (voir
+<code>cours/06-plan-evaluation.md</code>).</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-6--scraping-de-googlecom-gui-et-base-de-données">Exercice
+6 — Scraping de google.com, GUI et base de données</h2>
+<h3 id="rapport-énoncé-source-132143">Énoncé (source, §132–143)</h3>
+<p>Partie 1 : scraper google.com (titre, attributs <code>href</code> de
+chaque balise <code>&lt;a&gt;</code>) et afficher le résultat en
+console. Partie 2 : interface graphique (saisie de l'URL, bouton «
+Scrapping », affichage). Partie 3 : connexion à une base de données,
+insertion dans une table <code>Scrapping</code>, récupération et
+affichage en tableau.</p>
+<h3 id="rapport-pistes-de-conception-non-traité-1">Pistes de conception
+(non traité)</h3>
+<pre class="text"><code>Scraper { String url; Document fetch(); List&lt;Lien&gt; extraire(); }
+Lien { String titre; String href; }
+ScrapperDAO { insert(Lien); List&lt;Lien&gt; findAll(); }
+IHM { JTextField url; JButton scrapping; JTextArea / JTable }</code></pre>
+<p><strong>Technique</strong> : <code>java.net.http.HttpClient</code>
+(Java 11) ou Jsoup pour parser le HTML ;
+<code>Document.select("a[href]")</code>. <strong>Limites à
+connaître</strong> :</p>
+<ul>
+<li>google.com renvoie un HTML dynamique et peut bloquer les requêtes
+automatisées ; le résultat diffère d'un navigateur ;</li>
+<li>il faut respecter <code>robots.txt</code>, les conditions
+d'utilisation et ne pas surcharger le site ;</li>
+<li>l'exécution dépend du réseau et d'une bibliothèque externe (Jsoup),
+non disponibles dans le cours fourni.</li>
+</ul>
+<h3 id="rapport-état-et-vérification-5">État et vérification</h3>
+<ul>
+<li><strong>Non traité</strong> : aucune exécution réseau dans cette
+passe. Impossible de garantir un résultat reproductible sans
+bibliothèque ni accès réseau.</li>
+</ul>
+<hr />
+<h2
+id="rapport-exercice-7--données-climat--scraping-stockage-visualisation">Exercice
+7 — Données climat : scraping, stockage, visualisation</h2>
+<h3 id="rapport-énoncé-source-144173">Énoncé (source, §144–173)</h3>
+<p>Classe <code>Climat</code> (température ressentie, vent, humidité,
+indice UV, couverture nuageuse, pluie, état, date/heure). Classes
+<code>Extract</code> (scraping de weather.com), <code>Transform</code>
+(formatage, setters, une instance par jour/heure), <code>Loading</code>
+(stockage en base, table <code>Climat</code>), test ; interface
+graphique (ville, date, lancer le scraping, compte rendu, chargement en
+base, affichage <code>JTable</code>), puis classe <code>Visu</code> avec
+courbe chronologique et JFreeChart.</p>
+<h3 id="rapport-pistes-de-conception-non-traité-2">Pistes de conception
+(non traité)</h3>
+<pre class="text"><code>Climat { int ressenti, vent, humidite, indiceUV, nuages, pluie; String etat; LocalDateTime dateHeure; }
+Extract { Climat fetch(String ville); }
+Transform { Climat nettoyer(RawData brut); }
+Loading { void save(Climat c); List&lt;Climat&gt; read(); }
+Visu { JFreeChart courbe(List&lt;Climat&gt; donnees, String parametre); }</code></pre>
+<p><strong>IDE recommandé</strong> : séparer Extract / Transform /
+Loading (ETL) et une couche DAO. <strong>Contrôles</strong> : valeurs
+numériques positives, plage UV 0–11+, date cohérente.
+<strong>UI</strong> : <code>JTable</code> avec <code>TableModel</code>
+non éditable ; JFreeChart
+(<code>ChartFactory.createXYLineChart</code>).</p>
+<h3 id="rapport-état-et-vérification-6">État et vérification</h3>
+<ul>
+<li><strong>Non traité</strong> : conception seulement. Dépend de
+weather.com, d'une base de données et de JFreeChart, hors du cours
+fourni.</li>
+</ul>
+<hr />
+<h2 id="rapport-bilan-td2">Bilan TD2</h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Constat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corrigés officiels</td>
+<td><strong>aucun</strong> dans les sources</td>
+</tr>
+<tr>
+<td>Solutions complètes existantes</td>
+<td>Ex.1, 2, 3, 4 (fichiers Java <strong>compilés et exécutés</strong>
+sous JDK 26)</td>
+</tr>
+<tr>
+<td>Exercices non traités</td>
+<td>Ex.5, 6, 7 (GUI/JDBC/scraping)</td>
+</tr>
+<tr>
+<td>Technologies manquantes dans le cours</td>
+<td>Swing, JDBC, Jsoup, JFreeChart</td>
+</tr>
+<tr>
+<td>À faire avant publication</td>
+<td>compiler et exécuter les Ex.1–4, puis décider d'un périmètre pour
+les Ex.5–7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Statuts</h3><p><code>OK</code> : solution compilée et exécutée sous JDK 26 dans la passe v2. <code>PARTIEL</code> : pistes ou code incomplet. <code>CONCEPTION</code> : pas de code.</p><p>Aucun corrigé officiel n'existe dans les sources.</p></div>
+    <div class="source-box"><h3>Corrections</h3><p><strong>aucune correction</strong> dans la fiche mobile.</p><p>Les solutions sont des propositions pédagogiques.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/td/TD2-revision-mobile.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/td/TD2.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/TD2-revision-mobile.pdf">PDF mobile (édition claire)</a> — 8 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Les exercices GUI/JDBC/scraping ne sont pas exécutés ; certains exercices restent en conception.
+  Le PDF provient de l'édition claire mobile, pas d'une relecture des énoncés originaux.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="td1.html"><span class="dir">← Précédent</span><span class="ttl">TD1 · Révision</span></a><a class="next" href="index.html"><span class="dir">Suivant →</span><span class="ttl">Hub de révision</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

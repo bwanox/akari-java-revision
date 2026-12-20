@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 5 : fiche, flashcards, rapport et PDF (diapositives 29–54).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 5 · IDE Eclipse et premier programme — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 05</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 05 · diapositives 29–54</span>
+  <h1>Chapitre 5 · IDE Eclipse et premier programme</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 5
+  (29–54) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 29–54</span>
+    <span class="badge verify">7 cartes interactives</span>
+    <span class="badge neutral">4 corrections signalées</span>
+    <span class="badge warn">14 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/05-ide-eclipse-premier-programme.pdf">PDF mobile · 7 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/05-ide-eclipse-premier-programme.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 29–54</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/05-ide-eclipse-premier-programme.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li>Un fichier <code>.java</code> = au plus une classe publique, dont le
+nom doit correspondre au nom du fichier.</li>
+<li><code>javac</code> compile <code>.java</code> → <code>.class</code>
+; <code>java</code> exécute la classe contenant
+<code>public static void main(String[] args)</code>.</li>
+<li><code>System.out</code> est un <code>PrintStream</code> ;
+<code>System.in</code> un <code>InputStream</code> ;
+<code>System.err</code> un <code>PrintStream</code>.</li>
+<li>Eclipse distingue les erreurs de compilation (soulignées) des
+exceptions d'exécution (console).</li>
+<li>Convention : une classe commence par une majuscule ; un package est
+en minuscules.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 33) : version d'Eclipse.</strong> Photon
+(2018) n'est plus la version courante ; Eclipse publie des versions
+trimestrielles (2026-03, 2026-09…). Le cours doit être lu comme un
+tutoriel daté.</li>
+<li><strong>Correction (diapo 42) : définition d'une interface.</strong>
+Le support décrit une interface comme « un type particulier des classes,
+qui ne contiennent que les déclarations des variables et méthodes ».
+C'est incomplet depuis Java 8 : une interface peut avoir des méthodes
+<code>default</code> et <code>static</code>, et depuis Java 9 des
+méthodes <code>private</code>. Ses champs sont implicitement
+<code>public static final</code>. Voir chapitre 17.</li>
+<li><strong>Correction (diapo 54) : « une seule méthode main ».</strong>
+Une classe peut contenir plusieurs méthodes <code>main</code>
+<strong>surchargées</strong> (par exemple <code>main(int x)</code>),
+tant que la signature est différente. Le point d'entrée de la JVM est
+exactement : (code : bloc 3) Elle peut aussi être écrite
+<code>static public void main(String... args)</code> (même signature),
+ou avec <code>String[]</code>/<code>String...</code>.</li>
+<li><strong>Précision (diapo 52) :</strong> <code>main</code> est
+<code>static</code> parce que la JVM doit l'appeler sans instancier la
+classe ; <code>args</code> contient les arguments passés sur la ligne de
+commande.</li>
+<li><strong>Précision (diapo 45) :</strong>
+<code>src</code>/<code>bin</code> est l'organisation historique
+d'Eclipse. Avec Maven ou Gradle, on trouve plutôt
+<code>src/main/java</code> et <code>target/</code> ou
+<code>build/</code>.</li>
+<li><strong>Nuance (diapo 29) :</strong> « Visual Studio » n'est pas un
+IDE Java au sens strict (extension ou Visual Studio Code avec
+extensions) ; le support mélange des outils différents.</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>    public static void main(String[] args) {
+        System.out.println(&quot;Bonjour&quot;);
+    }
+    </code></pre>
+<h3 id="fiche-bloc-2">Bloc 2</h3>
+<pre class="java"><code>  public class &lt;nomclasse&gt; {
+      //Zone de déclaration des données
+      //Zone de déclaration des méthodes
+      //Zone de déclaration d&#39;autres classes
+      public static void main(String[] args) {
+          System.out.println(&quot;Bonjour&quot;);
+      }
+  }
+  </code></pre>
+<h3 id="fiche-bloc-3">Bloc 3</h3>
+<pre class="java"><code>public static void main(String[] args)</code></pre>
+<h3 id="fiche-bloc-4">Bloc 4</h3>
+<pre class="java"><code>public class Bonjour {
+    public static void main(String[] args) {
+        System.out.println(&quot;Bonjour&quot;);
+    }
+}</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 29–54 du PPTX.</li>
+<li><strong>Non examiné</strong> : 30, 31, 32, 35, 38, 39, 40, 43, 44,
+46, 48, 50, 51, 53 (diapositives essentiellement visuelles, contenu non
+transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/05-ide-eclipse-premier-programme.md</code>
+; matrice complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">7 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="05-ide-eclipse-premier-programme" aria-label="Flashcards du chapitre 5">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 7</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 7 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle est la règle du fichier <code>.java</code> et de sa classe publique ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Un fichier <code>.java</code> contient au plus une classe publique, et son nom doit être identique au nom du fichier.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle est la signature exacte du point d&#x27;entrée ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>public static void main(String[] args)</code> ; on peut aussi écrire <code>String... args</code> ou varier l&#x27;ordre des modificateurs (<code>static public</code>). Une classe peut avoir d&#x27;autres <code>main</code> surchargés, mais c&#x27;est cette signature que la JVM appelle.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi <code>main</code> est-elle <code>static</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Parce que la JVM doit l&#x27;appeler sans instancier la classe. <code>args</code> contient les arguments passés sur la ligne de commande.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que sont <code>System.out</code>, <code>System.in</code> et <code>System.err</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>System.out</code> et <code>System.err</code> sont des <code>PrintStream</code> ; <code>System.in</code> est un <code>InputStream</code> brut. <code>System.out</code> est un champ statique et <code>println</code> une méthode surchargée de <code>PrintStream</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Une interface ne contient-elle que des déclarations de variables et de méthodes ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Plus depuis Java 8 : elle peut avoir des méthodes <code>default</code> et <code>static</code> (et <code>private</code> depuis Java 9) ; ses champs sont implicitement <code>public static final</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle version d&#x27;Eclipse le support présente-t-il ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Photon (2018), qui n&#x27;est plus actuelle : Eclipse publie des versions trimestrielles. Le tutoriel doit être lu comme daté.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle convention de nommage appliquer aux classes et aux packages ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Classe : première lettre majuscule (PascalCase) ; package : minuscules ; constante : MAJUSCULES.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Quelle est la règle du fichier <code>.java</code> et de sa classe publique ?</summary><p>Un fichier <code>.java</code> contient au plus une classe publique, et son nom doit être identique au nom du fichier.</p></details>
+<details><summary>Quelle est la signature exacte du point d&#x27;entrée ?</summary><p><code>public static void main(String[] args)</code> ; on peut aussi écrire <code>String... args</code> ou varier l&#x27;ordre des modificateurs (<code>static public</code>). Une classe peut avoir d&#x27;autres <code>main</code> surchargés, mais c&#x27;est cette signature que la JVM appelle.</p></details>
+<details><summary>Pourquoi <code>main</code> est-elle <code>static</code> ?</summary><p>Parce que la JVM doit l&#x27;appeler sans instancier la classe. <code>args</code> contient les arguments passés sur la ligne de commande.</p></details>
+<details><summary>Que sont <code>System.out</code>, <code>System.in</code> et <code>System.err</code> ?</summary><p><code>System.out</code> et <code>System.err</code> sont des <code>PrintStream</code> ; <code>System.in</code> est un <code>InputStream</code> brut. <code>System.out</code> est un champ statique et <code>println</code> une méthode surchargée de <code>PrintStream</code>.</p></details>
+<details><summary>Une interface ne contient-elle que des déclarations de variables et de méthodes ?</summary><p>Plus depuis Java 8 : elle peut avoir des méthodes <code>default</code> et <code>static</code> (et <code>private</code> depuis Java 9) ; ses champs sont implicitement <code>public static final</code>.</p></details>
+<details><summary>Quelle version d&#x27;Eclipse le support présente-t-il ?</summary><p>Photon (2018), qui n&#x27;est plus actuelle : Eclipse publie des versions trimestrielles. Le tutoriel doit être lu comme daté.</p></details>
+<details><summary>Quelle convention de nommage appliquer aux classes et aux packages ?</summary><p>Classe : première lettre majuscule (PascalCase) ; package : minuscules ; constante : MAJUSCULES.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/05-ide-eclipse-premier-programme.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 29 à 54.
+<strong>Statut</strong> : texte extrait ; très nombreuses captures
+d'écran <strong>non examinées</strong> (diapositives 30–32, 35, 38–40,
+43–44, 46, 48, 50–51, 53). <strong>Remarque de contexte</strong> : ce
+chapitre est daté (Eclipse Photon, Java 10, 2018). Les procédures
+d'installation peuvent avoir changé.</p>
+</blockquote>
+<h2 id="rapport-51-ce-que-dit-la-source">5.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 29</strong> : un <strong>IDE</strong> regroupe éditeur
+de texte, compilateur, éditeur de liens, débogueur, documentation,
+gestion de versions, autocomplétion… Premier IDE historique : Maestro I
+(1977) ; en 2015 : Eclipse, Visual Studio, Vim, NetBeans.</li>
+<li><strong>Diapos 30–33</strong> : présentation d'Eclipse. Eclipse est
+un IDE initié par IBM, annoncé en novembre 2001 ; il supporte Java,
+C/C++, PHP, JavaScript, COBOL, Python, C#… Il est multiplateforme
+(Windows, macOS, Linux) et décliné en Java SE, Java EE, Android, Cloud…
+La « dernière version » citée est <strong>Photon</strong> (Java
+10).</li>
+<li><strong>Diapos 34–40</strong> : installation : télécharger le JDK
+depuis Oracle, configurer <code>JAVA_HOME</code>, installer Eclipse,
+découvrir l'interface (explorateur de projets, éditeur, console,
+structure du fichier, menu).</li>
+<li><strong>Diapos 41–42</strong> : découverte d'Eclipse : créer un
+projet, exécuter/déboguer, couverture de code, création de
+package/classe/interface/enum/annotation/JUnit.</li>
+<li><strong>Diapos 43–52</strong> : premier programme « Bonjour » :
+<ul>
+<li>création du projet <code>bonjour</code>, du package
+<code>bonjour</code>, de la classe <code>Bonjour</code> ;</li>
+<li>arborescence <code>src</code> (sources <code>.java</code>) et
+<code>bin</code> (bytecode <code>.class</code>), fichiers
+<code>.classpath</code> et <code>.project</code> ;</li>
+<li>bibliothèque <code>JRE System Library</code> (archives
+<code>.jar</code>) ;</li>
+<li>code :
+<pre class="java"><code>public static void main(String[] args) {
+    System.out.println(&quot;Bonjour&quot;);
+}</code></pre></li>
+<li><code>println()</code> est une méthode de l'objet
+<code>System.out</code>, de la classe <code>PrintStream</code> ;
+<code>out</code> est un objet créé dans la classe
+<code>System</code>.</li>
+</ul></li>
+<li><strong>Diapo 52</strong> : <code>main</code> est la première
+méthode exécutée ; elle ne retourne rien ; elle reçoit un tableau de
+<code>String</code> ; elle est <code>public</code> ; elle est
+<code>static</code> (appelable sans instance).</li>
+<li><strong>Diapo 54</strong> : structure d'une classe :
+<pre class="java"><code>public class &lt;nomclasse&gt; {
+    //Zone de déclaration des données
+    //Zone de déclaration des méthodes
+    //Zone de déclaration d&#39;autres classes
+    public static void main(String[] args) {
+        System.out.println(&quot;Bonjour&quot;);
+    }
+}</code></pre>
+Le support affirme : une classe peut ne pas avoir de <code>main</code> ;
+une classe ne peut avoir qu'un seul <code>main</code> ; un projet peut
+contenir plusieurs classes, chacune avec ou sans <code>main</code>.</li>
+</ul>
+<h2 id="rapport-52-points-clés-à-retenir">5.2 Points clés à retenir</h2>
+<ul>
+<li>Un fichier <code>.java</code> = au plus une classe publique, dont le
+nom doit correspondre au nom du fichier.</li>
+<li><code>javac</code> compile <code>.java</code> → <code>.class</code>
+; <code>java</code> exécute la classe contenant
+<code>public static void main(String[] args)</code>.</li>
+<li><code>System.out</code> est un <code>PrintStream</code> ;
+<code>System.in</code> un <code>InputStream</code> ;
+<code>System.err</code> un <code>PrintStream</code>.</li>
+<li>Eclipse distingue les erreurs de compilation (soulignées) des
+exceptions d'exécution (console).</li>
+<li>Convention : une classe commence par une majuscule ; un package est
+en minuscules.</li>
+</ul>
+<h2 id="rapport-53-corrections-et-nuances">5.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 33) : version d'Eclipse.</strong> Photon
+(2018) n'est plus la version courante ; Eclipse publie des versions
+trimestrielles (2026-03, 2026-09…). Le cours doit être lu comme un
+tutoriel daté.</p>
+<p><strong>Correction (diapo 42) : définition d'une interface.</strong>
+Le support décrit une interface comme « un type particulier des classes,
+qui ne contiennent que les déclarations des variables et méthodes ».
+C'est incomplet depuis Java 8 : une interface peut avoir des méthodes
+<code>default</code> et <code>static</code>, et depuis Java 9 des
+méthodes <code>private</code>. Ses champs sont implicitement
+<code>public static final</code>. Voir chapitre 17.</p>
+<p><strong>Correction (diapo 54) : « une seule méthode main ».</strong>
+Une classe peut contenir plusieurs méthodes <code>main</code>
+<strong>surchargées</strong> (par exemple <code>main(int x)</code>),
+tant que la signature est différente. Le point d'entrée de la JVM est
+exactement :</p>
+<pre class="java"><code>public static void main(String[] args)</code></pre>
+<p>Elle peut aussi être écrite
+<code>static public void main(String... args)</code> (même signature),
+ou avec <code>String[]</code>/<code>String...</code>.</p>
+<p><strong>Précision (diapo 52) :</strong> <code>main</code> est
+<code>static</code> parce que la JVM doit l'appeler sans instancier la
+classe ; <code>args</code> contient les arguments passés sur la ligne de
+commande.</p>
+<p><strong>Précision (diapo 45) :</strong>
+<code>src</code>/<code>bin</code> est l'organisation historique
+d'Eclipse. Avec Maven ou Gradle, on trouve plutôt
+<code>src/main/java</code> et <code>target/</code> ou
+<code>build/</code>.</p>
+<p><strong>Nuance (diapo 29) :</strong> « Visual Studio » n'est pas un
+IDE Java au sens strict (extension ou Visual Studio Code avec
+extensions) ; le support mélange des outils différents.</p>
+<h2 id="rapport-54-diapositives-visuelles-non-examinées">5.4
+Diapositives visuelles non examinées</h2>
+<p>Les diapositives suivantes sont presque entièrement des captures
+d'écran, <strong>non transcrites</strong> :</p>
+<ul>
+<li>30, 31, 32 : fenêtres d'Eclipse et logos ;</li>
+<li>35 : page de téléchargement Oracle ;</li>
+<li>38, 39 : écrans d'installation ;</li>
+<li>40 : interface Eclipse annotée ;</li>
+<li>43, 44 : création de projet ;</li>
+<li>46 : arborescence et <code>JRE System Library</code> ;</li>
+<li>48 : code <code>Bonjour</code> annoté ;</li>
+<li>50, 51 : arborescence <code>src</code>/<code>bin</code> ;</li>
+<li>53 : exécution du programme.</li>
+</ul>
+<p>Elles restent consultables dans le PPTX d'origine ; aucune
+description de détail n'est inventée.</p>
+<h2 id="rapport-55-code-vérifiable">5.5 Code vérifiable</h2>
+<p>Le programme <code>Bonjour</code> est trivial et compilable (voir les
+solutions proposées dans <code>td/</code> pour des exemples plus
+complets) :</p>
+<pre class="java"><code>public class Bonjour {
+    public static void main(String[] args) {
+        System.out.println(&quot;Bonjour&quot;);
+    }
+}</code></pre>
+<p>Sortie attendue : <code>Bonjour</code>.</p>
+<h2 id="rapport-56-références">5.6 Références</h2>
+<ul>
+<li>Source : diapositives 29–54.</li>
+<li>Chapitres liés : 4 (JVM/JDK), 15 (classe/objet/packages).</li>
+<li>Exercices liés : TD1 Ex.1, Ex.2, Ex.7 ; TD2 Ex.1.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>29–54</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>14 diapositives non examinées</strong> : 30, 31, 32, 35, 38, 39, 40, 43, 44, 46, 48, 50, 51, 53.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>4 corrections signalées</strong>, <strong>2 nuances</strong> et <strong>2 précisions</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/05-ide-eclipse-premier-programme.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/05-ide-eclipse-premier-programme.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/05-ide-eclipse-premier-programme.pdf">PDF mobile (édition claire)</a> — 7 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-04.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 4</span></a><a class="next" href="chapitre-06.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 6</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

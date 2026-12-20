@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 3 : fiche, flashcards, rapport et PDF (diapositives 15–21).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 3 · Java : histoire et plateforme — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 03</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 03 · diapositives 15–21</span>
+  <h1>Chapitre 3 · Java : histoire et plateforme</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 3
+  (15–21) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 15–21</span>
+    <span class="badge verify">7 cartes interactives</span>
+    <span class="badge neutral">3 corrections signalées</span>
+    <span class="badge warn">4 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/03-java-histoire-plateforme.pdf">PDF mobile · 5 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/03-java-histoire-plateforme.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 15–21</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/03-java-histoire-plateforme.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li>Trois idées fondatrices : <strong>portabilité</strong> (bytecode +
+JVM), <strong>POO</strong>, syntaxe proche de C/C++.</li>
+<li>Oak (1991) → Java (1995) : le langage est né pour l'embarqué avant
+de viser le Web et l'entreprise.</li>
+<li>Sun Microsystems a été racheté par Oracle en 2010.</li>
+<li>Les trois éditions historiques : Java SE (standard), Java EE
+(entreprise), Java ME (embarqué/mobile).</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 19) : chronologie des versions.</strong>
+La liste du support est approximative. Suite dans la fiche
+détaillée.</li>
+<li><strong>Nuance (diapo 17) :</strong> le nom <strong>Oak</strong> a
+été abandonné pour <strong>Java</strong> en 1995, et non à la date de
+1994. La confusion entre 1994 (premiers prototypes) et 1995 (annonce
+publique, SunWorld) est fréquente ; le support reste imprécis.</li>
+<li><strong>Correction (diapo 21) : nomenclature actuelle.</strong> -
+<strong>Java SE</strong> reste la plateforme standard. - <strong>Java
+EE</strong> a été transférée à la Fondation Eclipse en 2017 et s'appelle
+désormais <strong>Jakarta EE</strong> (paquetages <code>jakarta.*</code>
+au lieu de <code>javax.*</code>). - <strong>Java ME</strong> est
+aujourd'hui une plateforme de niche, en grande partie historique.</li>
+<li><strong>Nuance (diapo 16) :</strong> « multiplateforme » signifie
+que le <strong>bytecode</strong> est portable, pas que l'application est
+identique partout : la JVM dépend de l'OS et l'interface graphique peut
+varier. Le chiffre de 9 millions de développeurs est une donnée de 2019
+citée par le support, non vérifiée ici.</li>
+</ul>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 15–21 du PPTX.</li>
+<li><strong>Non examiné</strong> : 15, 18, 20, 21 (diapositives
+essentiellement visuelles, contenu non transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/03-java-histoire-plateforme.md</code> ;
+matrice complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">7 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="03-java-histoire-plateforme" aria-label="Flashcards du chapitre 3">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 7</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 7 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">D&#x27;où vient Java et quand a-t-il été annoncé ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Le projet Oak démarre en 1991 chez Sun pour l&#x27;embarqué ; il est renommé Java en 1995, année de l&#x27;annonce publique. Sun Microsystems est racheté par Oracle en 2010.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi dit-on Java multiplateforme ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Parce que le bytecode compilé est portable : chaque OS dispose d&#x27;une JVM qui l&#x27;exécute. La JVM et l&#x27;interface graphique, elles, dépendent de la plateforme.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles sont les trois éditions historiques de Java ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Java SE (standard), Java EE (entreprise) et Java ME (embarqué/mobile).</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que sont devenues Java EE et Java ME ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Java EE a été transférée à la Fondation Eclipse en 2017 et s&#x27;appelle Jakarta EE (paquetages <code>jakarta.*</code>) ; Java ME est devenue une plateforme de niche en grande partie historique. Java SE reste la plateforme standard.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelles idées fondatrices du langage le support met-il en avant ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>La portabilité (bytecode + JVM), la POO et une syntaxe proche de C/C++.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Peut-on affirmer que le nom Oak a été abandonné en 1994 ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : le renommage en Java date de 1995. 1994 correspond aux premiers prototypes ; la confusion 1994/1995 est signalée comme une imprécision du support.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q">Le chiffre de 9 millions de développeurs Java est-il vérifiable ici ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : c&#x27;est une donnée de 2019 citée par le support, non vérifiée dans cette révision.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>D&#x27;où vient Java et quand a-t-il été annoncé ?</summary><p>Le projet Oak démarre en 1991 chez Sun pour l&#x27;embarqué ; il est renommé Java en 1995, année de l&#x27;annonce publique. Sun Microsystems est racheté par Oracle en 2010.</p></details>
+<details><summary>Pourquoi dit-on Java multiplateforme ?</summary><p>Parce que le bytecode compilé est portable : chaque OS dispose d&#x27;une JVM qui l&#x27;exécute. La JVM et l&#x27;interface graphique, elles, dépendent de la plateforme.</p></details>
+<details><summary>Quelles sont les trois éditions historiques de Java ?</summary><p>Java SE (standard), Java EE (entreprise) et Java ME (embarqué/mobile).</p></details>
+<details><summary>Que sont devenues Java EE et Java ME ?</summary><p>Java EE a été transférée à la Fondation Eclipse en 2017 et s&#x27;appelle Jakarta EE (paquetages <code>jakarta.*</code>) ; Java ME est devenue une plateforme de niche en grande partie historique. Java SE reste la plateforme standard.</p></details>
+<details><summary>Quelles idées fondatrices du langage le support met-il en avant ?</summary><p>La portabilité (bytecode + JVM), la POO et une syntaxe proche de C/C++.</p></details>
+<details><summary>Peut-on affirmer que le nom Oak a été abandonné en 1994 ?</summary><p>Non : le renommage en Java date de 1995. 1994 correspond aux premiers prototypes ; la confusion 1994/1995 est signalée comme une imprécision du support.</p></details>
+<details><summary>Le chiffre de 9 millions de développeurs Java est-il vérifiable ici ?</summary><p>Non : c&#x27;est une donnée de 2019 citée par le support, non vérifiée dans cette révision.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/03-java-histoire-plateforme.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 15 à 21.
+<strong>Statut</strong> : texte extrait ; figures des diapositives 15,
+18, 20 et 21 <strong>non examinées</strong>.</p>
+</blockquote>
+<h2 id="rapport-31-ce-que-dit-la-source">3.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 16</strong> : Java est un langage de haut niveau, basé
+sur les classes, orienté objet et multiplateforme. Les applications sont
+compilées en <strong>bytecode</strong>, exécutable sur toute
+<strong>JVM</strong>, quelle que soit l'architecture. La syntaxe est
+proche de C et C++. Le support cite 2019 et 9 millions de développeurs
+(chiffre de l'époque).</li>
+<li><strong>Diapo 17 (historique)</strong> : l'équipe « Green Project »
+de Sun Microsystems, avec <strong>J. Gosling</strong>, voulait un
+programme embarqué dans le boîtier Star7 (télécommande universelle), peu
+gourmand en mémoire, processeur et énergie ; C++ n'étant pas adapté, un
+nouveau langage, <strong>Oak</strong>, est créé en
+<strong>1991</strong>, exposé en 1992 avec le PDA Star7, puis renommé
+<strong>Java</strong>. Le support dit que la première version de Java a
+été présentée en <strong>1994</strong>.</li>
+<li><strong>Diapo 18</strong> : le langage a été créé par J. Gosling et
+P. Naughton à l'issue du projet Green de Sun, en 1991.</li>
+<li><strong>Diapo 19 (versions)</strong> : liste 1995 Java 1.0 Oak ;
+2000 Java 1.2 « Java 2 » (JSE et JEE) ; 2004 Java 5 « Tiger » ; 2006
+ouverture du code de javac et HotSpot sous GPL et Java 6 « Mustang » ;
+2009-2010 rachat de Sun par Oracle ; 2012 Java 7 « Dolphin » ; 2014 Java
+8 ; 2017 Java 9 ; 2018 Java 10 ; 2019 Java 11 « prévue ».</li>
+<li><strong>Diapo 20</strong> : graphique « Nombre de classes en Java
+(JSE) depuis sa sortie » (image).</li>
+<li><strong>Diapo 21</strong> : trois environnements : JSE, JEE et
+JME.</li>
+</ul>
+<h2 id="rapport-32-points-clés-à-retenir">3.2 Points clés à retenir</h2>
+<ul>
+<li>Trois idées fondatrices : <strong>portabilité</strong> (bytecode +
+JVM), <strong>POO</strong>, syntaxe proche de C/C++.</li>
+<li>Oak (1991) → Java (1995) : le langage est né pour l'embarqué avant
+de viser le Web et l'entreprise.</li>
+<li>Sun Microsystems a été racheté par Oracle en 2010.</li>
+<li>Les trois éditions historiques : Java SE (standard), Java EE
+(entreprise), Java ME (embarqué/mobile).</li>
+</ul>
+<h2 id="rapport-33-corrections-et-nuances">3.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 19) : chronologie des versions.</strong> La
+liste du support est approximative. Quelques repères exacts :</p>
+<ul>
+<li>Java 1.0 : 1996 (annonce publique en 1995) ;</li>
+<li>Java 2 (1.2) : 1998 ; la séparation SE/EE/ME et le nom « Java 2 »
+datent de 1999 ;</li>
+<li>Java 5 : 2004 ; Java 6 : 2006 ; Java 7 : <strong>2011</strong> (et
+non 2012) ; Java 8 : 2014 ;</li>
+<li>Java 9 : 2017 ; Java 10 : mars 2018 ; <strong>Java 11 : septembre
+2018</strong> (LTS), et non « prévue en 2019 » ;</li>
+<li>Java 17 : 2021 (LTS) ; Java 21 : 2023 (LTS) ; Java 25 : 2025
+(LTS).</li>
+</ul>
+<p>Java suit depuis 2017 un rythme de sortie de six mois ; les versions
+dites <strong>LTS</strong> (8, 11, 17, 21, 25) sont les plus utilisées
+en production.</p>
+<p><strong>Nuance (diapo 17) :</strong> le nom <strong>Oak</strong> a
+été abandonné pour <strong>Java</strong> en 1995, et non à la date de
+1994. La confusion entre 1994 (premiers prototypes) et 1995 (annonce
+publique, SunWorld) est fréquente ; le support reste imprécis.</p>
+<p><strong>Correction (diapo 21) : nomenclature actuelle.</strong></p>
+<ul>
+<li><strong>Java SE</strong> reste la plateforme standard.</li>
+<li><strong>Java EE</strong> a été transférée à la Fondation Eclipse en
+2017 et s'appelle désormais <strong>Jakarta EE</strong> (paquetages
+<code>jakarta.*</code> au lieu de <code>javax.*</code>).</li>
+<li><strong>Java ME</strong> est aujourd'hui une plateforme de niche, en
+grande partie historique.</li>
+</ul>
+<p><strong>Nuance (diapo 16) :</strong> « multiplateforme » signifie que
+le <strong>bytecode</strong> est portable, pas que l'application est
+identique partout : la JVM dépend de l'OS et l'interface graphique peut
+varier. Le chiffre de 9 millions de développeurs est une donnée de 2019
+citée par le support, non vérifiée ici.</p>
+<h2 id="rapport-34-diapositives-visuelles-non-examinées">3.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 15</strong> : page de section « Langage de
+programmation orienté objet », logos <strong>non
+transcrits</strong>.</li>
+<li><strong>Diapo 18</strong> : frise chronologique
+<code>image24.png</code> <strong>non transcrite</strong>.</li>
+<li><strong>Diapo 20</strong> : graphique
+<code>image27.png</code>/<code>image28.png</code> <strong>non
+transcrit</strong>.</li>
+<li><strong>Diapo 21</strong> : logos et schéma JSE/JEE/JME <strong>non
+transcrits</strong>.</li>
+</ul>
+<h2 id="rapport-35-références">3.5 Références</h2>
+<ul>
+<li>Source : diapositives 15–21.</li>
+<li>À rapprocher du chapitre 4 (JVM/JRE/JDK) et du chapitre 5 (IDE et
+premier programme).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>15–21</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>4 diapositives non examinées</strong> : 15, 18, 20, 21.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>3 corrections signalées</strong>, <strong>3 nuances</strong> et <strong>aucune précision</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/03-java-histoire-plateforme.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/03-java-histoire-plateforme.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/03-java-histoire-plateforme.pdf">PDF mobile (édition claire)</a> — 5 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-02.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 2</span></a><a class="next" href="chapitre-04.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 4</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 16 : fiche, flashcards, rapport et PDF (diapositives 193–220).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 16 · Héritage, redéfinition et polymorphisme — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 16</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 16 · diapositives 193–220</span>
+  <h1>Chapitre 16 · Héritage, redéfinition et polymorphisme</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 16
+  (193–220) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 193–220</span>
+    <span class="badge verify">9 cartes interactives</span>
+    <span class="badge neutral">6 corrections signalées</span>
+    <span class="badge warn">10 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/16-heritage-polymorphisme.pdf">PDF mobile · 7 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/16-heritage-polymorphisme.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 193–220</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/16-heritage-polymorphisme.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li><code>extends</code> : héritage simple de classe ;
+<code>implements</code> : interfaces multiples.</li>
+<li><code>super(...)</code> doit être la première instruction du
+constructeur ; <code>this(...)</code> aussi.</li>
+<li>Une méthode redéfinie garde le même nom et les mêmes paramètres ; le
+type de retour peut être covariantly plus précis (depuis Java 5).</li>
+<li><code>@Override</code> est une sécurité de compilation.</li>
+<li>La redéfinition est résolue à l'exécution selon le <strong>type
+réel</strong> de l'objet ; la surcharge selon le <strong>type
+déclaré</strong> des arguments, à la compilation.</li>
+<li><code>Object</code> est la racine : <code>equals</code>,
+<code>hashCode</code>, <code>toString</code>, <code>getClass</code>,
+<code>clone</code>, <code>wait/notify</code>...</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 204/213) : les méthodes statiques ne sont
+ni surchargées ni redéfinies au sens du polymorphisme.</strong> Une
+méthode statique peut être <strong>surchargée</strong> (même nom,
+paramètres différents) et <strong>masquée</strong> (<em>hidden</em>) par
+une sous-classe, mais il n'y a pas de dispatching dynamique :
+<code>Base.m()</code> est appelée selon le type de la référence. Suite
+dans la fiche détaillée.</li>
+<li><strong>Correction (diapo 216) : « ne jamais utiliser
+<code>==</code> pour les objets ».</strong> C'est trop absolu.
+<code>==</code> teste l'<strong>identité</strong> (même objet) et est
+correct pour : <code>null</code>, les <code>enum</code>, et lorsque
+l'identité est explicitement voulue. <code>equals</code> teste le
+contenu, mais son implémentation par défaut dans <code>Object</code> est
+aussi l'identité. Règle pratique : <code>equals</code> pour comparer le
+contenu, <code>==</code> pour l'identité.</li>
+<li><strong>Précision (diapo 216) : contrat
+<code>equals</code>/<code>hashCode</code>.</strong> Si
+<code>equals</code> est redéfinie, <code>hashCode</code> doit l'être
+aussi : deux objets égaux doivent avoir le même <code>hashCode</code>.
+Sinon, <code>HashMap</code>/<code>HashSet</code> se comportent mal.
+<code>equals</code> doit être réflexive, symétrique, transitive,
+cohérente et renvoyer <code>false</code> pour <code>null</code>.</li>
+<li><strong>Correction (diapo 202) : cas constructeurs.</strong> Plus
+exactement, si la dérivée n'appelle pas <code>super(...)</code>, le
+compilateur insère <code>super()</code> : la base doit alors avoir un
+constructeur <strong>accessible sans argument</strong> (public,
+protected ou package selon la position). Le cas 3 du support est donc
+une conséquence, pas une règle différente.</li>
+<li><strong>Précision (diapo 207) : champs masqués.</strong> Un champ
+n'est pas polymorphe : <code>super.n</code> ou
+<code>((Base)obj).n</code> accède au champ de la base. C'est une source
+de confusion ; éviter de dupliquer les noms de champs.</li>
+<li><strong>Précision (diapo 211) : tableaux et polymorphisme.</strong>
+Un tableau de type <code>Base[]</code> peut contenir des
+<code>Derivee</code>. Attention : <code>Derivee[]</code> est un
+sous-type de <code>Base[]</code> (covariance), ce qui autorise des
+erreurs à l'exécution (<code>ArrayStoreException</code>) : (code : bloc
+1)</li>
+<li><strong>Nuance (diapo 217) : composition vs héritage.</strong> «
+Favoriser la composition sur l'héritage » est un principe classique : la
+composition est plus flexible et évite les hiérarchies rigides. Le
+support présente bien les deux, sans trancher.</li>
+<li>2 autre(s) point(s) de correction sont détaillés dans la fiche
+source.</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>Object[] t = new String[1];
+t[0] = 42; // ArrayStoreException</code></pre>
+<h3 id="fiche-bloc-2">Bloc 2</h3>
+<pre class="java"><code>class Animal {
+    void crier() { System.out.println(&quot;...&quot;); }
+}
+class Chien extends Animal {
+    @Override void crier() { System.out.println(&quot;Wouf&quot;); }
+}
+Animal a = new Chien();
+a.crier(); // Wouf : liaison dynamique</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 193–220 du PPTX.</li>
+<li><strong>Non examiné</strong> : 193, 195, 198, 199, 203, 205, 206,
+211, 218, 220 (diapositives essentiellement visuelles, contenu non
+transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/16-heritage-polymorphisme.md</code> ;
+matrice complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">9 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="16-heritage-polymorphisme" aria-label="Flashcards du chapitre 16">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 9</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 9 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle différence entre <code>extends</code> et <code>implements</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>extends</code> hérite d&#x27;une seule classe ; <code>implements</code> implémente plusieurs interfaces. L&#x27;héritage de classe est toujours simple en Java.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Comment est choisie la méthode appelée ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>La redéfinition est résolue à l&#x27;exécution selon le type réel de l&#x27;objet ; la surcharge selon le type déclaré des arguments, à la compilation.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">À quoi sert <code>@Override</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>C&#x27;est une sécurité de compilation : elle vérifie qu&#x27;on redéfinit bien une méthode existante (et évite une faute de signature silencieuse).</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Une méthode statique est-elle polymorphique ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : elle peut être surchargée ou masquée (<em>hidden</em>), mais il n&#x27;y a pas de dispatching dynamique ; c&#x27;est le type de la référence qui décide.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que contient <code>Object</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>La racine de la hiérarchie : <code>equals</code>, <code>hashCode</code>, <code>toString</code>, <code>getClass</code>, <code>clone</code>, <code>wait</code>, <code>notify</code>…</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quel contrat lie <code>equals</code> et <code>hashCode</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Si <code>equals</code> est redéfinie, <code>hashCode</code> doit l&#x27;être aussi : deux objets égaux doivent avoir le même hash. Sinon, <code>HashMap</code> et <code>HashSet</code> se comportent mal.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>==</code> est-il interdit pour les objets ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : <code>==</code> teste l&#x27;identité (même objet), correct pour <code>null</code>, les enum et quand l&#x27;identité est voulue ; <code>equals</code> teste le contenu.</div>
+</article>
+<article class="fc-card" data-fc-card="7">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi <code>Object[] t = new String[1]; t[0] = 42;</code> échoue-t-il ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>ArrayStoreException</code> : les tableaux sont covariants (<code>String[]</code> est un <code>Object[]</code>) mais vérifient le type réel à l&#x27;exécution. La covariance autorise donc des erreurs d&#x27;exécution.</div>
+</article>
+<article class="fc-card" data-fc-card="8">
+<p class="fc-side">Question</p>
+<div class="fc-q">Les champs sont-ils polymorphes ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : un champ masqué est accédé selon le type de la référence (<code>super.n</code> ou <code>((Base)obj).n</code>). Éviter de dupliquer les noms de champs.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+<li><button type="button" data-fc-dot="7" aria-label="Aller à la carte 8" aria-current="false">8</button></li>
+<li><button type="button" data-fc-dot="8" aria-label="Aller à la carte 9" aria-current="false">9</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Quelle différence entre <code>extends</code> et <code>implements</code> ?</summary><p><code>extends</code> hérite d&#x27;une seule classe ; <code>implements</code> implémente plusieurs interfaces. L&#x27;héritage de classe est toujours simple en Java.</p></details>
+<details><summary>Comment est choisie la méthode appelée ?</summary><p>La redéfinition est résolue à l&#x27;exécution selon le type réel de l&#x27;objet ; la surcharge selon le type déclaré des arguments, à la compilation.</p></details>
+<details><summary>À quoi sert <code>@Override</code> ?</summary><p>C&#x27;est une sécurité de compilation : elle vérifie qu&#x27;on redéfinit bien une méthode existante (et évite une faute de signature silencieuse).</p></details>
+<details><summary>Une méthode statique est-elle polymorphique ?</summary><p>Non : elle peut être surchargée ou masquée (<em>hidden</em>), mais il n&#x27;y a pas de dispatching dynamique ; c&#x27;est le type de la référence qui décide.</p></details>
+<details><summary>Que contient <code>Object</code> ?</summary><p>La racine de la hiérarchie : <code>equals</code>, <code>hashCode</code>, <code>toString</code>, <code>getClass</code>, <code>clone</code>, <code>wait</code>, <code>notify</code>…</p></details>
+<details><summary>Quel contrat lie <code>equals</code> et <code>hashCode</code> ?</summary><p>Si <code>equals</code> est redéfinie, <code>hashCode</code> doit l&#x27;être aussi : deux objets égaux doivent avoir le même hash. Sinon, <code>HashMap</code> et <code>HashSet</code> se comportent mal.</p></details>
+<details><summary><code>==</code> est-il interdit pour les objets ?</summary><p>Non : <code>==</code> teste l&#x27;identité (même objet), correct pour <code>null</code>, les enum et quand l&#x27;identité est voulue ; <code>equals</code> teste le contenu.</p></details>
+<details><summary>Pourquoi <code>Object[] t = new String[1]; t[0] = 42;</code> échoue-t-il ?</summary><p><code>ArrayStoreException</code> : les tableaux sont covariants (<code>String[]</code> est un <code>Object[]</code>) mais vérifient le type réel à l&#x27;exécution. La covariance autorise donc des erreurs d&#x27;exécution.</p></details>
+<details><summary>Les champs sont-ils polymorphes ?</summary><p>Non : un champ masqué est accédé selon le type de la référence (<code>super.n</code> ou <code>((Base)obj).n</code>). Éviter de dupliquer les noms de champs.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/16-heritage-polymorphisme.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 193 à 220.
+<strong>Statut</strong> : texte extrait ; exemples et tableaux des
+diapositives 195, 198, 199, 203, 205–206, 211, 218 et 220 <strong>non
+examinés</strong>.</p>
+</blockquote>
+<h2 id="rapport-161-ce-que-dit-la-source">16.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 194</strong> : une classe peut hériter d'une autre :
+réutilisation, ajout de champs/méthodes. Classe fille = dérivée =
+sous-classe ; classe mère = super-classe.</li>
+<li><strong>Diapo 196</strong> :
+<code>class ClasseDerivee extends ClasseBase { ... }</code>.</li>
+<li><strong>Diapo 197</strong> : droits d'accès des membres :
+<ul>
+<li><code>public</code> : toutes les classes ;</li>
+<li>« rien » (<em>friendly</em>/package-private) : même paquetage ;</li>
+<li><code>private</code> : seulement la classe elle-même ;</li>
+<li><code>protected</code> : classes dérivées + même paquetage.</li>
+</ul></li>
+<li><strong>Diapo 198</strong> : tableau récapitulatif (image).</li>
+<li><strong>Diapo 200</strong> : constructeurs : la classe dérivée doit
+prendre en charge la construction de la classe de base ; le constructeur
+de la base est appelé <strong>avant</strong> celui de la dérivée, via
+<code>super</code> (première instruction).</li>
+<li><strong>Diapo 201</strong> : <code>super()</code> sans argument
+provoque une erreur de compilation si la classe de base n'a pas de
+constructeur sans argument.</li>
+<li><strong>Diapo 202</strong> : trois cas :
+<ol type="1">
+<li>la base et la dérivée ont au moins un constructeur public : la
+dérivée doit appeler un constructeur disponible de la base ;</li>
+<li>la base n'a aucun constructeur : la dérivée peut ne pas appeler
+explicitement (<code>super()</code> implicite vers le constructeur par
+défaut) ;</li>
+<li>la dérivée n'a aucun constructeur : la base doit avoir un
+constructeur public sans argument.</li>
+</ol></li>
+<li><strong>Diapo 203</strong> : phases d'initialisation de l'objet
+(image).</li>
+<li><strong>Diapo 204</strong> : redéfinition et « surdéfinition » :
+<ul>
+<li>redéfinition : même signature (nom + paramètres + type de retour)
+;</li>
+<li>surdéfinition : même nom, signature différente ;</li>
+<li>« impossible de redéfinir/surdéfinir les méthodes statiques ».</li>
+</ul></li>
+<li><strong>Diapos 205–206</strong> : exemples.</li>
+<li><strong>Diapo 207</strong> : duplication (masquage) des champs : un
+champ de la dérivée peut porter le même nom qu'un champ de la base ;
+<code>super.n</code> désigne le champ de la base.</li>
+<li><strong>Diapo 208</strong> : <strong>polymorphisme</strong> :
+interface unique (message) pour des entités de types différents ; permet
+de modifier le comportement d'une classe fille par rapport à sa
+mère.</li>
+<li><strong>Diapo 210</strong> : la redéfinition exige une signature
+compatible ; la visibilité ne peut que s'élargir (<code>package</code> →
+<code>protected</code>/<code>public</code>, <code>protected</code> →
+<code>public</code>, <code>public</code> reste <code>public</code>) ;
+les méthodes <code>private</code> ne sont pas polymorphes.</li>
+<li><strong>Diapo 211</strong> : polymorphisme et tableaux (image).</li>
+<li><strong>Diapo 212</strong> : <code>@Override</code> : annotation qui
+force le compilateur à vérifier la signature redéfinie.</li>
+<li><strong>Diapo 213</strong> : les méthodes <code>static</code> ne
+supportent pas la redéfinition.</li>
+<li><strong>Diapos 214–216</strong> : <code>Object</code> :
+<ul>
+<li>toutes les classes dérivent de <code>Object</code> ;</li>
+<li>une variable <code>Object</code> peut référencer n'importe quel
+objet ;</li>
+<li><code>toString</code> et <code>equals</code> sont héritées ;</li>
+<li><code>toString</code> par défaut : nom de classe + <code>@</code> +
+code de hachage hexadécimal ;</li>
+<li><code>==</code> compare les références ; <code>equals</code> est
+prévue pour le contenu.</li>
+</ul></li>
+<li><strong>Diapos 217–218</strong> : <strong>composition</strong> :
+relation <code>est-un</code> (<em>is-a</em>, héritage) vs
+<code>a-un</code> (<em>has-a</em>, composition) ; ex. « la voiture est
+un véhicule » vs « le véhicule a des pneus ».</li>
+<li><strong>Diapos 219–220</strong> : <code>final</code> : champ
+constant, méthode non redéfinissable, classe non dérivable.</li>
+</ul>
+<h2 id="rapport-162-points-clés-à-retenir">16.2 Points clés à
+retenir</h2>
+<ul>
+<li><code>extends</code> : héritage simple de classe ;
+<code>implements</code> : interfaces multiples.</li>
+<li><code>super(...)</code> doit être la première instruction du
+constructeur ; <code>this(...)</code> aussi.</li>
+<li>Une méthode redéfinie garde le même nom et les mêmes paramètres ; le
+type de retour peut être covariantly plus précis (depuis Java 5).</li>
+<li><code>@Override</code> est une sécurité de compilation.</li>
+<li>La redéfinition est résolue à l'exécution selon le <strong>type
+réel</strong> de l'objet ; la surcharge selon le <strong>type
+déclaré</strong> des arguments, à la compilation.</li>
+<li><code>Object</code> est la racine : <code>equals</code>,
+<code>hashCode</code>, <code>toString</code>, <code>getClass</code>,
+<code>clone</code>, <code>wait/notify</code>...</li>
+</ul>
+<h2 id="rapport-163-corrections-et-nuances">16.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 204/213) : les méthodes statiques ne sont
+ni surchargées ni redéfinies au sens du polymorphisme.</strong> Une
+méthode statique peut être <strong>surchargée</strong> (même nom,
+paramètres différents) et <strong>masquée</strong> (<em>hidden</em>) par
+une sous-classe, mais il n'y a pas de dispatching dynamique :
+<code>Base.m()</code> est appelée selon le type de la référence. Dire «
+impossible de redéfinir/surdéfinir » est ambigu : le bon terme est
+<strong>masquage</strong>.</p>
+<p><strong>Correction (diapo 216) : « ne jamais utiliser <code>==</code>
+pour les objets ».</strong> C'est trop absolu. <code>==</code> teste
+l'<strong>identité</strong> (même objet) et est correct pour :
+<code>null</code>, les <code>enum</code>, et lorsque l'identité est
+explicitement voulue. <code>equals</code> teste le contenu, mais son
+implémentation par défaut dans <code>Object</code> est aussi l'identité.
+Règle pratique : <code>equals</code> pour comparer le contenu,
+<code>==</code> pour l'identité.</p>
+<p><strong>Précision (diapo 216) : contrat
+<code>equals</code>/<code>hashCode</code>.</strong> Si
+<code>equals</code> est redéfinie, <code>hashCode</code> doit l'être
+aussi : deux objets égaux doivent avoir le même <code>hashCode</code>.
+Sinon, <code>HashMap</code>/<code>HashSet</code> se comportent mal.
+<code>equals</code> doit être réflexive, symétrique, transitive,
+cohérente et renvoyer <code>false</code> pour <code>null</code>.</p>
+<p><strong>Correction (diapo 202) : cas constructeurs.</strong> Plus
+exactement, si la dérivée n'appelle pas <code>super(...)</code>, le
+compilateur insère <code>super()</code> : la base doit alors avoir un
+constructeur <strong>accessible sans argument</strong> (public,
+protected ou package selon la position). Le cas 3 du support est donc
+une conséquence, pas une règle différente.</p>
+<p><strong>Précision (diapo 207) : champs masqués.</strong> Un champ
+n'est pas polymorphe : <code>super.n</code> ou
+<code>((Base)obj).n</code> accède au champ de la base. C'est une source
+de confusion ; éviter de dupliquer les noms de champs.</p>
+<p><strong>Précision (diapo 211) : tableaux et polymorphisme.</strong>
+Un tableau de type <code>Base[]</code> peut contenir des
+<code>Derivee</code>. Attention : <code>Derivee[]</code> est un
+sous-type de <code>Base[]</code> (covariance), ce qui autorise des
+erreurs à l'exécution (<code>ArrayStoreException</code>) :</p>
+<pre class="java"><code>Object[] t = new String[1];
+t[0] = 42; // ArrayStoreException</code></pre>
+<p><strong>Nuance (diapo 217) : composition vs héritage.</strong> «
+Favoriser la composition sur l'héritage » est un principe classique : la
+composition est plus flexible et évite les hiérarchies rigides. Le
+support présente bien les deux, sans trancher.</p>
+<p><strong>Précision (diapo 219) : <code>final</code>.</strong> Un champ
+<code>final</code> doit être initialisé (déclaration, bloc
+d'initialisation ou constructeur) ; une référence finale n'empêche pas
+la mutation de l'objet (voir chapitre 8).</p>
+<p><strong>Proposition (hors source) : exemple minimal.</strong></p>
+<pre class="java"><code>class Animal {
+    void crier() { System.out.println(&quot;...&quot;); }
+}
+class Chien extends Animal {
+    @Override void crier() { System.out.println(&quot;Wouf&quot;); }
+}
+Animal a = new Chien();
+a.crier(); // Wouf : liaison dynamique</code></pre>
+<h2 id="rapport-164-diapositives-visuelles-non-examinées">16.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 193</strong> : page de section.</li>
+<li><strong>Diapo 195</strong> : exemple d'héritage.</li>
+<li><strong>Diapo 198</strong> : tableau des droits d'accès.</li>
+<li><strong>Diapo 199</strong> : exemple.</li>
+<li><strong>Diapo 203</strong> : phases d'initialisation.</li>
+<li><strong>Diapos 205–206</strong> : exemples
+redéfinition/surcharge.</li>
+<li><strong>Diapo 211</strong> : polymorphisme et tableaux.</li>
+<li><strong>Diapo 218</strong> : composition.</li>
+<li><strong>Diapo 220</strong> : exemple <code>final</code>.</li>
+</ul>
+<h2 id="rapport-165-références">16.5 Références</h2>
+<ul>
+<li>Source : diapositives 193–220.</li>
+<li>Chapitres liés : 15 (classes), 17 (abstraites/interfaces), 18
+(internes).</li>
+<li>Exercices liés : TD1 Ex.5 (<code>Crashable</code>), TD1 Ex.6
+(<code>Elu</code>, classes dérivées), TD2 Ex.3 (héritage
+<code>Personne</code> → <code>Eleve</code>).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>193–220</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>10 diapositives non examinées</strong> : 193, 195, 198, 199, 203, 205, 206, 211, 218, 220.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>6 corrections signalées</strong>, <strong>2 nuances</strong> et <strong>3 précisions</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/16-heritage-polymorphisme.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/16-heritage-polymorphisme.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/16-heritage-polymorphisme.pdf">PDF mobile (édition claire)</a> — 7 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-15.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 15</span></a><a class="next" href="chapitre-17.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 17</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

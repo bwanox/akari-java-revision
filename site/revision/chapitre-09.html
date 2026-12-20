@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 9 : fiche, flashcards, rapport et PDF (diapositives 89–98).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 9 · Opérateurs — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 09</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 09 · diapositives 89–98</span>
+  <h1>Chapitre 9 · Opérateurs</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 9
+  (89–98) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 89–98</span>
+    <span class="badge verify">7 cartes interactives</span>
+    <span class="badge neutral">1 correction signalée</span>
+    <span class="badge warn">7 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/09-operateurs.pdf">PDF mobile · 7 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/09-operateurs.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 89–98</strong> · résumé mobile · source
+détaillée : <code>akari-java-v2-docs/cours/09-operateurs.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li>Priorités usuelles : <code>()</code> &gt; unaires
+(<code>! ++ -- + -</code>) &gt; <code>* / %</code> &gt; <code>+ -</code>
+&gt; comparaisons (<code>&lt; &lt;= &gt; &gt;= instanceof</code>) &gt;
+<code>== !=</code> &gt; <code>&amp;</code> &gt; <code>^</code> &gt;
+<code>|</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code> &gt;
+<code>?:</code> &gt; affectations.</li>
+<li><code>&amp;&amp;</code> et <code>||</code> sont
+<strong>court-circuitants</strong> : le second opérande n'est évalué que
+si nécessaire.</li>
+<li><code>&amp;</code>, <code>|</code>, <code>^</code> s'appliquent aux
+booléens <strong>sans</strong> court-circuit et aux entiers bit à
+bit.</li>
+<li><code>++i</code> incrémente puis renvoie la nouvelle valeur ;
+<code>i++</code> renvoie l'ancienne puis incrémente.</li>
+<li><code>/</code> entre deux entiers effectue une division entière
+(tronquée vers zéro) ; <code>%</code> donne le reste (signe du dividende
+en Java).</li>
+<li><code>==</code> compare des valeurs pour les primitifs et des
+<strong>références</strong> pour les objets.</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Nuance : égalité de nombres flottants.</strong>
+<code>0.1 + 0.2 == 0.3</code> est <strong>faux</strong> en Java. Pour
+comparer des <code>double</code>, utiliser une tolérance
+(<code>Math.abs(a - b) &lt; 1e-9</code>) ou <code>BigDecimal</code> pour
+les calculs exacts (monnaie).</li>
+<li><strong>Nuance : dépassement d'entiers.</strong> Le dépassement
+(<code>Integer.MAX_VALUE + 1</code>) donne
+<code>Integer.MIN_VALUE</code> sans exception ; les calculs sensibles
+doivent utiliser <code>Math.addExact</code>, <code>long</code> ou
+<code>BigInteger</code>.</li>
+<li><strong>Nuance : opérateur <code>+</code> sur les chaînes.</strong>
+<code>"a" + 1 + 2</code> donne <code>"a12"</code>, tandis que
+<code>1 + 2 + "a"</code> donne <code>"3a"</code> : l'évaluation est
+associative à gauche et <code>+</code> concatène dès qu'un opérande est
+une <code>String</code>.</li>
+<li><strong>Précision : rotation.</strong> Le support parle de «
+rotation » ; Java ne possède pas d'opérateur de rotation intégré, mais
+<code>Integer.rotateLeft/rotateRight</code> et <code>&gt;&gt;&gt;</code>
+(décalage non signé) existent. <code>&gt;&gt;</code> conserve le signe,
+<code>&gt;&gt;&gt;</code> remplit de zéros.</li>
+<li><strong>Proposition (hors source) : exemple exécutable.</strong>
+(code : bloc 1)</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>public class Operateurs {
+    public static void main(String[] args) {
+        int i = 5;
+        System.out.println(i++); // 5
+        System.out.println(i);   // 6
+        System.out.println(++i); // 7
+        System.out.println(7 + 3 * 2); // 13
+        System.out.println(0.1 + 0.2 == 0.3); // false
+    }
+}</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 89–98 du PPTX.</li>
+<li><strong>Non examiné</strong> : 90, 91, 92, 93, 96, 97, 98
+(diapositives essentiellement visuelles, contenu non transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/09-operateurs.md</code> ; matrice
+complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">7 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="09-operateurs" aria-label="Flashcards du chapitre 9">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 7</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 7 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Qu&#x27;est-ce qu&#x27;un opérateur court-circuitant ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>&amp;&amp;</code> et <code>||</code> : le second opérande n&#x27;est évalué que si nécessaire. <code>&amp;</code>, <code>|</code>, <code>^</code> sur booléens évaluent les deux, et servent aussi aux opérations bit à bit sur les entiers.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quelle différence entre <code>i++</code> et <code>++i</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>i++</code> renvoie l&#x27;ancienne valeur puis incrémente ; <code>++i</code> incrémente puis renvoie la nouvelle valeur.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que vaut <code>7 + 3 * 2</code> et pourquoi ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>13 : la multiplication est prioritaire sur l&#x27;addition, comme dans la table de priorité <code>* / %</code> &gt; <code>+ -</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que donne <code>0.1 + 0.2 == 0.3</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>false</code>, à cause de la représentation binaire des flottants. Comparer avec une tolérance (<code>Math.abs(a-b) &lt; 1e-9</code>) ou utiliser <code>BigDecimal</code> pour la monnaie.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que fait un dépassement d&#x27;entier en Java ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Il « boucle » silencieusement : <code>Integer.MAX_VALUE + 1</code> donne <code>Integer.MIN_VALUE</code>, sans exception. Pour être sûr, utiliser <code>Math.addExact</code>, <code>long</code> ou <code>BigInteger</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que valent <code>&quot;a&quot; + 1 + 2</code> et <code>1 + 2 + &quot;a&quot;</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>&quot;a12&quot;</code> et <code>&quot;3a&quot;</code> : l&#x27;évaluation est associative à gauche et <code>+</code> concatène dès qu&#x27;un opérande est une <code>String</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>&gt;&gt;</code> et <code>&gt;&gt;&gt;</code> : quelle différence ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>&gt;&gt;</code> conserve le signe (décalage arithmétique), <code>&gt;&gt;&gt;</code> remplit de zéros (décalage logique). Java n&#x27;a pas d&#x27;opérateur de rotation : utiliser <code>Integer.rotateLeft/rotateRight</code>.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Qu&#x27;est-ce qu&#x27;un opérateur court-circuitant ?</summary><p><code>&amp;&amp;</code> et <code>||</code> : le second opérande n&#x27;est évalué que si nécessaire. <code>&amp;</code>, <code>|</code>, <code>^</code> sur booléens évaluent les deux, et servent aussi aux opérations bit à bit sur les entiers.</p></details>
+<details><summary>Quelle différence entre <code>i++</code> et <code>++i</code> ?</summary><p><code>i++</code> renvoie l&#x27;ancienne valeur puis incrémente ; <code>++i</code> incrémente puis renvoie la nouvelle valeur.</p></details>
+<details><summary>Que vaut <code>7 + 3 * 2</code> et pourquoi ?</summary><p>13 : la multiplication est prioritaire sur l&#x27;addition, comme dans la table de priorité <code>* / %</code> &gt; <code>+ -</code>.</p></details>
+<details><summary>Que donne <code>0.1 + 0.2 == 0.3</code> ?</summary><p><code>false</code>, à cause de la représentation binaire des flottants. Comparer avec une tolérance (<code>Math.abs(a-b) &lt; 1e-9</code>) ou utiliser <code>BigDecimal</code> pour la monnaie.</p></details>
+<details><summary>Que fait un dépassement d&#x27;entier en Java ?</summary><p>Il « boucle » silencieusement : <code>Integer.MAX_VALUE + 1</code> donne <code>Integer.MIN_VALUE</code>, sans exception. Pour être sûr, utiliser <code>Math.addExact</code>, <code>long</code> ou <code>BigInteger</code>.</p></details>
+<details><summary>Que valent <code>&quot;a&quot; + 1 + 2</code> et <code>1 + 2 + &quot;a&quot;</code> ?</summary><p><code>&quot;a12&quot;</code> et <code>&quot;3a&quot;</code> : l&#x27;évaluation est associative à gauche et <code>+</code> concatène dès qu&#x27;un opérande est une <code>String</code>.</p></details>
+<details><summary><code>&gt;&gt;</code> et <code>&gt;&gt;&gt;</code> : quelle différence ?</summary><p><code>&gt;&gt;</code> conserve le signe (décalage arithmétique), <code>&gt;&gt;&gt;</code> remplit de zéros (décalage logique). Java n&#x27;a pas d&#x27;opérateur de rotation : utiliser <code>Integer.rotateLeft/rotateRight</code>.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/09-operateurs.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 89 à 98.
+<strong>Statut</strong> : texte extrait ; l'essentiel des tableaux et
+exemples est visuel (diapositives 90–93, 96–98) et <strong>non
+examiné</strong>.</p>
+</blockquote>
+<h2 id="rapport-91-ce-que-dit-la-source">9.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 89</strong> : une opération est l'application d'un
+<strong>opérateur</strong> à des <strong>opérandes</strong>
+(<code>9 + 12</code> : <code>9</code> et <code>12</code> opérandes,
+<code>+</code> opérateur). Catégories :
+<ul>
+<li>arithmétiques ;</li>
+<li>d'assignation ;</li>
+<li>logiques et de comparaison ;</li>
+<li>d'incrémentation ;</li>
+<li>bit à bit.</li>
+</ul></li>
+<li><strong>Diapo 90</strong> : opérations arithmétique et d'assignation
+(tableaux en image).</li>
+<li><strong>Diapo 91</strong> : incrémentation et opérations logiques
+(tableaux en image).</li>
+<li><strong>Diapo 92</strong> : opérations de comparaison (tableau en
+image).</li>
+<li><strong>Diapo 93</strong> : opérations bit à bit et rotation
+(tableau en image).</li>
+<li><strong>Diapo 94</strong> : opérateur conditionnel ternaire
+<code>(expression) ? valeurSiVrai : valeurSiFaux</code>.</li>
+<li><strong>Diapo 95</strong> : priorité des opérations :
+<code>x = 7 + 3 * 2</code> vaut <code>13</code> (la multiplication est
+prioritaire).</li>
+<li><strong>Diapos 96–98</strong> : exemples (images).</li>
+</ul>
+<h2 id="rapport-92-points-clés-à-retenir">9.2 Points clés à retenir</h2>
+<ul>
+<li>Priorités usuelles : <code>()</code> &gt; unaires
+(<code>! ++ -- + -</code>) &gt; <code>* / %</code> &gt; <code>+ -</code>
+&gt; comparaisons (<code>&lt; &lt;= &gt; &gt;= instanceof</code>) &gt;
+<code>== !=</code> &gt; <code>&amp;</code> &gt; <code>^</code> &gt;
+<code>|</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code> &gt;
+<code>?:</code> &gt; affectations.</li>
+<li><code>&amp;&amp;</code> et <code>||</code> sont
+<strong>court-circuitants</strong> : le second opérande n'est évalué que
+si nécessaire.</li>
+<li><code>&amp;</code>, <code>|</code>, <code>^</code> s'appliquent aux
+booléens <strong>sans</strong> court-circuit et aux entiers bit à
+bit.</li>
+<li><code>++i</code> incrémente puis renvoie la nouvelle valeur ;
+<code>i++</code> renvoie l'ancienne puis incrémente.</li>
+<li><code>/</code> entre deux entiers effectue une division entière
+(tronquée vers zéro) ; <code>%</code> donne le reste (signe du dividende
+en Java).</li>
+<li><code>==</code> compare des valeurs pour les primitifs et des
+<strong>références</strong> pour les objets.</li>
+</ul>
+<h2 id="rapport-93-corrections-et-nuances">9.3 Corrections et
+nuances</h2>
+<p><strong>Nuance : égalité de nombres flottants.</strong>
+<code>0.1 + 0.2 == 0.3</code> est <strong>faux</strong> en Java. Pour
+comparer des <code>double</code>, utiliser une tolérance
+(<code>Math.abs(a - b) &lt; 1e-9</code>) ou <code>BigDecimal</code> pour
+les calculs exacts (monnaie).</p>
+<p><strong>Nuance : dépassement d'entiers.</strong> Le dépassement
+(<code>Integer.MAX_VALUE + 1</code>) donne
+<code>Integer.MIN_VALUE</code> sans exception ; les calculs sensibles
+doivent utiliser <code>Math.addExact</code>, <code>long</code> ou
+<code>BigInteger</code>.</p>
+<p><strong>Nuance : opérateur <code>+</code> sur les chaînes.</strong>
+<code>"a" + 1 + 2</code> donne <code>"a12"</code>, tandis que
+<code>1 + 2 + "a"</code> donne <code>"3a"</code> : l'évaluation est
+associative à gauche et <code>+</code> concatène dès qu'un opérande est
+une <code>String</code>.</p>
+<p><strong>Précision : rotation.</strong> Le support parle de « rotation
+» ; Java ne possède pas d'opérateur de rotation intégré, mais
+<code>Integer.rotateLeft/rotateRight</code> et <code>&gt;&gt;&gt;</code>
+(décalage non signé) existent. <code>&gt;&gt;</code> conserve le signe,
+<code>&gt;&gt;&gt;</code> remplit de zéros.</p>
+<p><strong>Proposition (hors source) : exemple exécutable.</strong></p>
+<pre class="java"><code>public class Operateurs {
+    public static void main(String[] args) {
+        int i = 5;
+        System.out.println(i++); // 5
+        System.out.println(i);   // 6
+        System.out.println(++i); // 7
+        System.out.println(7 + 3 * 2); // 13
+        System.out.println(0.1 + 0.2 == 0.3); // false
+    }
+}</code></pre>
+<h2 id="rapport-94-diapositives-visuelles-non-examinées">9.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapos 90–93</strong> : tableaux complets des opérateurs
+<strong>non examinés</strong>.</li>
+<li><strong>Diapos 96–98</strong> : exemples de calculs <strong>non
+examinés</strong>.</li>
+</ul>
+<h2 id="rapport-95-références">9.5 Références</h2>
+<ul>
+<li>Source : diapositives 89–98.</li>
+<li>Chapitre lié : 10 (structures de contrôle utilisent ces
+opérateurs).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>89–98</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>7 diapositives non examinées</strong> : 90, 91, 92, 93, 96, 97, 98.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>1 correction signalée</strong>, <strong>4 nuances</strong> et <strong>1 précision</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/09-operateurs.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/09-operateurs.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/09-operateurs.pdf">PDF mobile (édition claire)</a> — 7 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-08.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 8</span></a><a class="next" href="chapitre-10.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 10</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>

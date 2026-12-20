@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision du chapitre 10 : fiche, flashcards, rapport et PDF (diapositives 99–113).">
+<meta name="color-scheme" content="light">
+<title>Chapitre 10 · Structures de contrôle — Akari Java · Révision</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/revision.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <div class="topbar-title">Akari Java · Révision</div>
+</header>
+<div class="overlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-text"><strong>Akari Java</strong><small>POO Java — ENSA Kénitra<br>Révision par chapitre</small></span>
+  </a>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="nav-search" type="search" placeholder="Filtrer les pages…" aria-label="Filtrer la navigation">
+  </div>
+<div class="nav-group"><div class="nav-group-title">Départ</div>
+<a href="../index.html"><span class="nav-num" aria-hidden="true">⌂</span><span>Accueil</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Cours — 16 chapitres</div>
+<a href="../cours/introduction-poo.html"><span class="nav-num" aria-hidden="true">01</span><span>Introduction à la POO</span></a>
+<a href="../cours/uml.html"><span class="nav-num" aria-hidden="true">02</span><span>UML</span></a>
+<a href="../cours/java-intro.html"><span class="nav-num" aria-hidden="true">03</span><span>Java : présentation</span></a>
+<a href="../cours/environnement.html"><span class="nav-num" aria-hidden="true">04</span><span>Environnement & 1er programme</span></a>
+<a href="../cours/variables.html"><span class="nav-num" aria-hidden="true">05</span><span>Variables, types, énumérations</span></a>
+<a href="../cours/operateurs.html"><span class="nav-num" aria-hidden="true">06</span><span>Opérateurs</span></a>
+<a href="../cours/structures-controle.html"><span class="nav-num" aria-hidden="true">07</span><span>Structures de contrôle</span></a>
+<a href="../cours/tableaux.html"><span class="nav-num" aria-hidden="true">08</span><span>Tableaux</span></a>
+<a href="../cours/entrees-sorties.html"><span class="nav-num" aria-hidden="true">09</span><span>Entrées / Sorties</span></a>
+<a href="../cours/chaines-fichiers.html"><span class="nav-num" aria-hidden="true">10</span><span>Chaînes, dates, fichiers</span></a>
+<a href="../cours/regex.html"><span class="nav-num" aria-hidden="true">11</span><span>Expressions régulières</span></a>
+<a href="../cours/classes-objets.html"><span class="nav-num" aria-hidden="true">12</span><span>Classes & objets</span></a>
+<a href="../cours/heritage.html"><span class="nav-num" aria-hidden="true">13</span><span>Héritage & polymorphisme</span></a>
+<a href="../cours/abstrait-interfaces.html"><span class="nav-num" aria-hidden="true">14</span><span>Abstrait, interfaces, internes</span></a>
+<a href="../cours/exceptions.html"><span class="nav-num" aria-hidden="true">15</span><span>Exceptions</span></a>
+<a href="../cours/generiques-collections.html"><span class="nav-num" aria-hidden="true">16</span><span>Génériques & collections</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Travaux dirigés</div>
+<a href="../td/td1.html"><span class="nav-num" aria-hidden="true">TD1</span><span>TD1 — énoncés &amp; corrections proposées</span></a>
+<a href="../td/td2.html"><span class="nav-num" aria-hidden="true">TD2</span><span>TD2 — énoncés &amp; corrections proposées</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Pratique</div>
+<a href="../exercices.html"><span class="nav-num" aria-hidden="true">Ex</span><span>Exercices actifs</span></a>
+<a href="../quiz.html"><span class="nav-num" aria-hidden="true">Qz</span><span>Quiz d'auto-évaluation</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Révision</div>
+<a href="index.html" class="active" aria-current="page"><span class="nav-num" aria-hidden="true">Rv</span><span>Hub de révision par chapitre</span></a>
+<a href="td1.html"><span class="nav-num" aria-hidden="true">TD</span><span>Cartes des TD</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">Références</div>
+<a href="../sources.html"><span class="nav-num" aria-hidden="true">Src</span><span>Sources, preuves &amp; limites</span></a>
+</div>
+  <div class="nav-foot">
+    <p><span class="status-dot" aria-hidden="true"></span>Site local, hors ligne.</p>
+    <p>Fiches, rapports et PDF : sources préservées, copiées telles quelles.</p>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<div class="main-inner article">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span>/</span>
+<a href="index.html">Révision</a><span>/</span>Chapitre 10</nav>
+<header class="page-head revision-hero">
+  <span class="kicker">Révision · Chapitre 10 · diapositives 99–113</span>
+  <h1>Chapitre 10 · Structures de contrôle</h1>
+  <p class="lead">Fiche mémoire, flashcards, rapport détaillé et PDF mobile pour réviser le chapitre 10
+  (99–113) hors ligne.</p>
+  <div class="badge-row">
+    <span class="badge">Source : diapositives 99–113</span>
+    <span class="badge verify">7 cartes interactives</span>
+    <span class="badge neutral">2 corrections signalées</span>
+    <span class="badge warn">6 diapositives non examinées</span>
+  </div>
+  <div class="quick-links">
+    <a class="btn" href="#flashcards">Réviser les cartes</a>
+    <a class="btn secondary" href="pdf/10-structures-controle.pdf">PDF mobile · 7 pages</a>
+    <a class="btn ghost" href="#fiche">Fiche mémoire</a>
+    <a class="btn ghost" href="#rapport">Rapport détaillé</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire de la page"><div class="toc-title">Sur cette page</div><ol><li><a href="#fiche">Fiche mémoire</a></li><li><a href="#flashcards">Flashcards interactives</a></li><li><a href="#rapport">Rapport détaillé</a></li><li><a href="#sources">Source et limites</a></li></ol></nav>
+
+<section class="revision-section" id="fiche">
+  <h2>Fiche mémoire</h2>
+  <p class="section-note">Résumé mobile du chapitre, copié depuis
+  <code>akari-java-mobile-chapitres/sources/10-structures-controle.md</code> (texte conservé, H1 retiré car repris en en-tête).</p>
+  <div class="md"><p><strong>Diapositives 99–113</strong> · résumé mobile · source
+détaillée :
+<code>akari-java-v2-docs/cours/10-structures-controle.md</code></p>
+<blockquote>
+<p><strong>Lecture</strong> : le texte vient des diapositives
+dépouillées. Les mentions <strong>Correction</strong>,
+<strong>Nuance</strong> ou <strong>Proposition</strong> signalent un
+écart ou un ajout par rapport au support ; ils sont regroupés dans la
+section dédiée. Les images non examinées ne sont pas décrites.</p>
+</blockquote>
+<h2 id="fiche-lessentiel-synthèse-de-la-source">L'essentiel (synthèse de
+la source)</h2>
+<ul>
+<li><code>if</code> / <code>else if</code> / <code>else</code>
+s'évaluent dans l'ordre ; <code>switch</code> teste l'égalité.</li>
+<li>Sans <code>break</code>, un <code>case</code> « tombe » dans le
+suivant (<em>fall-through</em>), parfois volontaire.</li>
+<li><code>for</code> est adapté quand le nombre d'itérations est connu ;
+<code>while</code> quand il dépend d'une condition ;
+<code>do-while</code> garantit au moins une exécution.</li>
+<li><code>break</code> sort de la boucle (ou du <code>switch</code>) ;
+<code>continue</code> passe à l'itération suivante.</li>
+<li>Une boucle <code>for-each</code> ne permet pas de modifier la
+structure pendant le parcours (pas de suppression sûre).</li>
+</ul>
+<h2 id="fiche-corrections-nuances-et-ajouts">Corrections, nuances et
+ajouts</h2>
+<ul>
+<li><strong>Correction (diapo 104) : noms des enveloppes et types
+acceptés.</strong> L'enveloppe de <code>char</code> est
+<code>Character</code>, pas <code>Char</code>. <code>switch</code>
+accepte <code>byte</code>, <code>short</code>, <code>char</code>,
+<code>int</code> (et leurs enveloppes via l'unboxing),
+<code>String</code> (Java 7+) et <code>enum</code> ; il
+<strong>n'accepte pas</strong> <code>long</code>, <code>float</code>,
+<code>double</code>, <code>boolean</code>. Le support oublie de le
+préciser.</li>
+<li><strong>Complément moderne (hors source) :</strong> depuis Java 14,
+<code>switch</code> peut être une <strong>expression</strong> avec la
+syntaxe flèche : (code : bloc 5) Depuis Java 21, le filtrage de motifs
+(<code>case Integer i -&gt;</code>) est également possible.</li>
+<li><strong>Nuance (diapo 107) : <code>for-each</code>.</strong> La
+variable de boucle est une <strong>copie</strong> : affecter
+<code>variable</code> ne modifie pas le tableau. Pour modifier les
+éléments, utiliser un index. Pour supprimer pendant un parcours,
+utiliser un <code>Iterator.remove()</code>.</li>
+<li><strong>Précision (diapo 108) :</strong> <code>do-while</code>
+s'exécute au moins une fois, même si la condition est fausse dès le
+départ. Le support écrit <code>While</code> avec une majuscule dans la
+syntaxe ; le mot-clé est <code>while</code>.</li>
+<li><strong>Précision (diapo 101) :</strong> toujours mettre des
+accolades, même pour une instruction : cela évite le piège du
+<code>else</code> associé au mauvais <code>if</code>.</li>
+<li><strong>Précision (diapo 110/112) :</strong> <code>break</code> et
+<code>continue</code> peuvent porter sur une boucle étiquetée
+(<code>label: for (...) { ... break label; }</code>).</li>
+</ul>
+<h2 id="fiche-syntaxe-et-exemples-blocs-de-code-de-la-fiche">Syntaxe et
+exemples (blocs de code de la fiche)</h2>
+<h3 id="fiche-bloc-1">Bloc 1</h3>
+<pre class="java"><code>  if (expression) {
+      // statements
+  } else {
+      // some other code
+  }
+  </code></pre>
+<h3 id="fiche-bloc-2">Bloc 2</h3>
+<pre class="java"><code>  switch (variable) {
+      case VALUE1:
+          // statements
+          break;
+      case VALUE2:
+          // statements
+          break;
+      default:
+          // statements
+  }
+  </code></pre>
+<h3 id="fiche-bloc-3">Bloc 3</h3>
+<pre class="java"><code>  for (Init.; test; Maj.) { /* code */ }
+  for (type variable : collection) { /* code */ }
+  </code></pre>
+<h3 id="fiche-bloc-4">Bloc 4</h3>
+<pre class="java"><code>  while (testExpression) { /* codes */ }
+  do { /* codes */ } while (testExpression);
+  </code></pre>
+<h3 id="fiche-bloc-5">Bloc 5</h3>
+<pre class="java"><code>int jours = switch (mois) {
+    case 2 -&gt; 28;
+    case 4, 6, 9, 11 -&gt; 30;
+    default -&gt; 31;
+};</code></pre>
+<h2 id="fiche-source-et-couverture">Source et couverture</h2>
+<ul>
+<li><strong>Source</strong> : diapositives 99–113 du PPTX.</li>
+<li><strong>Non examiné</strong> : 99, 102, 105, 109, 111, 113
+(diapositives essentiellement visuelles, contenu non transcrit).</li>
+<li><strong>Fiche détaillée</strong> :
+<code>akari-java-v2-docs/cours/10-structures-controle.md</code> ;
+matrice complète :
+<code>akari-java-v2-docs/couverture/MATRICE_COUVERTURE.md</code>.</li>
+<li><strong>Fidélité</strong> : résumé du texte extrait ; aucune image
+n'est décrite ni inventée.</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="flashcards">
+  <h2>Flashcards interactives</h2>
+  <p class="section-note">7 questions/réponses rédigées pour cette révision à partir de la fiche et du rapport.
+  Retourner, naviguer, mélanger, marquer comme connue : tout fonctionne sans serveur.</p>
+  <div class="fc" data-deck="10-structures-controle" aria-label="Flashcards du chapitre 10">
+<div class="fc-bar"><span data-fc="progress" aria-live="polite">Carte 1 / 7</span><span class="fc-known" data-fc="known" aria-live="polite">0 / 7 connue</span></div>
+<div class="fc-stage" data-fc="stage" tabindex="0" aria-label="Zone des flashcards : flèches gauche/droite pour naviguer, Espace ou Entrée pour retourner">
+<article class="fc-card is-active" data-fc-card="0">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que se passe-t-il sans <code>break</code> dans un <code>switch</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Le cas « tombe » dans le suivant (<em>fall-through</em>), exécutant les instructions des cas suivants jusqu&#x27;à un <code>break</code> ou la fin. C&#x27;est parfois volontaire, souvent un bug.</div>
+</article>
+<article class="fc-card" data-fc-card="1">
+<p class="fc-side">Question</p>
+<div class="fc-q">Quels types <code>switch</code> accepte-t-il en Java ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>byte</code>, <code>short</code>, <code>char</code>, <code>int</code> (et leurs enveloppes), <code>String</code> (Java 7+), <code>enum</code> ; pas <code>long</code>, <code>float</code>, <code>double</code> ni <code>boolean</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="2">
+<p class="fc-side">Question</p>
+<div class="fc-q"><code>for</code>, <code>while</code>, <code>do-while</code> : quand choisir chacun ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>for</code> quand le nombre d&#x27;itérations est connu ; <code>while</code> quand il dépend d&#x27;une condition ; <code>do-while</code> garantit au moins une exécution, même si la condition est fausse dès le départ.</div>
+</article>
+<article class="fc-card" data-fc-card="3">
+<p class="fc-side">Question</p>
+<div class="fc-q">Peut-on modifier le tableau avec la variable d&#x27;un <code>for-each</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Non : la variable de boucle est une copie. Pour modifier les éléments, utiliser un index ; pour supprimer pendant un parcours, <code>Iterator.remove()</code>.</div>
+</article>
+<article class="fc-card" data-fc-card="4">
+<p class="fc-side">Question</p>
+<div class="fc-q">À quoi servent <code>break</code> et <code>continue</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden><code>break</code> sort de la boucle (ou du <code>switch</code>) ; <code>continue</code> passe à l&#x27;itération suivante. Avec une étiquette (<code>label: for</code>), on peut cibler une boucle précise.</div>
+</article>
+<article class="fc-card" data-fc-card="5">
+<p class="fc-side">Question</p>
+<div class="fc-q">Que fait le <code>switch</code> moderne (Java 14+) ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Il peut être une expression avec la syntaxe flèche (<code>case 2 -&gt; 28;</code>) ; depuis Java 21, il supporte aussi le filtrage de motifs (<code>case Integer i -&gt;</code>).</div>
+</article>
+<article class="fc-card" data-fc-card="6">
+<p class="fc-side">Question</p>
+<div class="fc-q">Pourquoi toujours mettre des accolades dans un <code>if</code> ?</div>
+<p class="fc-side fc-side-a">Réponse</p>
+<div class="fc-a" data-fc="answer" hidden>Pour éviter le « dangling else » (le <code>else</code> associé au mauvais <code>if</code>) et les bugs lors de l&#x27;ajout d&#x27;une instruction.</div>
+</article>
+</div>
+<div class="fc-controls"><button type="button" class="btn small ghost" data-fc="prev" disabled>← Précédente</button><button type="button" class="btn small" data-fc="flip" aria-expanded="false">Afficher la réponse</button><button type="button" class="btn small ghost" data-fc="next">Suivante →</button></div>
+<div class="fc-tools"><button type="button" class="btn small secondary" data-fc="know">Je la connais</button><button type="button" class="btn small ghost" data-fc="shuffle">Mélanger</button><button type="button" class="btn small ghost" data-fc="reset">Recommencer</button></div>
+<ol class="fc-dots" data-fc="dots" aria-label="Accès direct aux cartes">
+<li><button type="button" data-fc-dot="0" aria-label="Aller à la carte 1" aria-current="true">1</button></li>
+<li><button type="button" data-fc-dot="1" aria-label="Aller à la carte 2" aria-current="false">2</button></li>
+<li><button type="button" data-fc-dot="2" aria-label="Aller à la carte 3" aria-current="false">3</button></li>
+<li><button type="button" data-fc-dot="3" aria-label="Aller à la carte 4" aria-current="false">4</button></li>
+<li><button type="button" data-fc-dot="4" aria-label="Aller à la carte 5" aria-current="false">5</button></li>
+<li><button type="button" data-fc-dot="5" aria-label="Aller à la carte 6" aria-current="false">6</button></li>
+<li><button type="button" data-fc-dot="6" aria-label="Aller à la carte 7" aria-current="false">7</button></li>
+</ol>
+<p class="fc-help">Clavier : ← → pour naviguer, Espace ou Entrée pour retourner la carte. « Je la connais » marque la carte et passe à la suivante.</p>
+<noscript><div class="fc-noscript"><div class="callout warn"><div class="callout-title">JavaScript désactivé</div><p>Les cartes interactives ont besoin de JavaScript. Voici les questions et réponses en texte.</p></div>
+<details><summary>Que se passe-t-il sans <code>break</code> dans un <code>switch</code> ?</summary><p>Le cas « tombe » dans le suivant (<em>fall-through</em>), exécutant les instructions des cas suivants jusqu&#x27;à un <code>break</code> ou la fin. C&#x27;est parfois volontaire, souvent un bug.</p></details>
+<details><summary>Quels types <code>switch</code> accepte-t-il en Java ?</summary><p><code>byte</code>, <code>short</code>, <code>char</code>, <code>int</code> (et leurs enveloppes), <code>String</code> (Java 7+), <code>enum</code> ; pas <code>long</code>, <code>float</code>, <code>double</code> ni <code>boolean</code>.</p></details>
+<details><summary><code>for</code>, <code>while</code>, <code>do-while</code> : quand choisir chacun ?</summary><p><code>for</code> quand le nombre d&#x27;itérations est connu ; <code>while</code> quand il dépend d&#x27;une condition ; <code>do-while</code> garantit au moins une exécution, même si la condition est fausse dès le départ.</p></details>
+<details><summary>Peut-on modifier le tableau avec la variable d&#x27;un <code>for-each</code> ?</summary><p>Non : la variable de boucle est une copie. Pour modifier les éléments, utiliser un index ; pour supprimer pendant un parcours, <code>Iterator.remove()</code>.</p></details>
+<details><summary>À quoi servent <code>break</code> et <code>continue</code> ?</summary><p><code>break</code> sort de la boucle (ou du <code>switch</code>) ; <code>continue</code> passe à l&#x27;itération suivante. Avec une étiquette (<code>label: for</code>), on peut cibler une boucle précise.</p></details>
+<details><summary>Que fait le <code>switch</code> moderne (Java 14+) ?</summary><p>Il peut être une expression avec la syntaxe flèche (<code>case 2 -&gt; 28;</code>) ; depuis Java 21, il supporte aussi le filtrage de motifs (<code>case Integer i -&gt;</code>).</p></details>
+<details><summary>Pourquoi toujours mettre des accolades dans un <code>if</code> ?</summary><p>Pour éviter le « dangling else » (le <code>else</code> associé au mauvais <code>if</code>) et les bugs lors de l&#x27;ajout d&#x27;une instruction.</p></details>
+</div></noscript>
+</div>
+</section>
+
+<section class="revision-section" id="rapport">
+  <h2>Rapport détaillé</h2>
+  <p class="section-note">Fiche détaillée par diapositives, copiée depuis
+  <code>akari-java-v2-docs/cours/10-structures-controle.md</code> (texte conservé, H1 retiré).</p>
+  <div class="md"><blockquote>
+<p><strong>Source</strong> : diapositives 99 à 113.
+<strong>Statut</strong> : texte extrait ; exemples des diapositives 102,
+105, 109, 111 et 113 <strong>non examinés</strong>.</p>
+</blockquote>
+<h2 id="rapport-101-ce-que-dit-la-source">10.1 Ce que dit la source</h2>
+<ul>
+<li><strong>Diapo 100</strong> : les structures de contrôle
+conditionnent l'exécution d'un bloc selon un ou plusieurs critères. En
+Java : <code>if-else</code>, <code>switch-case</code>, <code>for</code>,
+<code>for-each</code>, <code>while</code>, <code>do-while</code>.</li>
+<li><strong>Diapo 101</strong> : <code>if-else</code> : le bloc est
+exécuté une seule fois si la condition est vraie.
+<pre class="java"><code>if (expression) {
+    // statements
+} else {
+    // some other code
+}</code></pre></li>
+<li><strong>Diapo 103</strong> : <code>switch-case</code> : aiguillage
+vers le bloc correspondant à la valeur.
+<pre class="java"><code>switch (variable) {
+    case VALUE1:
+        // statements
+        break;
+    case VALUE2:
+        // statements
+        break;
+    default:
+        // statements
+}</code></pre></li>
+<li><strong>Diapo 104</strong> : types acceptés par <code>switch</code>
+: primitifs et enveloppes <code>int</code> (<code>Integer</code>),
+<code>short</code> (<code>Short</code>), <code>byte</code>
+(<code>Byte</code>), <code>char</code> (<code>Char</code>), plus
+<code>String</code> et les énumérations.</li>
+<li><strong>Diapo 105</strong> : exemple (image).</li>
+<li><strong>Diapo 106</strong> : boucle = répétition tant que la
+condition est vraie ; trois formes : <code>while</code>,
+<code>for</code>/<code>for-each</code>, <code>do-while</code> ;
+<code>break</code> et <code>continue</code> pour interrompre ou
+poursuivre.</li>
+<li><strong>Diapo 107</strong> :
+<pre class="java"><code>for (Init.; test; Maj.) { /* code */ }
+for (type variable : collection) { /* code */ }</code></pre></li>
+<li><strong>Diapo 108</strong> :
+<pre class="java"><code>while (testExpression) { /* codes */ }
+do { /* codes */ } while (testExpression);</code></pre></li>
+<li><strong>Diapo 109</strong> : boucles infinies (exemples en
+image).</li>
+<li><strong>Diapos 110–113</strong> : <code>break</code>,
+<code>continue</code> et exemples.</li>
+</ul>
+<h2 id="rapport-102-points-clés-à-retenir">10.2 Points clés à
+retenir</h2>
+<ul>
+<li><code>if</code> / <code>else if</code> / <code>else</code>
+s'évaluent dans l'ordre ; <code>switch</code> teste l'égalité.</li>
+<li>Sans <code>break</code>, un <code>case</code> « tombe » dans le
+suivant (<em>fall-through</em>), parfois volontaire.</li>
+<li><code>for</code> est adapté quand le nombre d'itérations est connu ;
+<code>while</code> quand il dépend d'une condition ;
+<code>do-while</code> garantit au moins une exécution.</li>
+<li><code>break</code> sort de la boucle (ou du <code>switch</code>) ;
+<code>continue</code> passe à l'itération suivante.</li>
+<li>Une boucle <code>for-each</code> ne permet pas de modifier la
+structure pendant le parcours (pas de suppression sûre).</li>
+</ul>
+<h2 id="rapport-103-corrections-et-nuances">10.3 Corrections et
+nuances</h2>
+<p><strong>Correction (diapo 104) : noms des enveloppes et types
+acceptés.</strong> L'enveloppe de <code>char</code> est
+<code>Character</code>, pas <code>Char</code>. <code>switch</code>
+accepte <code>byte</code>, <code>short</code>, <code>char</code>,
+<code>int</code> (et leurs enveloppes via l'unboxing),
+<code>String</code> (Java 7+) et <code>enum</code> ; il
+<strong>n'accepte pas</strong> <code>long</code>, <code>float</code>,
+<code>double</code>, <code>boolean</code>. Le support oublie de le
+préciser.</p>
+<p><strong>Complément moderne (hors source) :</strong> depuis Java 14,
+<code>switch</code> peut être une <strong>expression</strong> avec la
+syntaxe flèche :</p>
+<pre class="java"><code>int jours = switch (mois) {
+    case 2 -&gt; 28;
+    case 4, 6, 9, 11 -&gt; 30;
+    default -&gt; 31;
+};</code></pre>
+<p>Depuis Java 21, le filtrage de motifs
+(<code>case Integer i -&gt;</code>) est également possible.</p>
+<p><strong>Nuance (diapo 107) : <code>for-each</code>.</strong> La
+variable de boucle est une <strong>copie</strong> : affecter
+<code>variable</code> ne modifie pas le tableau. Pour modifier les
+éléments, utiliser un index. Pour supprimer pendant un parcours,
+utiliser un <code>Iterator.remove()</code>.</p>
+<p><strong>Précision (diapo 108) :</strong> <code>do-while</code>
+s'exécute au moins une fois, même si la condition est fausse dès le
+départ. Le support écrit <code>While</code> avec une majuscule dans la
+syntaxe ; le mot-clé est <code>while</code>.</p>
+<p><strong>Précision (diapo 101) :</strong> toujours mettre des
+accolades, même pour une instruction : cela évite le piège du
+<code>else</code> associé au mauvais <code>if</code>.</p>
+<p><strong>Précision (diapo 110/112) :</strong> <code>break</code> et
+<code>continue</code> peuvent porter sur une boucle étiquetée
+(<code>label: for (...) { ... break label; }</code>).</p>
+<h2 id="rapport-104-diapositives-visuelles-non-examinées">10.4
+Diapositives visuelles non examinées</h2>
+<ul>
+<li><strong>Diapo 99</strong> : page de section.</li>
+<li><strong>Diapo 102</strong> : exemple <code>if</code>.</li>
+<li><strong>Diapo 105</strong> : exemple <code>switch</code>.</li>
+<li><strong>Diapo 109</strong> : exemples de boucles infinies.</li>
+<li><strong>Diapos 111, 113</strong> : exemples
+<code>break</code>/<code>continue</code>.</li>
+</ul>
+<h2 id="rapport-105-références">10.5 Références</h2>
+<ul>
+<li>Source : diapositives 99–113.</li>
+<li>Chapitre lié : 9 (opérateurs), 11 (tableaux).</li>
+<li>Exercices liés : TD1 Ex.1 (boucles éventuelles), TD2 Ex.3 (moyenne),
+TD2 Ex.4 (tris).</li>
+</ul>
+</div>
+</section>
+
+<section class="revision-section" id="sources">
+  <h2>Source, couverture et limites</h2>
+  <div class="source-grid">
+    <div class="source-box"><h3>Plage couverte</h3><p>Diapositives <strong>99–113</strong> du support PPTX « POO Java — Introduction &amp; Partie 1 ».</p><p>La fiche mobile et le rapport détaillé couvrent cette plage.</p></div>
+    <div class="source-box"><h3>Matériel visuel non examiné</h3><p><strong>6 diapositives non examinées</strong> : 99, 102, 105, 109, 111, 113.</p><p>Aucune description n'est inventée : les images d'origine restent consultables dans le PPTX et les PDF.</p></div>
+    <div class="source-box"><h3>Corrections et nuances</h3><p><strong>2 corrections signalées</strong>, <strong>2 nuances</strong> et <strong>3 précisions</strong> dans la fiche.</p><p>Elles sont rattachées aux diapositives concernées ; voir aussi le rapport détaillé.</p></div>
+    <div class="source-box"><h3>Fichiers</h3><ul><li><a href="sources/fiches/10-structures-controle.md">Fiche mémoire (Markdown)</a></li><li><a href="sources/rapports/10-structures-controle.md">Rapport détaillé (Markdown)</a></li><li><a href="pdf/10-structures-controle.pdf">PDF mobile (édition claire)</a> — 7 pages</li></ul></div>
+  </div>
+  <div class="callout warn"><div class="callout-title">Limites connues</div>
+  <p>Le support fourni s'arrête à la Partie I ; les diapositives non examinées ne sont pas décrites ;
+  le PDF provient de l'édition claire mobile (contenu dérivé des fiches), pas d'une relecture des diapositives.
+  Les corrections sont des propositions pédagogiques, pas des corrigés officiels.</p></div>
+</section>
+<nav class="chapter-nav" aria-label="Navigation entre pages"><a class="prev" href="chapitre-09.html"><span class="dir">← Précédent</span><span class="ttl">Chapitre 9</span></a><a class="next" href="chapitre-11.html"><span class="dir">Suivant →</span><span class="ttl">Chapitre 11</span></a></nav>
+
+<footer class="site-footer">
+  <p><strong>Akari Java v3 · Révision</strong> — 20 chapitres, 2 TD. Fiches mémoire : <code>akari-java-mobile-chapitres</code> ;
+  rapports : <code>akari-java-v2-docs</code> ; PDF : <code>akari-java-mobile-edition-claire</code> (sources originales préservées).</p>
+  <p>Les corrections et nuances sont celles des fiches ; le matériel visuel non examiné n'est pas décrit.</p>
+</footer>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="assets/flashcards.js"></script>
+</body>
+</html>
